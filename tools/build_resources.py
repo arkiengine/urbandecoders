@@ -670,6 +670,47 @@ def build_index(skills: list[dict], counts: dict) -> str:
 
 <hr class="divider">
 
+<section class="section" id="licence">
+  <div class="wrap">
+    <div class="tpl-twocol">
+      <div>
+        <span class="eyebrow">Licence</span>
+        <h2 class="section-title" style="margin-top:var(--space-4)">MIT. Take them apart.</h2>
+        <p class="lead" style="margin-top:var(--space-4)">All {n} are released under the MIT
+        licence. They are meant to be edited &mdash; a skill that matches your office's tagging,
+        your clause library and your issue sheet beats one that matches ours.</p>
+      </div>
+      <div class="tpl-install">
+        <div class="tpl-install__block">
+          <h3>What you may do</h3>
+          <ul class="tpl-licencelist">
+            <li>Use them on commercial work, with no fee and no account.</li>
+            <li>Rewrite the instructions, swap the defaults, rename the skill.</li>
+            <li>Install them across a practice, or fold one into your own toolkit.</li>
+            <li>Redistribute them, modified or not, including inside something you sell.</li>
+          </ul>
+        </div>
+        <div class="tpl-install__block">
+          <h3>The one condition</h3>
+          <p>Keep the copyright notice with the file. Every pack carries a
+          <code>LICENSE.txt</code> and a licence line at the foot of its <code>SKILL.md</code>
+          &mdash; leave those in place and you have met it.</p>
+          <p class="tpl-fine">&copy; 2026 Urban Decoders. Provided as-is, without warranty: these
+          skills assist a qualified practitioner and carry no liability for what is issued from
+          them.</p>
+          <p class="tpl-fine">Standards are named, never reproduced. Where a skill cites AD M,
+          NRM2, a BRE or CIBSE document or any other standard, it names the clause for you to
+          check against your own copy &mdash; no copyrighted text from those documents is in the
+          pack, and none of them is licensed to you by it. Product names are trademarks of their
+          owners, used only to identify what a skill works with.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
 <section class="section" id="house-rules">
   <div class="wrap">
     <div class="stack" style="max-width:56ch; margin-bottom:40px">
@@ -822,7 +863,7 @@ def build_skill(s: dict, skills: list[dict]) -> str:
   "programmingLanguage": "Claude Skill",
   "url": "%s/resources/skills/%s.html",
   "author": { "@type": "Organization", "name": "Urban Decoders" },
-  "license": "Proprietary",
+  "license": "https://opensource.org/licenses/MIT",
   "isPartOf": { "@type": "CollectionPage", "name": "Claude Skills for Architecture", "url": "%s/resources/skills/" }
 }
 </script>
@@ -862,6 +903,7 @@ def build_skill(s: dict, skills: list[dict]) -> str:
         <div><dt>Package</dt><dd>{plural(len(s['files']), 'file')} &middot; {human_kb(s['bytes'])}</dd></div>
         <div><dt>Download</dt><dd>{human_kb(s['zip_bytes'])} zip</dd></div>
         <div><dt>Worked example</dt><dd>{f'<a href="../downloads/{s["slug"]}-example.zip" download>{plural(len(s["example_files"]), "file")} &middot; {human_kb(s["example_zip_bytes"])}</a>' if s['has_example'] else 'Not bundled'}</dd></div>
+        <div><dt>Licence</dt><dd>MIT &mdash; yours to edit. <a href="{up}resources/skills/#licence">What that means</a></dd></div>
         <div><dt>Tags</dt><dd class="tpl-meta__tags">{"".join(f'<span class="tag">{E(t)}</span>' for t in s["tags"])}</dd></div>
       </dl>
     </div>
