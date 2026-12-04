@@ -424,6 +424,22 @@ SKILLS = {
                 "before you confirm it.",
         "example": "Lantern Barn film pack — the reference run ships two frames as placeholders",
     },
+    "Blender Runway Restyle": {
+        "title": "Blender Runway Restyle",
+        "category": "visuals-diagrams",
+        "software": ["imagegen"],
+        "blurb": "A blocked-out Blender, Rhino or Unreal clip comes back photoreal, with the "
+                 "camera path and the geometry measured to prove they held.",
+        "output": "Restyled .mp4",
+        "tags": ["Film", "Runway/Kling", "Blender"],
+        "takes": "An .mp4 or numbered frame sequence out of Blender, Rhino, Unreal or Revit, plus style direction",
+        "gives": "An approved reference still and its geometry overlay, then a silent clip trimmed to "
+                 "the source frame count and a side-by-side comparison sheet — with per-frame camera "
+                 "shift and a HELD / CHECK / MOVED verdict in pixels, not impressions.",
+        "wont": "Move, re-time or re-frame the camera; add geometry the frame lacks; generate video "
+                "from text or edit real filmed footage; spend a credit before quoting the cost.",
+        "example": "Runs on any signed-off camera path — a single frame is a valid run, and ends at the still",
+    },
     "Site Diagram Matrix Builder": {
         "title": "Site Diagram Matrix Builder",
         "category": "visuals-diagrams",
