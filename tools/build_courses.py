@@ -3,7 +3,7 @@
 
     py tools/build_courses.py
 
-Writes  courses.html            (index: four tracks, format, waiting list, FAQ)
+Writes  courses.html            (index: every track, format, waiting list, FAQ)
         courses/<slug>.html     (one page per course: outcomes, curriculum, waiting list)
 
 Copy lives in tools/courses_catalogue.py. This file is layout only.
@@ -19,7 +19,7 @@ from courses_catalogue import COURSES, FAQ, SHARED_FORMAT  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent
 OUT = SITE / "courses"
-VER = "20261117"
+VER = "20261202"
 BASE_URL = "https://www.urbandecoders.com"
 # --- Kit (ConvertKit) waiting list -----------------------------------------
 # Paste the form id from Kit: Grow -> Landing Pages & Forms -> your form ->
@@ -29,10 +29,21 @@ KIT_FORM_ID = "10207727"
 KIT_ACTION = f"https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions"
 
 # Custom field keys that must exist in Kit (Grow -> Subscribers -> Custom fields)
-KIT_FIELDS = ["company", "role", "track_visualisation", "track_realtime_3d",
-              "track_3d_twins", "track_real_estate", "note", "consent"]
+# track_real_estate and track_3d_twins are reused by the two current tracks, so no
+# new Kit fields are needed. track_visualisation and track_realtime_3d are retired
+# but left in Kit so historic subscribers keep their answers.
+KIT_FIELDS = ["company", "role", "track_real_estate", "track_3d_twins",
+              "note", "consent"]
 
 E = html.escape
+
+# "two tracks" in the index copy follows the catalogue, so the page cannot
+# disagree with itself when a course is added or dropped.
+_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def count_word(n: int) -> str:
+    return _WORDS.get(n, str(n))
 
 
 # --------------------------------------------------------------------------- #
@@ -236,6 +247,8 @@ def course_card(c: dict) -> str:
 
 
 def build_index() -> str:
+    word = count_word(len(COURSES))
+    Word = word.capitalize()
     cards = "".join(course_card(c) for c in COURSES)
     fmt = "".join(
         f'<div class="fmt__item"><h3>{t}</h3><p>{d}</p></div>' for t, d in SHARED_FORMAT
@@ -250,7 +263,7 @@ def build_index() -> str:
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Urban Decoders courses",
-  "description": "Four courses on AI for visualisation, real-time 3D, urban digital twins and real estate in architecture and development.",
+  "description": "Two courses on using AI in architecture and development: modelling a home and shipping it as an interactive web app, and taking a real site to a walkable masterplan in Unreal Engine.",
   "itemListElement": [%s]
 }
 </script>
@@ -261,10 +274,10 @@ def build_index() -> str:
     )
 
     return f"""{head(
-        "Courses — AI for visualisation, real-time 3D, twins and real estate | Urban Decoders",
-        "Four practical courses on using AI in architecture and development: visualisation you "
-        "can control, real-time 3D, urban digital twins, and AI for real estate and proptech. "
-        "Waiting list open.",
+        "Courses — AI for 3D architecture, real estate and masterplanning | Urban Decoders",
+        "Two practical courses on using AI in architecture and development: model a home and "
+        "ship it as an interactive web app, and take a real site to a walkable masterplan in "
+        "Unreal Engine. Waiting list open.",
         "courses.html", "", f"{BASE_URL}/assets/img/og-services.jpg", ld)}
 {nav("")}
 <main id="main">
@@ -273,12 +286,13 @@ def build_index() -> str:
   <div class="wrap stack">
     <span class="eyebrow">Courses</span>
     <h1 class="display">Learn the workflows we <span class="text-red">actually ship.</span></h1>
-    <p class="lead">Four tracks, built from the pipelines we run on client projects and teach on
+    <p class="lead">{Word} tracks, built from the pipelines we run on client projects and teach on
     a channel with 23,000 subscribers. Not tool tours &mdash; methods, with the failure modes left
-    in. All four are in production and open for the waiting list.</p>
+    in. Each one ends with something you can put in front of a client, built on a template we
+    hand you on day one.</p>
     <div class="wrap-btns mt-6">
       <a class="btn btn--primary" href="#waitlist">Join the waiting list</a>
-      <a class="btn btn--outline" href="#tracks">See the four tracks</a>
+      <a class="btn btn--outline" href="#tracks">See the {word} tracks</a>
     </div>
   </div>
 </section>
@@ -297,10 +311,11 @@ def build_index() -> str:
 <section class="section" id="tracks">
   <div class="wrap">
     <div class="stack" style="max-width:54ch; margin-bottom:36px">
-      <span class="eyebrow">Four tracks</span>
+      <span class="eyebrow">{Word} tracks</span>
       <h2 class="section-title">Pick the one that matches your job.</h2>
-      <p class="lead">They are separate tracks, not four levels. Two assume no technical
-      background at all; two assume you already model.</p>
+      <p class="lead">Separate tracks, not {word} levels &mdash; neither assumes the other, and
+      both start from installation. One takes a single home to an interactive web app; the other
+      takes a real site to a walkable masterplan in Unreal.</p>
     </div>
     <div class="course-grid">{cards}</div>
   </div>
