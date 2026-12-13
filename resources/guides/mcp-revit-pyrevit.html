@@ -22,7 +22,7 @@
   "headline": "Connect Revit to Claude, through pyRevit",
   "description": "Two routes into Revit — Autodesk&#x27;s own read-only server, and a pyRevit extension that runs Python against the Revit API. The second needs a config change nobody tells you about, and it can delete things.",
   "url": "https://www.urbandecoders.com/resources/guides/mcp-revit-pyrevit.html",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-12-01",
   "author": { "@type": "Organization", "name": "Urban Decoders" },
   "publisher": { "@type": "Organization", "name": "Urban Decoders" }
 }
@@ -64,7 +64,7 @@
         <h1 class="display tpl-skilltitle">Connect Revit to Claude, through pyRevit</h1>
         <p class="lead">Two routes into Revit — Autodesk&#x27;s own read-only server, and a pyRevit extension that runs Python against the Revit API. The second needs a config change nobody tells you about, and it can delete things.</p>
       </div>
-      <dl class="tpl-meta card"><div><dt>Software</dt><dd>Revit · pyRevit</dd></div><div><dt>Level</dt><dd>Advanced</dd></div><div><dt>Reading</dt><dd>9 min</dd></div><div><dt>Updated</dt><dd>2026-11-16</dd></div></dl>
+      <dl class="tpl-meta card"><div><dt>Software</dt><dd>Revit · pyRevit</dd></div><div><dt>Level</dt><dd>Advanced</dd></div><div><dt>Reading</dt><dd>10 min</dd></div><div><dt>Updated</dt><dd>2026-12-01</dd></div></dl>
     </div>
   </div>
 </section>
@@ -99,32 +99,29 @@
 <h2 id="route-b-the-pyrevit-extension-read-and-write" class="md-h2">Route B — the pyRevit extension (read and write)</h2>
 <p>This runs an MCP server from a <strong>pyRevit extension</strong>, giving Claude a Python API into the running Revit session. More capable, and correspondingly more dangerous.</p>
 <p><strong>Source:</strong> the setup below follows <a href="https://www.bimpure.com/blog/pyrevit-mcp-claude-code-tutorial" target="_blank" rel="noopener">BIM Pure&#x27;s pyRevit MCP tutorial</a> and the extension at <a href="https://github.com/mcp-servers-for-revit/mcp-server-for-revit-python" target="_blank" rel="noopener">mcp-servers-for-revit/mcp-server-for-revit-python</a>.</p>
-<h3 id="what-you-need" class="md-h3">What you need</h3>
+<p>The tutorial runs to six steps before you have a working connection. Ours follow its numbering so you can hold both open.</p>
+<h3 id="step-1-before-you-start" class="md-h3">Step 1 — before you start</h3>
+<p>Have all of this in place first; the install stalls on whichever one is missing.</p>
 <ul class="md-list">
-<li><strong>pyRevit</strong>, installed.</li>
-<li><strong>Git</strong> — <a href="https://git-scm.com/install/windows" target="_blank" rel="noopener">git-scm.com</a>. You may need to restart Windows afterwards.</li>
-<li><strong>uv</strong>, the Python package manager.</li>
+<li><strong>pyRevit</strong>, installed, and a Revit it is loaded into.</li>
+<li><strong>Git</strong> — <a href="https://git-scm.com/install/windows" target="_blank" rel="noopener">git-scm.com</a>. The extension is installed from a repository, so this is not optional. <strong>You may need to restart Windows afterwards</strong> before anything can see it.</li>
+<li><strong>uv</strong>, the Python package manager. You can let Claude install it (Step 3).</li>
 <li><strong>Admin rights</strong> on the machine.</li>
-<li>A Claude paid subscription, and Claude Code or Claude Desktop.</li>
+<li>A Claude paid subscription, and <strong>Claude Code</strong> — the Code tab in the Claude desktop app, not the chat. The install is a sequence of local file and command operations; chat cannot do them.</li>
 </ul>
-<h3 id="step-1-install-the-pyrevit-extension" class="md-h3">Step 1 — install the pyRevit extension</h3>
+<h3 id="step-2-install-the-pyrevit-extension" class="md-h3">Step 2 — install the pyRevit extension</h3>
 <p>In Revit, open pyRevit&#x27;s <strong>Extensions</strong> menu, find <strong><code>mcp-server-for-revit-python</code></strong>, and click <strong>Install Extension</strong>.</p>
-<p>There is a <strong>Path</strong> field you can customise. <strong>Copy that path</strong> — you will need it for the Claude config.</p>
+<p>There is a <strong>Path</strong> field you can customise. <strong>Copy that path</strong> — Step 3 needs it, and so does the Claude config.</p>
 <p>The extension lands under your pyRevit extensions folder. To find it:</p>
 <div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-powershell">Get-ChildItem &quot;$env:APPDATA\pyRevit\Extensions&quot; -Directory</code></pre></div>
-<h3 id="step-2-turn-on-the-pyrevit-routes-server" class="md-h3">Step 2 — turn on the pyRevit Routes server</h3>
-<p>This is the step that is easy to miss and without which nothing works.</p>
-<p>Open <strong>pyRevit settings → Routes</strong>, and turn on <strong>Routes Server (beta)</strong>.</p>
-<h3 id="step-3-bind-it-to-localhost" class="md-h3">Step 3 — bind it to localhost</h3>
-<p><strong>Do not skip this.</strong> By default the Routes server binds to <strong><code>0.0.0.0</code></strong> — every network interface on the machine. That exposes an endpoint that can run Python inside Revit to anything that can reach your machine.</p>
-<p>Open <code>pyRevit_config.ini</code>, in:</p>
-<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code>%APPDATA%\pyRevit</code></pre></div>
-<p>Find the <code>Routes</code> section and set:</p>
-<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-ini">server_host = &quot;127.0.0.1&quot;
-server_port = 48884</code></pre></div>
-<p>Save it, close it, and <strong>restart both Revit and Claude Code.</strong></p>
-<h3 id="step-4-the-claude-config" class="md-h3">Step 4 — the Claude config</h3>
-<p>The config points at the MCP executable inside the extension&#x27;s own virtual environment. On our machine:</p>
+<h3 id="step-3-install-the-mcp-server-in-claude-code" class="md-h3">Step 3 — install the MCP server in Claude Code</h3>
+<p>The tutorial&#x27;s route is to let Claude Code do the install rather than wire it by hand. Open Claude Code on a <strong>local</strong> environment, pointed at the folder from Step 2, and give it the repository:</p>
+<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code>https://github.com/mcp-servers-for-revit/mcp-server-for-revit-python</code></pre></div>
+<blockquote class="mdquote"><p>Install this MCP server for me and walk me through it.</p></blockquote>
+<p>Expect to approve file and command access more than once. If it stops and asks you to install the Python package manager yourself, hand it back:</p>
+<blockquote class="mdquote"><p>Install uv for me yourself.</p></blockquote>
+<p>Claude is unreliable about what it is allowed to do on your machine, so &quot;install it yourself&quot; is often the whole fix. This step is where most of the setup time goes.</p>
+<p><strong>If you would rather wire it by hand</strong>, the config points at the MCP executable inside the extension&#x27;s own virtual environment. On our machine:</p>
 <div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-json">{
   &quot;mcpServers&quot;: {
     &quot;revit-connector&quot;: {
@@ -140,13 +137,26 @@ server_port = 48884</code></pre></div>
 <div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-bash">claude mcp add revit-connector -- &quot;C:/Users/&lt;you&gt;/AppData/Roaming/pyRevit/Extensions/mcp-server-for-revit-python.extension/.venv/Scripts/mcp.exe&quot; run &quot;C:/Users/&lt;you&gt;/AppData/Roaming/pyRevit/Extensions/mcp-server-for-revit-python.extension/main.py&quot;</code></pre></div>
 <p>Reading that path: <code>.venv\Scripts\mcp.exe</code> is a <strong>Python virtual environment inside the extension</strong>, with the MCP tooling installed into it. Confirm it exists before you go looking for config problems:</p>
 <div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-powershell">Test-Path &quot;$env:APPDATA\pyRevit\Extensions\mcp-server-for-revit-python.extension\.venv\Scripts\mcp.exe&quot;</code></pre></div>
-<p>If that returns <code>False</code>, the venv has not been created and Claude will fail silently with no server. The BIM Pure tutorial&#x27;s approach is to point Claude Code at the extension folder and have it do the install; follow the repo&#x27;s own README for the dependency steps rather than guessing them.</p>
-<h3 id="step-5-verify" class="md-h3">Step 5 — verify</h3>
-<p>Open a Revit model, then ask Claude Code to confirm the connection. The tutorial suggests being explicit about the endpoint, because the server will otherwise try <code>localhost</code> and may resolve it differently:</p>
+<p>If that returns <code>False</code>, the venv has not been created and Claude will fail silently with no server. Follow the repo&#x27;s own README for the dependency steps rather than guessing them.</p>
+<h3 id="step-4-turn-on-the-pyrevit-routes-server" class="md-h3">Step 4 — turn on the pyRevit Routes server</h3>
+<p>This is the step that is easy to miss and without which nothing works.</p>
+<p>Open <strong>pyRevit settings → Routes</strong>, and turn on <strong>Routes Server (beta)</strong>.</p>
+<h3 id="step-5-bind-it-to-localhost" class="md-h3">Step 5 — bind it to localhost</h3>
+<p><strong>Do not skip this.</strong> By default the Routes server binds to <strong><code>0.0.0.0</code></strong> — every network interface on the machine. That exposes an endpoint that can run Python inside Revit to anything that can reach your machine.</p>
+<p>Open <code>pyRevit_config.ini</code>, in:</p>
+<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code>%APPDATA%\pyRevit</code></pre></div>
+<p>Find the <code>Routes</code> section and set:</p>
+<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-ini">server_host = &quot;127.0.0.1&quot;
+server_port = 48884</code></pre></div>
+<p>Save it, close it, and <strong>restart both Revit and Claude Code.</strong></p>
+<h3 id="step-6-verify" class="md-h3">Step 6 — verify</h3>
+<p>Open a Revit model — a detached copy, see below — then ask Claude Code to confirm the connection. The tutorial suggests being explicit about two things, because Claude gets stuck on both. The endpoint, since the server will otherwise try <code>localhost</code> and may resolve it differently:</p>
 <blockquote class="mdquote"><p>My pyRevit Routes server uses host 127.0.0.1 and port 48884 — make the MCP server connect to exactly that, and use 127.0.0.1, not localhost.</p></blockquote>
-<p>Then something harmless:</p>
+<p>And the Python, since <code>uv</code> is the most common thing to fail on a locked-down Windows machine:</p>
+<blockquote class="mdquote"><p>If uv fails to install Python, don&#x27;t get stuck on it — set the server up another way using my system Python instead, and update my MCP config to match.</p></blockquote>
+<p>Then ask for something harmless:</p>
 <blockquote class="mdquote"><p>What Revit version is open, what&#x27;s the document name, and how many levels does it have?</p></blockquote>
-<p>A real answer means you are connected. A general explanation of Revit levels means you are not.</p>
+<p>A real answer means you are connected. A general explanation of Revit levels means you are not. Expect to <strong>restart the Claude desktop app a few times</strong> before it takes.</p>
 <h2 id="route-b-writes-to-your-model" class="md-h2">Route B writes to your model</h2>
 <p>The extension exposes <strong><code>execute_revit_code</code></strong>, which runs generated Python against the Revit API. The tutorial&#x27;s own demonstration prompt is:</p>
 <blockquote class="mdquote"><p>Delete all trees visible in the active view.</p></blockquote>

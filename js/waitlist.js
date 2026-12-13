@@ -13,6 +13,7 @@
 
   var btn = form.querySelector('button[type="submit"]');
   var label = btn.innerHTML;
+  var honey = form.elements['website'];
   var MAILTO = 'info@urbandecoders.com';
   var configured = (form.dataset.kitForm || '').indexOf('YOUR_KIT') !== 0;
 
@@ -26,7 +27,20 @@
     return form.querySelectorAll('.wl__checks input:checked').length > 0;
   }
 
+  function honeyFilled() {
+    return !!(honey && honey.value && honey.value.trim());
+  }
+
   form.addEventListener('submit', function (e) {
+    /* The hidden 'website' field is a bot trap: people never see it, so
+       anything in it means we do not post to Kit. We say so rather than
+       faking success, because a password manager can fill a field with
+       this name and a real person must not be dropped on the floor. */
+    if (honeyFilled()) {
+      e.preventDefault();
+      say('We could not submit that automatically — please email ' + MAILTO + ' and we will add you by hand.', false);
+      return;
+    }
     if (!tracksChosen()) {
       e.preventDefault();
       say('Pick at least one track so we know what to tell you about.', false);

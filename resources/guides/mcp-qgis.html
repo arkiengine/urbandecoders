@@ -22,7 +22,7 @@
   "headline": "Connect QGIS to Claude",
   "description": "A working QGIS MCP setup using uvx, with the exact config we run, what Claude can then do to a project, and why you should keep a checkpoint before you let it.",
   "url": "https://www.urbandecoders.com/resources/guides/mcp-qgis.html",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-12-01",
   "author": { "@type": "Organization", "name": "Urban Decoders" },
   "publisher": { "@type": "Organization", "name": "Urban Decoders" }
 }
@@ -64,7 +64,7 @@
         <h1 class="display tpl-skilltitle">Connect QGIS to Claude</h1>
         <p class="lead">A working QGIS MCP setup using uvx, with the exact config we run, what Claude can then do to a project, and why you should keep a checkpoint before you let it.</p>
       </div>
-      <dl class="tpl-meta card"><div><dt>Software</dt><dd>QGIS</dd></div><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Reading</dt><dd>7 min</dd></div><div><dt>Updated</dt><dd>2026-11-16</dd></div></dl>
+      <dl class="tpl-meta card"><div><dt>Software</dt><dd>QGIS</dd></div><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Reading</dt><dd>7 min</dd></div><div><dt>Updated</dt><dd>2026-12-01</dd></div></dl>
     </div>
   </div>
 </section>
@@ -74,7 +74,7 @@
     <div class="tpl-doclayout">
       <nav class="tpl-toc" aria-label="On this page">
         <p class="tpl-toc__head">On this page</p>
-        <ul><li><a href="#what-you-get">What you get</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#claude-desktop">Claude Desktop</a></li><li><a href="#claude-code">Claude Code</a></li><li><a href="#a-note-on-pulling-from-a-branch-archive">A note on pulling from a branch archive</a></li><li><a href="#checking-it-worked">Checking it worked</a></li><li><a href="#before-you-let-it-loose">Before you let it loose</a></li><li><a href="#what-it-is-good-at">What it is good at</a></li><li><a href="#what-to-keep-away-from-it">What to keep away from it</a></li></ul>
+        <ul><li><a href="#what-you-get">What you get</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#the-qgis-plugin">The QGIS plugin</a></li><li><a href="#claude-desktop">Claude Desktop</a></li><li><a href="#claude-code">Claude Code</a></li><li><a href="#a-note-on-pulling-from-a-branch-archive">A note on pulling from a branch archive</a></li><li><a href="#checking-it-worked">Checking it worked</a></li><li><a href="#before-you-let-it-loose">Before you let it loose</a></li><li><a href="#what-it-is-good-at">What it is good at</a></li><li><a href="#what-to-keep-away-from-it">What to keep away from it</a></li></ul>
       </nav>
       <div class="tpl-doc">
         <figure class="guide-fig"><img src="../../assets/img/mcp/mcp-qgis.svg" alt="Connect QGIS to Claude — connection diagram" width="1200" height="440" loading="eager" decoding="async"><figcaption>Claude talks to QGIS over MCP: tool calls out, model state back. What installs where is in the steps below.</figcaption></figure>
@@ -85,13 +85,33 @@
 <p>That cuts both ways. It can also edit your layers. See <a href="#before-you-let-it-loose">Before you let it loose</a>.</p>
 <h2 id="what-you-need" class="md-h2">What you need</h2>
 <ul class="md-list">
-<li><strong>QGIS</strong>, installed and running.</li>
+<li><strong>QGIS 3.28 or newer</strong>, installed and running.</li>
 <li><strong><code>uv</code></strong> — the Python toolchain from Astral that provides <code>uvx</code>. <code>uvx</code> runs a Python tool without you installing it into an environment first, which is what makes this config a single line.</li>
-<li><strong>The QGIS MCP server.</strong> We use the one at <code>github.com/nkarasiak/qgis-mcp</code>, run directly from its archive.</li>
+<li><strong>The QGIS MCP plugin</strong>, installed inside QGIS from the Plugin Manager. This is the half that runs in QGIS&#x27;s own Python and listens for the connection.</li>
+<li><strong>The QGIS MCP server</strong>, which runs outside QGIS as its own process and is what Claude launches. We use the one at <code>github.com/nkarasiak/qgis-mcp</code>, run directly from its archive.</li>
 </ul>
-<p>Install <code>uv</code> from the official instructions at <code>docs.astral.sh/uv</code>. Afterwards, check it resolves:</p>
-<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-bash">uvx --version</code></pre></div>
+<h3 id="installing-uv" class="md-h3">Installing <code>uv</code></h3>
+<p>There is no separate <code>uvx</code> download — it ships inside <code>uv</code>, so install that. On Windows:</p>
+<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-powershell">winget install --id astral-sh.uv --source winget</code></pre></div>
+<p>If <code>winget</code> is not available, use Astral&#x27;s own installer:</p>
+<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-powershell">powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;</code></pre></div>
+<p>On macOS or Linux:</p>
+<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-bash">curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre></div>
+<p><strong>Open a new terminal afterwards.</strong> The installer puts <code>uv</code> on your <code>PATH</code>, but the shell you ran it in will not have picked that up. Then check it resolves:</p>
+<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-powershell">uvx --version</code></pre></div>
+<p>You do not need Python installed first — <code>uv</code> fetches and manages its own interpreter, and it does not touch the Python inside QGIS.</p>
+<p>Do this before you add the config below. <code>claude mcp add</code> and a hand-edited <code>claude_desktop_config.json</code> both store the literal string <code>uvx</code> and only resolve it when the server starts, so a missing <code>uv</code> does not produce an error at the point you configure it. It produces a server that silently fails to connect later.</p>
 <p>Note where it lives — on Windows it commonly lands in <code>C:\Users\&lt;you&gt;\.local\bin\uvx.exe</code>. You may need the full path in the config if that directory is not on Claude&#x27;s <code>PATH</code>.</p>
+<h2 id="the-qgis-plugin" class="md-h2">The QGIS plugin</h2>
+<p>Two pieces have to be in place and they are installed by different mechanisms. The <strong>plugin</strong> runs inside QGIS, in QGIS&#x27;s own Python, and listens on a local port. The <strong>server</strong> runs outside QGIS as its own process, launched by Claude through <code>uvx</code>. Installing either one does not install the other — the Plugin Manager only unpacks Python files into your QGIS profile, which is why <code>uv</code> above is a manual step.</p>
+<p>In QGIS: <strong>Plugins → Manage and Install Plugins</strong>, search for <strong>QGIS MCP</strong>, and install it.</p>
+<p>Then start the listener. The plugin adds a button to the plugin toolbar and an entry under <strong>Plugins → QGIS MCP</strong>:</p>
+<ul class="md-list">
+<li><strong>Run MCP</strong> starts the server on port <code>9876</code>. The button is a toggle, and once it is running its label changes to <code>MCP :9876</code> — that is how you confirm it is listening.</li>
+<li>The dropdown beside the button holds the <strong>Port</strong> and <strong>Auto-start on startup</strong>. Tick auto-start if you would rather not remember this step every session.</li>
+<li><strong>Configure…</strong> — also <strong>MCP Setup Configurator</strong> in the menu — opens a dialog that writes the client config for you. Pick your client, check the preview, and it produces the same entry as the commands below. It looks for <code>uv</code> on <code>PATH</code> and in the usual Windows install locations, so it can succeed where a hand-typed <code>uvx</code> fails.</li>
+</ul>
+<p><strong>Nothing works until that button is on.</strong> A correct <code>uv</code> install and a correct config still leave you with a server that has nothing to talk to, and from Claude&#x27;s side that looks identical to a broken config.</p>
 <h2 id="claude-desktop" class="md-h2">Claude Desktop</h2>
 <p>Open <code>%APPDATA%\Claude\claude_desktop_config.json</code> and add:</p>
 <div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-json">{
@@ -110,14 +130,15 @@
 <div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-json">&quot;command&quot;: &quot;C:/Users/&lt;you&gt;/.local/bin/uvx.exe&quot;</code></pre></div>
 <p><strong>Quit Claude Desktop completely and reopen it.</strong> On Windows, check the system tray — closing the window is not enough.</p>
 <h2 id="claude-code" class="md-h2">Claude Code</h2>
-<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-bash">claude mcp add qgis -- uvx --from https://github.com/nkarasiak/qgis-mcp/archive/refs/heads/main.zip qgis-mcp-server</code></pre></div>
+<p><code>-s user</code> registers the server for your whole account. Without it the entry lands in a project-scoped <code>.mcp.json</code> and the connection is gone as soon as you work in another folder.</p>
+<div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-bash">claude mcp add -s user qgis -- uvx --from https://github.com/nkarasiak/qgis-mcp/archive/refs/heads/main.zip qgis-mcp-server</code></pre></div>
 <p>Then:</p>
 <div class="codeblock"><button class="codeblock__copy" type="button" data-copy>Copy</button><pre><code class="lang-bash">claude mcp list</code></pre></div>
 <h2 id="a-note-on-pulling-from-a-branch-archive" class="md-h2">A note on pulling from a branch archive</h2>
 <p>That URL points at the <strong><code>main</code> branch archive</strong>, so every time the server starts you get whatever is on <code>main</code> at that moment. It is convenient and it is not reproducible.</p>
 <p>If you want the behaviour to stay still, point <code>--from</code> at a tagged release or a specific commit archive instead, and note which one you pinned. On a project where the GIS work matters, pin it.</p>
 <h2 id="checking-it-worked" class="md-h2">Checking it worked</h2>
-<p>Start QGIS, open a project, then ask Claude:</p>
+<p>Start QGIS, open a project, check that <strong>Run MCP</strong> is on, then ask Claude:</p>
 <blockquote class="mdquote"><p>What layers are in my QGIS project, and what CRS is each one in?</p></blockquote>
 <p>If the connection is live you get an answer about your actual project. If you get a general explanation of what layers are, the server did not connect — see the troubleshooting section of the <a href="mcp-what-it-is.html#checking-it-worked">MCP primer</a>.</p>
 <h2 id="before-you-let-it-loose" class="md-h2">Before you let it loose</h2>
