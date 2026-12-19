@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="192x192" href="assets/favicon-192.png">
-<link rel="stylesheet" href="styles.css?v=20261009">
+<link rel="stylesheet" href="studio.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,30 +27,40 @@
   "url": "https://www.urbandecoders.com/platform.html"
 }
 </script>
+<link rel="stylesheet" href="navigation.css?v=2027-experiences">
+<script defer src="js/navigation.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav studio-nav">
   <div class="nav__inner">
-    <a class="brand" href="index.html" aria-label="Urban Decoders home">
-      <img class="brand__wordmark" src="assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120">
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a class="nav__link" href="platform.html" aria-current="page">Platform</a>
-      <a class="nav__link" href="services.html">Services</a>
-      <a class="nav__link" href="case-studies.html">Work</a>
-      <a class="nav__link" href="courses.html">Courses</a>
-      <a class="nav__link" href="resources/">Resources</a>
-      <a class="nav__link" href="blog.html">Blog</a>
-      <a class="nav__link" href="about.html">About</a>
-    </nav>
+    <a class="brand" href="index.html" aria-label="Urban Decoders home"><img class="brand__wordmark" src="assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120"></a>
     <div class="nav__cta">
-      <a class="btn btn--primary btn--sm btn--mono" href="contact.html">Start a twin <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="btn btn--primary btn--sm btn--mono" href="contact.html">Get in touch <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
       <div class="lang-switch" role="group" aria-label="Language / 言語">
         <a class="lang-switch__opt" href="ja/platform.html" hreflang="ja" lang="ja" aria-label="日本語 (JP)">JP</a>
         <a class="lang-switch__opt" href="platform.html" hreflang="en" lang="en" aria-label="English (EN)" aria-current="true">EN</a>
       </div>
+      <button class="menu-trigger" type="button" aria-controls="primary" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
+    <nav class="nav__links" id="primary" aria-label="Main navigation">
+        <div class="products-menu">
+          <a class="nav__link" href="index.html#services">Services</a>
+          <button class="products-trigger" type="button" aria-controls="product-links" aria-label="Services menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></button>
+          <div class="product-links" id="product-links" hidden>
+            <a href="index.html#product-house"><img width="55" height="37" src="assets/house/space_garden-front.webp" alt=""><span><small>01 / House</small>Interactive House Experiences</span></a>
+            <a href="index.html#product-apartment"><img width="55" height="37" src="assets/images/apartment.jpg" alt=""><span><small>02 / Building</small>Interactive Apartment Experiences</span></a>
+            <a href="index.html#product-masterplan"><img width="55" height="37" src="assets/images/masterplan.jpg" alt=""><span><small>03 / Masterplan</small>Interactive Masterplan Experiences</span></a>
+            <a href="platform.html">Explore the platform <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="nav__link" href="courses.html">Courses</a>
+        <a class="nav__link" href="case-studies.html">Work</a>
+        <a class="nav__link" href="resources/index.html">Blog &amp; Resources</a>
+        <!-- <a class="nav__link" href="about.html">About</a> -->
+        <!-- <a class="nav__link" href="index.html#youtube">YouTube</a> -->
+        <a class="nav__link small-cta" href="contact.html">Get in touch</a>
+    </nav>
   </div>
 </header>
 <main id="main">
@@ -119,9 +129,9 @@
         <div class="cap__media"><img src="assets/twin/caps/pois.jpg" alt="POI data in the Stockport East twin" loading="lazy" width="640" height="360"></div>
         <div class="cap__body"><span class="cap__g">Data on the model</span><b>POI data</b><span>Places, amenities and landmarks with distances and media.</span></div>
       </div>
-      <div class="cap" tabindex="0" role="button" aria-label="Design configurators: play demo clip" data-video="assets/twin/configurator.mp4">
-        <div class="cap__media"><img src="assets/twin/caps/configurator.jpg" alt="Design configurators in the Stockport East twin" loading="lazy" width="640" height="360"></div>
-        <div class="cap__body"><span class="cap__g">Design and present</span><b>Design configurators</b><span>Massing, facade and material options on live sliders with the numbers attached.</span></div>
+      <div class="cap" tabindex="0" role="button" aria-label="Interactive design experiences: play demo clip" data-video="assets/twin/configurator.mp4">
+        <div class="cap__media"><img src="assets/twin/caps/configurator.jpg" alt="Interactive design experiences in the Stockport East twin" loading="lazy" width="640" height="360"></div>
+        <div class="cap__body"><span class="cap__g">Design and present</span><b>Interactive design experiences</b><span>Massing, facade and material options on live sliders with the numbers attached.</span></div>
       </div>
       <div class="cap" tabindex="0" role="button" aria-label="Measuring tools: play demo clip" data-video="assets/twin/measuring.mp4">
         <div class="cap__media"><img src="assets/twin/caps/measuring.jpg" alt="Measuring tools in the Stockport East twin" loading="lazy" width="640" height="360"></div>
@@ -136,12 +146,12 @@
         <div class="cap__body"><span class="cap__g">Design and present</span><b>Night scenes</b><span>Street and facade lighting after dark, for the night-time economy and safety reviews.</span></div>
       </div>
       <div class="cap" tabindex="0" role="button" aria-label="Ask the model: play demo clip" data-video="assets/tokyo/tokyo-ai-chat.mp4">
-        <div class="cap__media"><img src="assets/tokyo/caps/tokyo-ai-chat.jpg" alt="Ask the model panel driving the capsule tower configurator in the Tokyo twin" loading="lazy" width="640" height="360"></div>
+        <div class="cap__media"><img src="assets/tokyo/caps/tokyo-ai-chat.jpg" alt="Ask the model panel driving the capsule tower model in the Tokyo twin" loading="lazy" width="640" height="360"></div>
         <div class="cap__body"><span class="cap__g">Ask and generate</span><b>Ask the model</b><span>Type a change in plain language and the definition runs it, with the new figures returned.</span></div>
       </div>
-      <div class="cap" tabindex="0" role="button" aria-label="Landmark configurators: play demo clip" data-video="assets/tokyo/tokyo-capsule-config.mp4">
-        <div class="cap__media"><img src="assets/tokyo/caps/tokyo-capsule-config.jpg" alt="Nakagin Capsule Tower configurator running in the Tokyo twin" loading="lazy" width="640" height="360"></div>
-        <div class="cap__body"><span class="cap__g">Design and present</span><b>Landmark configurators</b><span>A real building rebuilt as a live definition on its own site, with its schedule attached.</span></div>
+      <div class="cap" tabindex="0" role="button" aria-label="Interactive landmarks: play demo clip" data-video="assets/tokyo/tokyo-capsule-config.mp4">
+        <div class="cap__media"><img src="assets/tokyo/caps/tokyo-capsule-config.jpg" alt="Nakagin Capsule Tower model running in the Tokyo twin" loading="lazy" width="640" height="360"></div>
+        <div class="cap__body"><span class="cap__g">Design and present</span><b>Interactive landmarks</b><span>A real building rebuilt as a live definition on its own site, with its schedule attached.</span></div>
       </div>
       <div class="cap" tabindex="0" role="button" aria-label="Open city data: play demo clip" data-video="assets/tokyo/tokyo-gis.mp4">
         <div class="cap__media"><img src="assets/tokyo/caps/tokyo-gis.jpg" alt="Ward boundaries and open city data layers over central Tokyo" loading="lazy" width="640" height="360"></div>
@@ -214,27 +224,31 @@
         <a class="brand" href="index.html" aria-label="Urban Decoders home">
           <img class="brand__wordmark" src="assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120">
         </a>
-        <p>Urban digital twin studio for planning, development and design. Stockport, Greater Manchester, working across the UK and internationally.</p>
+        <p>AI and interactive 3D for architecture, real estate and planning. Based in Stockport, Greater Manchester, working across the UK and internationally.</p>
         <div class="footer__badges"><img class="nv" src="assets/logos/nvidia-inception.svg" alt="NVIDIA Inception Program member" width="93" height="40" loading="lazy"><img class="epic" src="assets/logos/epic-megagrants.svg" alt="Epic MegaGrants Recipient" width="46" height="48" loading="lazy"></div>
       </div>
       <div>
         <h4>Studio</h4>
         <ul>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="digital-twins.html">Urban digital twins</a></li>
           <li><a href="platform.html">Platform</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="digital-twins.html#arki-engine">Arki Engine</a></li>
           <li><a href="case-studies.html">Work</a></li>
           <li><a href="courses.html">Courses</a></li>
-          <li><a href="about.html">About</a></li>
+          <!-- <li><a href="about.html">About</a></li> -->
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h4>Blog &amp; Resources</h4>
         <ul>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="resources/">All resources</a></li>
-          <li><a href="resources/skills/">Skills library</a></li>
-          <li><a href="resources/guides/">MCP installations &amp; guides</a></li>
-          <li><a href="platform.html#capabilities">Capabilities</a></li>
+          <li><a href="resources/index.html">All resources</a></li>
+          <li><a href="resources/index.html#blog">Blog articles</a></li>
+          <li><a href="resources/skills/index.html">Skills library</a></li>
+          <li><a href="resources/guides/index.html">MCP installations &amp; guides</a></li>
+          <li><a href="lab.html">Lab</a></li>
+          <li><a href="masterplans/index.html">Masterplans map</a></li>
+          <!-- <li><a href="index.html#youtube">YouTube tutorials</a></li> -->
           <li><a href="contact.html">Book a scoping call</a></li>
         </ul>
       </div>
@@ -248,17 +262,14 @@
     </div>
     <div class="footbar" aria-hidden="true"></div>
     <div class="footer__bottom">
-      <p>&copy; 2026 Urban Decoders. All rights reserved.</p>
+      <p>&copy; 2027 Urban Decoders. All rights reserved.</p>
       <div class="social">
-        <a href="#" aria-label="Urban Decoders on LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 21 11 21 14.1V21h-4v-6.1c0-1.45-.03-3.3-2-3.3-2 0-2.3 1.57-2.3 3.2V21H9z"/></svg>
-        </a>
         <a href="https://www.instagram.com/urbandecoders/" target="_blank" rel="noopener" aria-label="Urban Decoders on Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://www.youtube.com/@Urban_Decoders" target="_blank" rel="noopener" aria-label="Urban Decoders on YouTube">
+        <!-- <a href="https://www.youtube.com/@Urban_Decoders" target="_blank" rel="noopener" aria-label="Urban Decoders on YouTube">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.77-1.77C19.3 5.1 12 5.1 12 5.1s-7.3 0-8.83.43A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.77 1.77C4.7 18.9 12 18.9 12 18.9s7.3 0 8.83-.43a2.5 2.5 0 0 0 1.77-1.77C23 15.2 23 12 23 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
-        </a>
+        </a> -->
       </div>
     </div>
   </div>

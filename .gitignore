@@ -29,3 +29,8 @@ Desktop.ini
 
 # Python bytecode from tools/
 __pycache__/
+
+# Local planning and comparisons
+/Website-plan.md
+/Website-plan.html
+/render-preview.html

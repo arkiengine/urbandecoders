@@ -3,93 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI for Masterplanning &amp; Digital Twins — Course | Urban Decoders</title>
-<meta name="description" content="Take a real site from open GIS data to a masterplan somebody can walk through in Unreal — options they switch between, with the density, GFA and unit numbers moving on screen as they do.">
+<title>Build an interactive masterplan — AI &amp; 3D course | Urban Decoders</title>
+<meta name="description" content="Build a clickable site plan with three layouts, selectable plots, sun studies and section films.">
 <link rel="canonical" href="https://www.urbandecoders.com/courses/ai-masterplanning.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI for Masterplanning &amp; Digital Twins — Course | Urban Decoders">
-<meta property="og:description" content="Take a real site from open GIS data to a masterplan somebody can walk through in Unreal — options they switch between, with the density, GFA and unit numbers moving on screen as they do.">
-<meta property="og:image" content="https://www.urbandecoders.com/assets/img/courses/ai-masterplanning.jpg">
+<meta property="og:title" content="Build an interactive masterplan — AI &amp; 3D course | Urban Decoders">
+<meta property="og:description" content="Build a clickable site plan with three layouts, selectable plots, sun studies and section films.">
+<meta property="og:image" content="https://www.urbandecoders.com/assets/images/masterplan.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="192x192" href="../assets/favicon-192.png">
-<link rel="stylesheet" href="../styles.css?v=20261202">
+<link rel="stylesheet" href="../studio.css">
 <link rel="stylesheet" href="../resources/resources.css?v=20261202">
-<link rel="stylesheet" href="../courses/courses.css?v=20261202">
+<link rel="stylesheet" href="../courses/courses.css?v=2027-scenes">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Course",
-  "name": "AI for Masterplanning &amp; Digital Twins",
-  "description": "Take a real site from open GIS data to a masterplan somebody can walk through in Unreal — options they switch between, with the density, GFA and unit numbers moving on screen as they do.",
+  "name": "Build an interactive masterplan",
+  "description": "Build a clickable site plan with three layouts, selectable plots, sun studies and section films.",
   "url": "https://www.urbandecoders.com/courses/ai-masterplanning.html",
-  "courseMode": "online",
-  "educationalLevel": "Intermediate to Advanced",
-  "provider": { "@type": "Organization", "name": "Urban Decoders", "url": "https://www.urbandecoders.com" }
+  "image": "https://www.urbandecoders.com/assets/images/masterplan.jpg",
+  "educationalLevel": "Intermediate to advanced",
+  "provider": {
+    "@type": "Organization",
+    "name": "Urban Decoders",
+    "url": "https://www.urbandecoders.com/"
+  }
 }
 </script>
+<link rel="stylesheet" href="../navigation.css?v=2027-experiences">
+<script defer src="../js/navigation.js"></script>
+<link rel="stylesheet" href="../courses/books.css?v=2027-waitlist">
+<script defer src="../courses/books.js?v=2027-1"></script>
+<link rel="stylesheet" href="preview.css">
+<script src="preview.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav studio-nav">
   <div class="nav__inner">
-    <a class="brand" href="../index.html" aria-label="Urban Decoders home">
-      <img class="brand__wordmark" src="../assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120">
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a class="nav__link" href="../platform.html">Platform</a>
-      <a class="nav__link" href="../services.html">Services</a>
-      <a class="nav__link" href="../case-studies.html">Work</a>
-      <a class="nav__link" href="../courses.html" aria-current="page">Courses</a>
-      <a class="nav__link" href="../resources/">Resources</a>
-      <a class="nav__link" href="../blog.html">Blog</a>
-      <a class="nav__link" href="../about.html">About</a>
-    </nav>
+    <a class="brand" href="../index.html" aria-label="Urban Decoders home"><img class="brand__wordmark" src="../assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120"></a>
     <div class="nav__cta">
-      <a class="btn btn--primary btn--sm btn--mono" href="#waitlist">Join the waiting list <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="btn btn--primary btn--sm btn--mono" href="#waitlist">Join waiting list <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
+      
+      <button class="menu-trigger" type="button" aria-controls="primary" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
+    <nav class="nav__links" id="primary" aria-label="Main navigation">
+        <div class="products-menu">
+          <a class="nav__link" href="../index.html#services">Services</a>
+          <button class="products-trigger" type="button" aria-controls="product-links" aria-label="Services menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></button>
+          <div class="product-links" id="product-links" hidden>
+            <a href="larkwood/index.html"><img width="55" height="37" src="../assets/house/space_garden-front.webp" alt=""><span><small>01 / House</small>Interactive House Experiences</span></a>
+            <a href="../index.html#product-apartment"><img width="55" height="37" src="../assets/images/apartment.jpg" alt=""><span><small>02 / Building</small>Interactive Apartment Experiences</span></a>
+            <a href="../index.html#product-masterplan"><img width="55" height="37" src="../assets/images/masterplan.jpg" alt=""><span><small>03 / Masterplan</small>Interactive Masterplan Experiences</span></a>
+            <a href="../platform.html">Explore the platform <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="nav__link" href="../courses.html" aria-current="page">Courses</a>
+        <a class="nav__link" href="../case-studies.html">Work</a>
+        <a class="nav__link" href="../resources/index.html">Blog &amp; Resources</a>
+        <!-- <a class="nav__link" href="../about.html">About</a> -->
+        <!-- <a class="nav__link" href="../index.html#youtube">YouTube</a> -->
+        <a class="nav__link small-cta" href="#waitlist">Join waiting list</a>
+    </nav>
   </div>
 </header>
 <main id="main">
 
-<section class="page-head glow-top tpl-head tpl-head--skill">
+<section class="volume-intro">
   <div class="wrap">
     <nav class="tpl-crumb" aria-label="Breadcrumb">
       <a href="../courses.html">Courses</a><span aria-hidden="true">/</span>
-      <span>Track 02</span>
+      <span>03 · Masterplan</span>
     </nav>
-    <div class="tpl-skillhead">
-      <div class="stack">
-        <div class="badge-row"><span class="pill pill--brand"><span class="dot dot--green"></span> Waiting list open</span><span class="tag">Intermediate → Advanced</span></div>
-        <h1 class="display tpl-skilltitle">AI for Masterplanning &amp; Digital Twins</h1>
-        <p class="lead">A masterplan is argued over, not admired, and the arguments are about density, overshadowing, access and whether the numbers hold. This track builds a small district the whole way: site data pulled and cleaned in QGIS, coordinates that survive the journey, massing generated from rules rather than pushed around by hand, and a packaged Unreal build where a committee can switch between option A, B and C and watch the figures change with them. You start from our Unreal template, so the engine work is dressing your scheme rather than learning Blueprints from zero.</p>
-        <div class="wrap-btns mt-6"><a class="btn btn--primary" href="#waitlist">Join the waiting list</a><a class="btn btn--outline" href="#curriculum">Jump to the curriculum</a></div>
+    <div class="volume-layout">
+      <div class="volume-text">
+        <span class="eyebrow">Waiting list open</span>
+        <h1 class="display">Build an interactive masterplan<span>.</span></h1>
+        <p class="lead">Turn a site model into a browser presentation. Use matched aerial renders to compare three proposals, then link each plot to its figures, street views and shadow studies. Explore the Stockport East films for reference.</p>
+        <div class="wrap-btns">
+          <a class="btn btn--primary" href="#waitlist">Join waiting list</a>
+          <a class="btn btn--outline" href="#preview">Free preview</a>
+          <a class="btn btn--outline" href="#curriculum">Curriculum</a>
+        </div>
+        <div class="volume-links">
+          <a href="../index.html#product-masterplan">Watch the reference films <span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/watch?v=aKi1Q3JRn7U" target="_blank" rel="noopener">Free tutorial · Add a model to a city <span aria-hidden="true">↗</span></a>
+          <a href="../masterplans/index.html">Masterplans map <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <dl class="tpl-meta card">
-        <div><dt>Status</dt><dd>In production</dd></div>
-        <div><dt>Level</dt><dd>Intermediate → Advanced</dd></div>
-        <div><dt>Length</dt><dd>10 modules · ~14 hours</dd></div>
-        <div><dt>Format</dt><dd>Self-paced + live Q&amp;A</dd></div>
-        <div><dt>Software</dt><dd>Claude, QGIS, Rhino &amp; Grasshopper, Unreal Engine 5, Datasmith, PCG, Python</dd></div>
-      </dl>
+      <button type="button" class="turn-volume" aria-label="Show contents" disabled>
+        <span class="book-stage" data-scene="masterplan">
+          <span class="book" aria-hidden="true">
+            <span class="jacket">
+              <img class="jacket-image" src="../assets/images/masterplan.jpg" alt="" width="1600" height="900">
+              <span class="jacket-brand"><img src="../assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 03</b></span>
+              <span class="jacket-title"><small>Interactive</small>Masterplan<span>Experience</span></span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+            <span class="book-spine"><b>03</b><span>Interactive masterplan experience</span><b>UD</b></span>
+            <span class="book-pages"></span>
+            <span class="jacket-back">
+              <span class="jacket-index">Vol. 03 / Masterplan</span>
+              <b>What you’ll build</b>
+              <span class="jacket-step">Frame the site</span><span class="jacket-step">Test three layouts</span><span class="jacket-step">Connect the plots</span><span class="jacket-step">Study sun and sections</span><span class="jacket-step">Publish the masterplan</span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="book-summary" hidden>Frame the site. Test three layouts. Connect the plots. Study sun and sections. Publish the masterplan.</span>
+        </span>
+        <span class="turn-label" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8c4-4 15-3 18 2s-4 8-11 8M4 3v5h5M2 12c0 2 2 4 5 5"/></svg>
+          <span>Show contents</span>
+        </span>
+      </button>
     </div>
+    <dl class="volume-spec">
+      <div><dt>Level</dt><dd>Intermediate to advanced</dd></div>
+      <div><dt>Course outline</dt><dd>10 modules · ~14 hours</dd></div>
+      <div><dt>Tools</dt><dd>Blender, Claude, HTML and JavaScript. QGIS and Runway are optional.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="section--tight">
+<section class="section build-guide" id="preview" aria-labelledby="guide-title">
   <div class="wrap">
-    <img class="course-hero" src="../assets/img/courses/ai-masterplanning.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="stack" style="max-width:54ch; margin-bottom:32px">
-      <span class="eyebrow">Outcomes</span>
-      <h2 class="section-title">What you will be able to do.</h2>
-    </div>
-    <div class="out"><div class="out__item"><h3>Assemble a real site</h3><p>Terrain, footprints, heights, constraints and policy layers from the open data that genuinely exists, with the licence read.</p></div><div class="out__item"><h3>Get the coordinates right</h3><p>A projected CRS in metres, a declared origin, and a position you verified against something independent.</p></div><div class="out__item"><h3>Generate massing from rules</h3><p>Plot subdivision, frontages, setbacks, storeys and GFA written as logic you can defend in a meeting.</p></div><div class="out__item"><h3>Compare options honestly</h3><p>Three schemes that differ only in what you changed, with density, overshadowing and access measured rather than asserted.</p></div><div class="out__item"><h3>Hand over something walkable</h3><p>A packaged Unreal build with option switching and a metrics overlay, that opens on somebody else's machine without you there.</p></div></div>
+    <span class="eyebrow">Free course preview</span>
+    <h2 class="section-title" id="guide-title">The build in five steps<span class="text-red">.</span></h2>
+    <div class="lesson-nav" role="group" aria-label="Preview steps" hidden><button type="button" aria-controls="step-1" aria-pressed="false"><span>01</span> Frame the site</button><button type="button" aria-controls="step-2" aria-pressed="false"><span>02</span> Test three layouts</button><button type="button" aria-controls="step-3" aria-pressed="false"><span>03</span> Connect the plots</button><button type="button" aria-controls="step-4" aria-pressed="false"><span>04</span> Study sun and sections</button><button type="button" aria-controls="step-5" aria-pressed="false"><span>05</span> Publish the masterplan</button></div>
+      <article class="lesson" id="step-1">
+        <div class="lesson-media"><img src="../assets/images/masterplan.jpg" alt="Set the site boundary" loading="lazy"></div>
+        <div class="lesson-text">
+          <span class="eyebrow">Step 01 / 05</span>
+          <h3>Set the site boundary</h3><p>Start with a site plan or a georeferenced model. Pick a boundary and identify the streets and landmarks that should stay visible when a proposal changes.</p>
+          <details class="sample-prompt" open><summary>Example prompt</summary>
+            <p>Read my site schedule and group the layers into existing context, development plots and proposed buildings. List missing heights or coordinate information before generating any geometry.</p><button type="button" hidden aria-live="polite">Copy prompt</button>
+          </details>
+          <a href="#m1">Modules 01 &amp; 02 ↓</a>
+        </div>
+      </article>
+      <article class="lesson" id="step-2">
+        <div class="lesson-media"><video src="../assets/films/stockport.mp4" poster="../assets/images/stockport.jpg" controls playsinline preload="none" aria-label="Compare building heights"></video></div>
+        <div class="lesson-text">
+          <span class="eyebrow">Step 02 / 05</span>
+          <h3>Compare building heights</h3><p>Use one context model and three separate proposals. Keep the camera over the same spot so a change of layout reads clearly against the streets around it.</p>
+          <details class="sample-prompt" open><summary>Example prompt</summary>
+            <p>Create three Blender collections for the supplied proposals. Keep the context linked and the camera locked. Export a view per option with its plot IDs and the supplied floor areas.</p><button type="button" hidden aria-live="polite">Copy prompt</button>
+          </details>
+          <a href="#m3">Modules 03 &amp; 04 ↓</a>
+        </div>
+      </article>
+      <article class="lesson" id="step-3">
+        <div class="lesson-media"><img src="../assets/img/svc-plan-options.jpg" alt="Select a development plot" loading="lazy"></div>
+        <div class="lesson-text">
+          <span class="eyebrow">Step 03 / 05</span>
+          <h3>Select a development plot</h3><p>Turn the overview into a clickable plan. A visitor can select a plot and keep it in view while switching between proposals.</p>
+          <details class="sample-prompt" open><summary>Example prompt</summary>
+            <p>Build a browser viewer from my aerial renders and plot polygons. Keep the selected plot when switching options. If it disappears, explain the change and return to the overview.</p><button type="button" hidden aria-live="polite">Copy prompt</button>
+          </details>
+          <a href="#m5">Modules 05 &amp; 06 ↓</a>
+        </div>
+      </article>
+      <article class="lesson" id="step-4">
+        <div class="lesson-media"><video src="../assets/films/sun.mp4" poster="../assets/images/sun.jpg" controls playsinline preload="none" aria-label="See the impact at street level"></video></div>
+        <div class="lesson-text">
+          <span class="eyebrow">Step 04 / 05</span>
+          <h3>See the impact at street level</h3><p>Use the Stockport East sun study as a reference. Compare identical times and viewpoints across proposals, keeping the simulation frames separate from any AI styling.</p>
+          <details class="sample-prompt" open><summary>Example prompt</summary>
+            <p>Build a time picker using my supplied shadow frames. Show the recorded date, local time and scheme for each image. Flag missing frames and never synthesise an intermediate shadow.</p><button type="button" hidden aria-live="polite">Copy prompt</button>
+          </details>
+          <a href="#m7">Modules 07 &amp; 08 ↓</a>
+        </div>
+      </article>
+      <article class="lesson" id="step-5">
+        <div class="lesson-media"><video src="../assets/films/section.mp4" poster="../assets/images/section.jpg" controls playsinline preload="none" aria-label="Guide a design review"></video></div>
+        <div class="lesson-text">
+          <span class="eyebrow">Step 05 / 05</span>
+          <h3>Guide a design review</h3><p>Let a reviewer move between a site overview, a selected plot and supporting clips. Preserve their choice when they copy the link for a colleague.</p>
+          <details class="sample-prompt" open><summary>Example prompt</summary>
+            <p>Add a share link with the current scheme, plot and view. Restore it on load, fall back to the site overview for invalid IDs and provide static images when video is unavailable.</p><button type="button" hidden aria-live="polite">Copy prompt</button>
+          </details>
+          <a href="#m9">Modules 09 &amp; 10 ↓</a>
+        </div>
+      </article>
   </div>
 </section>
 
@@ -98,76 +196,56 @@
     <div class="tpl-doclayout">
       <nav class="tpl-toc" aria-label="Modules">
         <p class="tpl-toc__head">Curriculum</p>
-        <ul><li><a href="#m1">01 &nbsp;What the masterplan has to answer</a></li><li><a href="#m2">02 &nbsp;Site data in QGIS</a></li><li><a href="#m3">03 &nbsp;Coordinates, properly</a></li><li><a href="#m4">04 &nbsp;From GIS to geometry</a></li><li><a href="#m5">05 &nbsp;Massing by rule, not by hand</a></li><li><a href="#m6">06 &nbsp;The numbers</a></li><li><a href="#m7">07 &nbsp;Into Unreal</a></li><li><a href="#m8">08 &nbsp;Dressing the scheme</a></li><li><a href="#m9">09 &nbsp;Interaction people can use</a></li><li><a href="#m10">10 &nbsp;Film, package and hand over</a></li></ul>
+        <ul><li><a href="#m1">01 &nbsp;Define the planning question</a></li><li><a href="#m2">02 &nbsp;Prepare the site model</a></li><li><a href="#m3">03 &nbsp;Model the alternatives</a></li><li><a href="#m4">04 &nbsp;Match the aerial views</a></li><li><a href="#m5">05 &nbsp;Build the draft plan viewer</a></li><li><a href="#m6">06 &nbsp;Add scheme comparisons</a></li><li><a href="#m7">07 &nbsp;Render a sun study</a></li><li><a href="#m8">08 &nbsp;Cut a site section</a></li><li><a href="#m9">09 &nbsp;Assemble the review sequence</a></li><li><a href="#m10">10 &nbsp;Deliver the web presentation</a></li></ul>
       </nav>
       <div class="tpl-doc">
         <div class="stack" style="max-width:54ch; margin-bottom:30px">
           <span class="eyebrow">Curriculum</span>
           <h2 class="section-title">10 modules.</h2>
-          <p class="lead">Draft structure. It will move as we build and test the material &mdash;
-          waiting-list members get told when it changes, and get a say.</p>
+          <p class="lead">This draft outline shows the project from setup to handover. Lessons may change before launch.</p>
         </div>
-        <ol class="mods"><li class="mod" id="m1">
-  <div class="mod__no">01</div>
-  <div class="mod__body">
-    <h3>What the masterplan has to answer</h3>
-    <ul><li>Question-first: the decisions this model exists to support</li><li>Level of detail as a budget, set before anybody models anything</li><li>Tools installed and verified, with the template open</li><li>Where AI helps in this pipeline, and where it will quietly invent</li></ul>
-  </div>
-</li><li class="mod" id="m2">
-  <div class="mod__no">02</div>
-  <div class="mod__body">
-    <h3>Site data in QGIS</h3>
-    <ul><li>Terrain, footprints, heights, boundaries, transport and constraints</li><li>OSM and national open data — what is really in it, and what is missing</li><li>Cleaning and clipping to a study area you can actually run</li><li>Licensing, attribution and the layers you cannot publish</li></ul>
-  </div>
-</li><li class="mod" id="m3">
-  <div class="mod__no">03</div>
-  <div class="mod__body">
-    <h3>Coordinates, properly</h3>
-    <ul><li>CRS and EPSG for people who have been bitten once</li><li>Choosing a projected CRS in metres and declaring a site origin</li><li>Large coordinates, float precision, and where the jitter starts</li><li>Verifying position against an independent source — every time</li></ul>
-  </div>
-</li><li class="mod" id="m4">
-  <div class="mod__no">04</div>
-  <div class="mod__body">
-    <h3>From GIS to geometry</h3>
-    <ul><li>Terrain mesh and context massing from footprints and heights</li><li>Into Rhino on the right origin, at the right scale, facing the right way</li><li>Python written by Claude for the repetitive half of the job</li><li>The one-metre error, and the check that catches it</li></ul>
-  </div>
-</li><li class="mod" id="m5">
-  <div class="mod__no">05</div>
-  <div class="mod__body">
-    <h3>Massing by rule, not by hand</h3>
-    <ul><li>Plot subdivision, frontages and setbacks in Grasshopper</li><li>Storeys, heights and GFA as parameters rather than decisions</li><li>Claude writing and debugging the definition alongside you</li><li>Three options out of one set of rules</li></ul>
-  </div>
-</li><li class="mod" id="m6">
-  <div class="mod__no">06</div>
-  <div class="mod__body">
-    <h3>The numbers</h3>
-    <ul><li>Density, GFA, unit mix and parking straight off the geometry</li><li>Sunlight and overshadowing against the real context, not a flat plane</li><li>Access, walking isochrones and catchments</li><li>A comparison table a committee can read in two minutes</li></ul>
-  </div>
-</li><li class="mod" id="m7">
-  <div class="mod__no">07</div>
-  <div class="mod__body">
-    <h3>Into Unreal</h3>
-    <ul><li>The template: project settings, units and origin, and why they are set so</li><li>Datasmith out of Rhino with the hierarchy and naming intact</li><li>Landscape and terrain, and getting your site to sit on it</li><li>A performance budget agreed before a single tree</li></ul>
-  </div>
-</li><li class="mod" id="m8">
-  <div class="mod__no">08</div>
-  <div class="mod__body">
-    <h3>Dressing the scheme</h3>
-    <ul><li>Master materials — ground, glass, concrete, metal, planting</li><li>PCG for vegetation, street furniture and people</li><li>Light and time of day that read as a place rather than a render</li><li>What to detail, and what to leave honestly as massing</li></ul>
-  </div>
-</li><li class="mod" id="m9">
-  <div class="mod__no">09</div>
-  <div class="mod__body">
-    <h3>Interaction people can use</h3>
-    <ul><li>Switching options at the press of a key</li><li>The metrics overlay, driven by a data table you edit</li><li>Walk and fly, at a human eye height, with sane speeds</li><li>Nothing that needs you in the room to operate it</li></ul>
-  </div>
-</li><li class="mod" id="m10">
-  <div class="mod__no">10</div>
-  <div class="mod__body">
-    <h3>Film, package and hand over</h3>
-    <ul><li>Sequencer: the three shots a masterplan actually needs</li><li>Packaging a build that opens on a client's laptop</li><li>What to send a planning authority, and in what format</li><li>Documentation and versioning, so it survives the next revision</li></ul>
-  </div>
-</li></ol>
+        <ol class="mods">
+          <li class="mod" id="m1">
+            <div class="mod__no">01</div>
+            <div class="mod__body"><h3>Define the planning question</h3><ul><li>Choose which layouts, building heights and public spaces to compare.</li><li>Mark a boundary and agree on the views that will show the differences.</li></ul></div>
+          </li>
+          <li class="mod" id="m2">
+            <div class="mod__no">02</div>
+            <div class="mod__body"><h3>Prepare the site model</h3><ul><li>Bring site drawings into Blender or clip terrain and building data in QGIS.</li><li>Check the scale, north direction and origin against two known points.</li></ul></div>
+          </li>
+          <li class="mod" id="m3">
+            <div class="mod__no">03</div>
+            <div class="mod__body"><h3>Model the alternatives</h3><ul><li>Group plots, blocks and streets for each scheme and name each plot consistently.</li><li>Calculate floor areas from the geometry and check the source of each unit count.</li></ul></div>
+          </li>
+          <li class="mod" id="m4">
+            <div class="mod__no">04</div>
+            <div class="mod__body"><h3>Match the aerial views</h3><ul><li>Lock the camera, terrain and sun across all three options.</li><li>Render a low-resolution contact sheet and compare building footprints against the drawings.</li></ul></div>
+          </li>
+          <li class="mod" id="m5">
+            <div class="mod__no">05</div>
+            <div class="mod__body"><h3>Build the draft plan viewer</h3><ul><li>Export plot outlines in image coordinates and link them to a schedule.</li><li>Use Claude to build an HTML overlay and check touch and keyboard navigation.</li></ul></div>
+          </li>
+          <li class="mod" id="m6">
+            <div class="mod__no">06</div>
+            <div class="mod__body"><h3>Add scheme comparisons</h3><ul><li>Connect the selector to the matching render and plot figures.</li><li>Check that each total uses the same boundary and that missing figures stay unreported.</li></ul></div>
+          </li>
+          <li class="mod" id="m7">
+            <div class="mod__no">07</div>
+            <div class="mod__body"><h3>Render a sun study</h3><ul><li>Set location, date and time in the model and capture the same sequence per layout.</li><li>Check north and time settings and keep the original analysis frames.</li></ul></div>
+          </li>
+          <li class="mod" id="m8">
+            <div class="mod__no">08</div>
+            <div class="mod__body"><h3>Cut a site section</h3><ul><li>Move a clipping plane across the terrain and proposed buildings.</li><li>Pair a section film with a locator on the plan and label the direction of view.</li></ul></div>
+          </li>
+          <li class="mod" id="m9">
+            <div class="mod__no">09</div>
+            <div class="mod__body"><h3>Assemble the review sequence</h3><ul><li>Sequence the flyover, street views, section and sun clips with individual controls.</li><li>Use optional Runway treatments only for illustrative views and label them clearly.</li></ul></div>
+          </li>
+          <li class="mod" id="m10">
+            <div class="mod__no">10</div>
+            <div class="mod__body"><h3>Deliver the web presentation</h3><ul><li>Package the images, schedules and clips with the HTML viewer.</li><li>Open a shared plot on a second device and verify all three schemes before handover.</li></ul></div>
+          </li>
+        </ol>
       </div>
     </div>
   </div>
@@ -177,12 +255,15 @@
   <div class="wrap">
     <div class="stack" style="max-width:54ch; margin-bottom:32px">
       <span class="eyebrow">Who it is for</span>
-      <h2 class="section-title">Written for people with live projects.</h2>
+      <h2 class="section-title">Who will use this scene?</h2>
     </div>
-    <div class="who"><div class="who__item"><h3>Masterplanners and urban designers</h3><p>You produce options and need them compared on evidence rather than on who drew theirs best.</p></div><div class="who__item"><h3>Planning and development teams</h3><p>You present to committees and communities, and a static board is losing the room.</p></div><div class="who__item"><h3>BIM and digital leads</h3><p>You are being asked for a twin, and want to build the useful version rather than the heavy one.</p></div></div>
+    <div class="who">
+      <div class="who__item"><h3>Masterplanners and urban designers</h3><p>Compare design options against existing streets and buildings.</p></div>
+      <div class="who__item"><h3>Planning and development teams</h3><p>Present changes in density, access and shadow to a wider audience.</p></div>
+    </div>
     <div class="course-prereq card">
       <span class="tag">Prerequisites</span>
-      <p>You should model in Rhino, Revit or Blender, and be willing to open QGIS. No Unreal experience assumed and no C++ — the template carries the engine work. A discrete graphics card is required for Unreal Engine 5; the minimum spec is published with the dates, before anybody is asked to pay.</p>
+      <p>You should be comfortable working with a scaled site model. You can use a site drawing or bring in georeferenced data from QGIS.</p>
     </div>
   </div>
 </section>
@@ -192,11 +273,11 @@
     <div class="wl">
       <div class="stack wl__intro">
         <span class="eyebrow">Waiting list</span>
-        <h2 class="section-title">Be told when it opens.</h2>
-        <p class="lead">Tell us which track you want and we will email you once it has a date and a price. Nothing is charged, nothing is committed, and the list decides what we finish first.</p>
+        <h2 class="section-title">Get the launch details.</h2>
+        <p class="lead">Choose the scenes you want to build. We’ll email you when each course has a launch date and price.</p>
         <ul class="wl__points">
-          <li>No payment and no obligation.</li>
-          <li>One email when a course has a date &mdash; not a drip campaign.</li>
+          <li>Joining is free.</li>
+          <li>One launch email for each course you choose.</li>
           <li>Waiting-list members get first refusal and the launch price.</li>
           <li>Leave at any time, in one click.</li>
         </ul>
@@ -206,7 +287,7 @@
 
       <form class="card wl__form" id="waitlist-form" action="https://app.kit.com/forms/10207727/subscriptions" method="POST" data-kit-form="10207727" aria-labelledby="wl-title">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" value="">
-        <h3 id="wl-title">Join the waiting list</h3>
+        <h3 id="wl-title">Masterplan course waitlist</h3>
         <div class="wl__grid">
           <div class="field"><label for="wl-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="wl-name" name="fields[first_name]" type="text" required autocomplete="name" placeholder="Your name"></div>
           <div class="field"><label for="wl-email">Email <span class="req" aria-hidden="true">*</span></label><input id="wl-email" name="email_address" type="email" required autocomplete="email" placeholder="you@practice.com"></div>
@@ -226,8 +307,12 @@
             </select>
           </div>
           <fieldset class="field wl__span">
-            <legend>Which tracks interest you? <span class="req" aria-hidden="true">*</span></legend>
-            <div class="wl__checks"><label class="wl-check"><input type="checkbox" name="fields[track_real_estate]" value="Yes"><span>AI for 3D Architecture &amp; Real Estate</span></label><label class="wl-check"><input type="checkbox" name="fields[track_3d_twins]" value="Yes" checked><span>AI for Masterplanning &amp; Digital Twins</span></label></div>
+            <legend>Which courses interest you? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="wl__checks">
+              <label class="wl-check"><input type="checkbox" name="fields[track_real_estate]" value="Yes"><span>01 · Interactive house experience</span></label>
+              <label class="wl-check"><input type="checkbox" name="fields[track_apartment]" value="Yes"><span>02 · Interactive apartment experience</span></label>
+              <label class="wl-check"><input type="checkbox" name="fields[track_3d_twins]" value="Yes" checked><span>03 · Interactive masterplan experience</span></label>
+            </div>
           </fieldset>
           <div class="field wl__span"><label for="wl-note">Anything we should build in? <span class="opt">Optional</span></label><textarea id="wl-note" name="fields[note]" rows="3" placeholder="The software you use, the thing you keep getting stuck on, or a team enquiry…"></textarea></div>
           <div class="field wl__span">
@@ -245,7 +330,7 @@
 <section class="section--tight">
   <div class="wrap">
     <nav class="tpl-prevnext" aria-label="Other courses">
-      <a class="tpl-prevnext__item" href="../courses/ai-3d-real-estate.html"><span>Track 01</span><strong>AI for 3D Architecture &amp; Real Estate</strong></a>
+      <a class="tpl-prevnext__item" href="interactive-apartment-experience.html"><span>02 / Building</span><strong>Interactive apartment experience</strong></a>
       <a class="tpl-prevnext__all" href="../courses.html">All courses</a>
       <span></span>
     </nav>
@@ -260,27 +345,32 @@
         <a class="brand" href="../index.html" aria-label="Urban Decoders home">
           <img class="brand__wordmark" src="../assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120">
         </a>
-        <p>Urban digital twin studio for planning, development and design. Stockport, Greater Manchester, working across the UK and internationally.</p>
+        <p>AI and interactive 3D for architecture, real estate and planning. Based in Stockport, Greater Manchester, working across the UK and internationally.</p>
         <div class="footer__badges"><img class="nv" src="../assets/logos/nvidia-inception.svg" alt="NVIDIA Inception Program member" width="93" height="40" loading="lazy"><img class="epic" src="../assets/logos/epic-megagrants.svg" alt="Epic MegaGrants Recipient" width="46" height="48" loading="lazy"></div>
       </div>
       <div>
         <h4>Studio</h4>
         <ul>
+          <li><a href="../index.html#services">Services</a></li>
+          <li><a href="../digital-twins.html">Urban digital twins</a></li>
           <li><a href="../platform.html">Platform</a></li>
-          <li><a href="../services.html">Services</a></li>
+          <li><a href="../digital-twins.html#arki-engine">Arki Engine</a></li>
           <li><a href="../case-studies.html">Work</a></li>
           <li><a href="../courses.html">Courses</a></li>
-          <li><a href="../about.html">About</a></li>
+          <!-- <li><a href="../about.html">About</a></li> -->
         </ul>
       </div>
       <div>
-        <h4>Learn</h4>
+        <h4>Blog &amp; Resources</h4>
         <ul>
-          <li><a href="../courses.html">All courses</a></li>
-          <li><a href="../courses/ai-3d-real-estate.html">AI for 3D Architecture &amp; Real Estate</a></li>
-          <li><a href="../courses/ai-masterplanning.html">AI for Masterplanning &amp; Digital Twins</a></li>
-          <li><a href="../blog.html">Blog</a></li>
-          <li><a href="../resources/">Free resources</a></li>
+          <li><a href="../resources/index.html">All resources</a></li>
+          <li><a href="../resources/index.html#blog">Blog articles</a></li>
+          <li><a href="../resources/skills/index.html">Skills library</a></li>
+          <li><a href="../resources/guides/index.html">MCP installations &amp; guides</a></li>
+          <li><a href="../lab.html">Lab</a></li>
+          <li><a href="../masterplans/index.html">Masterplans map</a></li>
+          <!-- <li><a href="../index.html#youtube">YouTube tutorials</a></li> -->
+          <li><a href="../contact.html">Book a scoping call</a></li>
         </ul>
       </div>
       <div>
@@ -293,18 +383,18 @@
     </div>
     <div class="footbar" aria-hidden="true"></div>
     <div class="footer__bottom">
-      <p>&copy; 2026 Urban Decoders. All rights reserved.</p>
+      <p>&copy; 2027 Urban Decoders. All rights reserved.</p>
       <div class="social">
         <a href="https://www.instagram.com/urbandecoders/" target="_blank" rel="noopener" aria-label="Urban Decoders on Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://www.youtube.com/@Urban_Decoders" target="_blank" rel="noopener" aria-label="Urban Decoders on YouTube">
+        <!-- <a href="https://www.youtube.com/@Urban_Decoders" target="_blank" rel="noopener" aria-label="Urban Decoders on YouTube">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.77-1.77C19.3 5.1 12 5.1 12 5.1s-7.3 0-8.83.43A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.77 1.77C4.7 18.9 12 18.9 12 18.9s7.3 0 8.83-.43a2.5 2.5 0 0 0 1.77-1.77C23 15.2 23 12 23 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
-        </a>
+        </a> -->
       </div>
     </div>
   </div>
 </footer>
-<script src="../js/waitlist.js?v=20261202" defer></script>
+<script src="../js/waitlist.js?v=2027-waitlist" defer></script>
 </body>
 </html>

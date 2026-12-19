@@ -13,8 +13,8 @@
   var JA = document.documentElement.lang.indexOf('ja') === 0;
   var MONO = JA ? '"JetBrains Mono", "M PLUS 1 Code", ui-monospace, monospace' : '"JetBrains Mono", ui-monospace, monospace';
   var markers = [
-    { lat: 53.48, lng: -2.24, label: JA ? 'マンチェスター' : 'Manchester', hub: true },
-    { lat: 35.68, lng: 139.69, label: JA ? '東京' : 'Tokyo', hub: true },
+    { lat: 53.48, lng: -2.24, label: JA ? 'マンチェスター' : 'Manchester', hub: 'manchester' },
+    { lat: 35.68, lng: 139.69, label: JA ? '東京' : 'Tokyo', hub: 'tokyo' },
     { lat: 51.51, lng: -0.13, label: JA ? 'ロンドン' : 'London' },
     { lat: 40.71, lng: -74.00, label: JA ? 'ニューヨーク' : 'New York' },
     { lat: 25.20, lng: 55.27, label: JA ? 'ドバイ' : 'Dubai' },
@@ -168,8 +168,8 @@
 
   // Rotate the globe so (lat,lng) faces the viewer, centred horizontally,
   // tilting as close to vertical centre as the ±1 rad tilt range allows.
-  function flyTo(lat, lng, tz) {
-    var v = toXYZ(lat, lng, 1);
+  function flyTo(marker, tz) {
+    var v = toXYZ(marker.lat, marker.lng, 1);
     var raw = Math.atan2(v[1], v[2]), best = null, bestErr = Infinity;
     [raw, raw - Math.PI, raw + Math.PI].forEach(function (c) {
       var a = Math.max(-1, Math.min(1, normAngle(c)));
@@ -181,6 +181,22 @@
     fly = { p: 0, fy: rotY, ty: rotY + normAngle(ty - rotY),
             fx: rotX, tx: best, fz: zoom, tz: clampZ(tz || zoom) };
     setSpin(false);   // hold the city in view; the spin button resumes
+    if (reduce) fly.p = 1;
+    showLocation(marker);
+  }
+
+  var studioButtons = document.querySelectorAll('[data-hub]');
+  var locationLabel = document.querySelector('.globe-location');
+  var overview = locationLabel && locationLabel.textContent;
+  function showLocation(marker) {
+    if (!locationLabel) return;
+    var text = marker ? marker.label : overview;
+    if (locationLabel.textContent === text) return;
+    locationLabel.textContent = text;
+    studioButtons.forEach(function (button) {
+      if (marker && button.dataset.hub === marker.hub) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
   }
 
   function markerAt(x, y) {
@@ -209,7 +225,10 @@
       canvas.style.cursor = markerAt(p[0], p[1]) ? 'pointer' : '';
       return;
     }
-    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) drag.moved = true;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) {
+      drag.moved = true;
+      showLocation();
+    }
     rotY = drag.ry + (e.clientX - drag.x) * 0.005;
     rotX = Math.max(-1, Math.min(1, drag.rx - (e.clientY - drag.y) * 0.005));
   });
@@ -218,7 +237,7 @@
     drag.active = false;
     if (!wasClick) return;
     var p = localXY(e), mk = markerAt(p[0], p[1]);
-    if (mk) flyTo(mk.lat, mk.lng, Math.max(zoom, 1.25));
+    if (mk) flyTo(mk, Math.max(zoom, 1.25));
   });
   canvas.addEventListener('pointercancel', function () { drag.active = false; });
   canvas.addEventListener('lostpointercapture', function () { drag.active = false; });
@@ -246,6 +265,8 @@
     else if (e.key === '+' || e.key === '=') zoom = clampZ(zoom * 1.12);
     else if (e.key === '-') zoom = clampZ(zoom * 0.89);
     else return;
+    fly = null;
+    if (e.key.indexOf('Arrow') === 0) showLocation();
     e.preventDefault();
   });
 
@@ -258,11 +279,14 @@
   bindCtrl('globe-zout', function () { fly = { p: 0, fy: rotY, ty: rotY, fx: rotX, tx: rotX, fz: zoom, tz: clampZ(zoom / 1.35) }; });
   bindCtrl('globe-reset', function () {
     fly = { p: 0, fy: rotY, ty: rotY + normAngle(HOME_Y - rotY), fx: rotX, tx: HOME_X, fz: zoom, tz: 1 };
-    setSpin(true);
+    if (reduce) fly.p = 1;
+    showLocation();
+    setSpin(!reduce);
   });
   var spinBtn = bindCtrl('globe-spin', function () { setSpin(!spinOn); });
   function setSpin(on) {
     spinOn = on;
+    if (on) showLocation();
     if (!spinBtn) return;
     spinBtn.setAttribute('aria-pressed', String(on));
     var tip = JA ? (on ? '回転を一時停止' : '回転を再開') : (on ? 'Pause rotation' : 'Resume rotation');
@@ -274,6 +298,23 @@
   }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) AUTO = 0;
-  raf = requestAnimationFrame(draw);
+  if (reduce) setSpin(false);
+  studioButtons.forEach(function (button) {
+    var hub = markers.find(function (m) { return m.hub === button.dataset.hub; });
+    if (!hub) return;
+    button.addEventListener('click', function () {
+      flyTo(hub, 1.22);
+      if (canvas.getBoundingClientRect().bottom > window.innerHeight)
+        canvas.scrollIntoView({block:'nearest',behavior:reduce ? 'instant' : 'smooth'});
+    });
+  });
+  // Only render the globe when its section is visible.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      cancelAnimationFrame(raf);
+      if (entries[entries.length-1].isIntersecting) raf = requestAnimationFrame(draw);
+    }).observe(canvas);
+  } else {
+    raf = requestAnimationFrame(draw);
+  }
 })();

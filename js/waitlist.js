@@ -11,6 +11,19 @@
   var status = document.getElementById('waitlist-status');
   if (!form || !status) return;
 
+  // Only the explicit all-courses shortcut selects every track. Consent stays separate.
+  function selectAllCourses() {
+    if (location.hash !== '#waitlist-all') return;
+    form.querySelectorAll('.wl__checks input[type="checkbox"]').forEach(function (input) {
+      input.checked = true;
+    });
+  }
+  selectAllCourses();
+  window.addEventListener('hashchange', selectAllCourses);
+  document.querySelectorAll('a[href="#waitlist-all"]').forEach(function (link) {
+    link.addEventListener('click', selectAllCourses);
+  });
+
   var btn = form.querySelector('button[type="submit"]');
   var label = btn.innerHTML;
   var honey = form.elements['website'];
@@ -26,6 +39,17 @@
   function tracksChosen() {
     return form.querySelectorAll('.wl__checks input:checked').length > 0;
   }
+
+  // Kit already has fields for House, Masterplan and the free-text note. Use the
+  // note for Building until it has a dedicated field in the live Kit form.
+  // This also runs for a native POST if the in-page request can't complete.
+  form.addEventListener('formdata', function (event) {
+    var data = event.formData;
+    if (!data.has('fields[track_apartment]')) return;
+    var existing = data.get('fields[note]');
+    data.set('fields[note]', 'Course 02 — Interactive apartment experience' + (existing ? '\n' + existing : ''));
+    data.delete('fields[track_apartment]');
+  });
 
   function honeyFilled() {
     return !!(honey && honey.value && honey.value.trim());
@@ -43,7 +67,7 @@
     }
     if (!tracksChosen()) {
       e.preventDefault();
-      say('Pick at least one track so we know what to tell you about.', false);
+      say('Choose at least one course to join the waiting list.', false);
       return;
     }
     if (!configured) {

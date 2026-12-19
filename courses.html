@@ -3,131 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Courses — AI for 3D architecture, real estate and masterplanning | Urban Decoders</title>
-<meta name="description" content="Two practical courses on using AI in architecture and development: model a home and ship it as an interactive web app, and take a real site to a walkable masterplan in Unreal Engine. Waiting list open.">
+<title>AI &amp; interactive 3D courses for architecture | Urban Decoders</title>
+<meta name="description" content="Learn to build interactive experiences for houses and apartments or build an interactive masterplan. Three project-based courses in interactive 3D for architecture and real estate.">
 <link rel="canonical" href="https://www.urbandecoders.com/courses.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Courses — AI for 3D architecture, real estate and masterplanning | Urban Decoders">
-<meta property="og:description" content="Two practical courses on using AI in architecture and development: model a home and ship it as an interactive web app, and take a real site to a walkable masterplan in Unreal Engine. Waiting list open.">
-<meta property="og:image" content="https://www.urbandecoders.com/assets/img/og-services.jpg">
+<meta property="og:title" content="AI &amp; interactive 3D courses for architecture | Urban Decoders">
+<meta property="og:description" content="Learn to build interactive experiences for houses and apartments or build an interactive masterplan. Three project-based courses in interactive 3D for architecture and real estate.">
+<meta property="og:image" content="https://www.urbandecoders.com/assets/images/villa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="192x192" href="assets/favicon-192.png">
-<link rel="stylesheet" href="styles.css?v=20261202">
+<link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="resources/resources.css?v=20261202">
-<link rel="stylesheet" href="courses/courses.css?v=20261202">
+<link rel="stylesheet" href="courses/courses.css?v=2027-scenes">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Urban Decoders courses",
-  "description": "Two courses on using AI in architecture and development: modelling a home and shipping it as an interactive web app, and taking a real site to a walkable masterplan in Unreal Engine.",
-  "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "AI for 3D Architecture &amp; Real Estate", "url": "https://www.urbandecoders.com/courses/ai-3d-real-estate.html" }, { "@type": "ListItem", "position": 2, "name": "AI for Masterplanning &amp; Digital Twins", "url": "https://www.urbandecoders.com/courses/ai-masterplanning.html" }]
+  "description": "Learn to build interactive experiences for houses and apartments or build an interactive masterplan. Three project-based courses in interactive 3D for architecture and real estate.",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Build an interactive house experience",
+      "url": "https://www.urbandecoders.com/courses/ai-3d-real-estate.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Build an interactive apartment experience",
+      "url": "https://www.urbandecoders.com/courses/interactive-apartment-experience.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Build an interactive masterplan",
+      "url": "https://www.urbandecoders.com/courses/ai-masterplanning.html"
+    }
+  ]
 }
 </script>
+<link rel="stylesheet" href="navigation.css?v=2027-experiences">
+<script defer src="js/navigation.js"></script>
+<link rel="stylesheet" href="courses/books.css?v=2027-waitlist">
+<script defer src="courses/books.js?v=2027-1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav studio-nav">
   <div class="nav__inner">
-    <a class="brand" href="index.html" aria-label="Urban Decoders home">
-      <img class="brand__wordmark" src="assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120">
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a class="nav__link" href="platform.html">Platform</a>
-      <a class="nav__link" href="services.html">Services</a>
-      <a class="nav__link" href="case-studies.html">Work</a>
-      <a class="nav__link" href="courses.html" aria-current="page">Courses</a>
-      <a class="nav__link" href="resources/">Resources</a>
-      <a class="nav__link" href="blog.html">Blog</a>
-      <a class="nav__link" href="about.html">About</a>
-    </nav>
+    <a class="brand" href="index.html" aria-label="Urban Decoders home"><img class="brand__wordmark" src="assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120"></a>
     <div class="nav__cta">
-      <a class="btn btn--primary btn--sm btn--mono" href="#waitlist">Join the waiting list <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="btn btn--primary btn--sm btn--mono" href="#waitlist">Join waiting list <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
+      
+      <button class="menu-trigger" type="button" aria-controls="primary" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
+    <nav class="nav__links" id="primary" aria-label="Main navigation">
+        <div class="products-menu">
+          <a class="nav__link" href="index.html#services">Services</a>
+          <button class="products-trigger" type="button" aria-controls="product-links" aria-label="Services menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></button>
+          <div class="product-links" id="product-links" hidden>
+            <a href="index.html#product-house"><img width="55" height="37" src="assets/house/space_garden-front.webp" alt=""><span><small>01 / House</small>Interactive House Experiences</span></a>
+            <a href="index.html#product-apartment"><img width="55" height="37" src="assets/images/apartment.jpg" alt=""><span><small>02 / Building</small>Interactive Apartment Experiences</span></a>
+            <a href="index.html#product-masterplan"><img width="55" height="37" src="assets/images/masterplan.jpg" alt=""><span><small>03 / Masterplan</small>Interactive Masterplan Experiences</span></a>
+            <a href="platform.html">Explore the platform <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="nav__link" href="courses.html" aria-current="page">Courses</a>
+        <a class="nav__link" href="case-studies.html">Work</a>
+        <a class="nav__link" href="resources/index.html">Blog &amp; Resources</a>
+        <!-- <a class="nav__link" href="about.html">About</a> -->
+        <!-- <a class="nav__link" href="index.html#youtube">YouTube</a> -->
+        <a class="nav__link small-cta" href="#waitlist">Join waiting list</a>
+    </nav>
   </div>
 </header>
 <main id="main">
 
-<section class="page-head glow-top">
-  <div class="wrap stack">
-    <span class="eyebrow">Courses</span>
-    <h1 class="display">Learn the workflows we <span class="text-red">actually ship.</span></h1>
-    <p class="lead">Two tracks, built from the pipelines we run on client projects and teach on
-    a channel with 23,000 subscribers. Not tool tours &mdash; methods, with the failure modes left
-    in. Each one ends with something you can put in front of a client, built on a template we
-    hand you on day one.</p>
-    <div class="wrap-btns mt-6">
-      <a class="btn btn--primary" href="#waitlist">Join the waiting list</a>
-      <a class="btn btn--outline" href="#tracks">See the two tracks</a>
-    </div>
-  </div>
-</section>
-
-<section class="section--tight">
+<section class="bookshelf catalogue" id="tracks" aria-labelledby="books-title">
   <div class="wrap">
-    <div class="course-note card">
-      <span class="tag" style="color:var(--emphasis-red-bright)">Honest status</span>
-      <p>These courses are being written now. There are no dates and no prices yet, and the
-      waiting list is how we decide which one to finish first. Joining costs nothing and commits
-      you to nothing &mdash; you will simply be the first to know.</p>
+    <div class="shelf-heading">
+      <div>
+        <span class="eyebrow">Courses by scale</span>
+        <h1 id="books-title">Build the scene<span>.</span></h1>
+      </div>
+      <div class="jacket-switch" role="group" aria-label="Course book view" hidden>
+        <button type="button" data-face="front" aria-pressed="true">Covers</button>
+        <button type="button" data-face="back" aria-pressed="false">Contents</button>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="section" id="tracks">
-  <div class="wrap">
-    <div class="stack" style="max-width:54ch; margin-bottom:36px">
-      <span class="eyebrow">Two tracks</span>
-      <h2 class="section-title">Pick the one that matches your job.</h2>
-      <p class="lead">Separate tracks, not two levels &mdash; neither assumes the other, and
-      both start from installation. One takes a single home to an interactive web app; the other
-      takes a real site to a walkable masterplan in Unreal.</p>
+    <div class="book-grid">
+    <article class="scene-course" id="course-real-estate">
+      <a class="book-link" href="courses/ai-3d-real-estate.html" aria-labelledby="title-house">
+        <span class="book-stage" data-scene="house">
+          <span class="book" aria-hidden="true">
+            <span class="jacket">
+              <img class="jacket-image" src="assets/images/villa.jpg" alt="" loading="lazy" width="1600" height="900">
+              <span class="jacket-brand"><img src="assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 01</b></span>
+              <span class="jacket-title"><small>Interactive</small>House<span>Experience</span></span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+            <span class="book-spine"><b>01</b><span>Interactive house experience</span><b>UD</b></span>
+            <span class="book-pages"></span>
+            <span class="jacket-back">
+              <span class="jacket-index">Vol. 01 / House</span>
+              <b>What you’ll build</b>
+              <span class="jacket-step">Plan the tour</span><span class="jacket-step">Reveal the floors</span><span class="jacket-step">Link the rooms</span><span class="jacket-step">Animate each space</span><span class="jacket-step">Publish the tour</span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="book-summary" hidden>Plan the tour. Reveal the floors. Link the rooms. Animate each space. Publish the tour.</span>
+        </span>
+        <span class="course-code">01 / House <span>10 modules · ~12 hours</span></span>
+        <h3 id="title-house">Interactive house experience <span aria-hidden="true">↗</span></h3>
+      </a>
+      <p>Build the Larkwood House tour with a lifting roof, clickable rooms and a continuous walkthrough.</p>
+      <div class="scene-actions">
+        <a class="book-waitlist" href="courses/ai-3d-real-estate.html#waitlist-form" aria-label="Join waitlist for House">Join waitlist <span aria-hidden="true">↗</span></a>
+        <a href="courses/ai-3d-real-estate.html#preview">Free preview <span aria-hidden="true">→</span></a>
+        <a href="courses/larkwood/index.html">Try the house tour</a>
+      </div>
+    </article>
+    <article class="scene-course" id="course-apartment">
+      <a class="book-link" href="courses/interactive-apartment-experience.html" aria-labelledby="title-apartment">
+        <span class="book-stage" data-scene="apartment">
+          <span class="book" aria-hidden="true">
+            <span class="jacket">
+              <img class="jacket-image" src="assets/images/apartment.jpg" alt="" loading="lazy" width="1600" height="900">
+              <span class="jacket-brand"><img src="assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 02</b></span>
+              <span class="jacket-title"><small>Interactive</small>Apartment<span>Experience</span></span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+            <span class="book-spine"><b>02</b><span>Interactive apartment experience</span><b>UD</b></span>
+            <span class="book-pages"></span>
+            <span class="jacket-back">
+              <span class="jacket-index">Vol. 02 / Building</span>
+              <b>What you’ll build</b>
+              <span class="jacket-step">Map the six units</span><span class="jacket-step">Render each floor</span><span class="jacket-step">Connect the schedule</span><span class="jacket-step">Show finish options</span><span class="jacket-step">Share a selection</span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="book-summary" hidden>Map the six units. Render each floor. Connect the schedule. Show finish options. Share a selection.</span>
+        </span>
+        <span class="course-code">02 / Building <span>10 modules</span></span>
+        <h3 id="title-apartment">Interactive apartment experience <span aria-hidden="true">↗</span></h3>
+      </a>
+      <p>Turn a three-storey building into a tour where buyers compare six flats, choose finishes and share a selection.</p>
+      <div class="scene-actions">
+        <a class="book-waitlist" href="courses/interactive-apartment-experience.html#waitlist-form" aria-label="Join waitlist for Apartment">Join waitlist <span aria-hidden="true">↗</span></a>
+        <a href="courses/interactive-apartment-experience.html#preview">Free preview <span aria-hidden="true">→</span></a>
+        <a href="index.html#product-apartment">Explore apartments</a>
+      </div>
+    </article>
+    <article class="scene-course" id="course-city">
+      <a class="book-link" href="courses/ai-masterplanning.html" aria-labelledby="title-masterplan">
+        <span class="book-stage" data-scene="masterplan">
+          <span class="book" aria-hidden="true">
+            <span class="jacket">
+              <img class="jacket-image" src="assets/images/masterplan.jpg" alt="" loading="lazy" width="1600" height="900">
+              <span class="jacket-brand"><img src="assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 03</b></span>
+              <span class="jacket-title"><small>Interactive</small>Masterplan<span>Experience</span></span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+            <span class="book-spine"><b>03</b><span>Interactive masterplan experience</span><b>UD</b></span>
+            <span class="book-pages"></span>
+            <span class="jacket-back">
+              <span class="jacket-index">Vol. 03 / Masterplan</span>
+              <b>What you’ll build</b>
+              <span class="jacket-step">Frame the site</span><span class="jacket-step">Test three layouts</span><span class="jacket-step">Connect the plots</span><span class="jacket-step">Study sun and sections</span><span class="jacket-step">Publish the masterplan</span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="book-summary" hidden>Frame the site. Test three layouts. Connect the plots. Study sun and sections. Publish the masterplan.</span>
+        </span>
+        <span class="course-code">03 / Masterplan <span>10 modules · ~14 hours</span></span>
+        <h3 id="title-masterplan">Interactive masterplan experience <span aria-hidden="true">↗</span></h3>
+      </a>
+      <p>Build a clickable site plan with three layouts, selectable plots, sun studies and section films.</p>
+      <div class="scene-actions">
+        <a class="book-waitlist" href="courses/ai-masterplanning.html#waitlist-form" aria-label="Join waitlist for Masterplan">Join waitlist <span aria-hidden="true">↗</span></a>
+        <a href="courses/ai-masterplanning.html#preview">Free preview <span aria-hidden="true">→</span></a>
+        <a href="index.html#product-masterplan">Watch site films</a>
+      </div>
+    </article>
     </div>
-    <div class="course-grid"><article class="course-card card card--glow">
-  <a class="course-card__shot" href="courses/ai-3d-real-estate.html" tabindex="-1" aria-hidden="true">
-    <img src="assets/img/courses/ai-3d-real-estate.jpg" alt="" loading="lazy" width="800" height="450" decoding="async">
-    <span class="course-card__no">01</span>
-  </a>
-  <div class="course-card__body">
-    <div class="badge-row">
-      <span class="pill pill--brand"><span class="dot dot--green"></span> Waiting list</span>
-      <span class="tag">Beginner → Intermediate</span>
+    <div class="shelf-footer">
+      <span>In development · Dates and prices to follow</span>
+      <a href="#waitlist-all">Join waitlist for all three courses <span aria-hidden="true">↓</span></a>
     </div>
-    <h3 class="course-card__title"><a href="courses/ai-3d-real-estate.html">AI for 3D Architecture &amp; Real Estate</a></h3>
-    <p class="course-card__blurb">Model a home with AI driving the software, then ship it as an interactive web app a buyer can open on their phone — walkable, with the finishes, areas and price attached.</p>
-    <dl class="course-card__meta">
-      <div><dt>Length</dt><dd>10 modules · ~12 hours</dd></div>
-      <div><dt>For</dt><dd>Architects, designers and residential developers</dd></div>
-      <div><dt>Software</dt><dd>Claude, Rhino, Blender, three.js, glTF, image models</dd></div>
-    </dl>
-    <div class="course-card__foot">
-      <a class="btn btn--outline btn--mono btn--sm" href="courses/ai-3d-real-estate.html">See the curriculum <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
-    </div>
-  </div>
-</article><article class="course-card card card--glow">
-  <a class="course-card__shot" href="courses/ai-masterplanning.html" tabindex="-1" aria-hidden="true">
-    <img src="assets/img/courses/ai-masterplanning.jpg" alt="" loading="lazy" width="800" height="450" decoding="async">
-    <span class="course-card__no">02</span>
-  </a>
-  <div class="course-card__body">
-    <div class="badge-row">
-      <span class="pill pill--brand"><span class="dot dot--green"></span> Waiting list</span>
-      <span class="tag">Intermediate → Advanced</span>
-    </div>
-    <h3 class="course-card__title"><a href="courses/ai-masterplanning.html">AI for Masterplanning &amp; Digital Twins</a></h3>
-    <p class="course-card__blurb">Take a real site from open GIS data to a masterplan somebody can walk through in Unreal — options they switch between, with the density, GFA and unit numbers moving on screen as they do.</p>
-    <dl class="course-card__meta">
-      <div><dt>Length</dt><dd>10 modules · ~14 hours</dd></div>
-      <div><dt>For</dt><dd>Masterplanners, urban designers and planning teams</dd></div>
-      <div><dt>Software</dt><dd>Claude, QGIS, Rhino &amp; Grasshopper, Unreal Engine 5, Datasmith, PCG, Python</dd></div>
-    </dl>
-    <div class="course-card__foot">
-      <a class="btn btn--outline btn--mono btn--sm" href="courses/ai-masterplanning.html">See the curriculum <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
-    </div>
-  </div>
-</article></div>
   </div>
 </section>
 
@@ -135,9 +200,9 @@
   <div class="wrap">
     <div class="stack" style="max-width:54ch; margin-bottom:32px">
       <span class="eyebrow">How they work</span>
-      <h2 class="section-title">Built to fit around live projects.</h2>
+      <h2 class="section-title">One project per course.</h2><p class="lead">Try the five-step preview for each project. Each step pairs an example prompt with two modules in the full course.</p>
     </div>
-    <div class="fmt"><div class="fmt__item"><h3>Self-paced video</h3><p>Short lessons you can take at the pace a live project allows.</p></div><div class="fmt__item"><h3>Written guide per lesson</h3><p>The same material in text, with the prompts and settings copy-pastable.</p></div><div class="fmt__item"><h3>Project template</h3><p>The web viewer or the Unreal project, set up and working, so the course is spent on your scheme and not on configuration.</p></div><div class="fmt__item"><h3>Exercise files</h3><p>A real apartment model and a real site data pack — not toy examples.</p></div><div class="fmt__item"><h3>Live Q&A</h3><p>A monthly session with the studio to unpick what broke on your own work.</p></div><div class="fmt__item"><h3>Certificate</h3><p>On completion, for CPD records.</p></div><div class="fmt__item"><h3>12 months access</h3><p>Including updates, which these tools need more than most.</p></div></div>
+    <div class="fmt"><div class="fmt__item"><h3>Self-paced video</h3><p>Short lessons you can take at the pace a live project allows.</p></div><div class="fmt__item"><h3>Written guide per lesson</h3><p>The same material in text, with the prompts and settings copy-pastable.</p></div><div class="fmt__item"><h3>Project template</h3><p>Connect your own renders, clips and project data to a browser tour.</p></div><div class="fmt__item"><h3>Exercise files</h3><p>Work from house plans, a unit schedule or a site plan.</p></div><div class="fmt__item"><h3>Live Q&A</h3><p>A monthly session with the studio to unpick what broke on your own work.</p></div><div class="fmt__item"><h3>Certificate</h3><p>On completion, for CPD records.</p></div><div class="fmt__item"><h3>12 months access</h3><p>Including updates, which these tools need more than most.</p></div></div>
   </div>
 </section>
 
@@ -146,7 +211,7 @@
     <div class="course-why card card--emphasis">
       <div class="stack">
         <span class="eyebrow">Why us</span>
-        <h2 class="section-title">We teach what we use on Monday.</h2>
+        <h2 class="section-title">Learn with Urban Decoders.</h2>
         <p class="lead">Urban Decoders is a working digital twin studio &mdash; an NVIDIA
         Inception member and Epic MegaGrants recipient &mdash; delivering twins for planning,
         development and design teams. Every module here comes out of a project that had a deadline
@@ -154,7 +219,7 @@
       </div>
       <div class="course-why__links">
         <a class="btn btn--outline btn--mono btn--sm" href="case-studies.html">See the work</a>
-        <a class="btn btn--outline btn--mono btn--sm" href="blog.html">Read the free guides</a>
+        <a class="btn btn--outline btn--mono btn--sm" href="resources/index.html#blog">Read the articles</a>
       </div>
     </div>
   </div>
@@ -165,11 +230,11 @@
     <div class="wl">
       <div class="stack wl__intro">
         <span class="eyebrow">Waiting list</span>
-        <h2 class="section-title">Be told when it opens.</h2>
-        <p class="lead">Tell us which track you want and we will email you once it has a date and a price. Nothing is charged, nothing is committed, and the list decides what we finish first.</p>
+        <h2 class="section-title">Get the launch details.</h2>
+        <p class="lead">Choose the scenes you want to build. We’ll email you when each course has a launch date and price.</p>
         <ul class="wl__points">
-          <li>No payment and no obligation.</li>
-          <li>One email when a course has a date &mdash; not a drip campaign.</li>
+          <li>Joining is free.</li>
+          <li>One launch email for each course you choose.</li>
           <li>Waiting-list members get first refusal and the launch price.</li>
           <li>Leave at any time, in one click.</li>
         </ul>
@@ -177,9 +242,9 @@
         <a href="contact.html">Tell us about the team</a> and we will scope a workshop.</p>
       </div>
 
-      <form class="card wl__form" id="waitlist-form" action="https://app.kit.com/forms/10207727/subscriptions" method="POST" data-kit-form="10207727" aria-labelledby="wl-title">
+      <form class="card wl__form" id="waitlist-form" action="https://app.kit.com/forms/10207727/subscriptions" method="POST" data-kit-form="10207727" aria-labelledby="waitlist-all">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" value="">
-        <h3 id="wl-title">Join the waiting list</h3>
+        <h3 id="waitlist-all">Join the waiting list</h3>
         <div class="wl__grid">
           <div class="field"><label for="wl-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="wl-name" name="fields[first_name]" type="text" required autocomplete="name" placeholder="Your name"></div>
           <div class="field"><label for="wl-email">Email <span class="req" aria-hidden="true">*</span></label><input id="wl-email" name="email_address" type="email" required autocomplete="email" placeholder="you@practice.com"></div>
@@ -199,8 +264,12 @@
             </select>
           </div>
           <fieldset class="field wl__span">
-            <legend>Which tracks interest you? <span class="req" aria-hidden="true">*</span></legend>
-            <div class="wl__checks"><label class="wl-check"><input type="checkbox" name="fields[track_real_estate]" value="Yes"><span>AI for 3D Architecture &amp; Real Estate</span></label><label class="wl-check"><input type="checkbox" name="fields[track_3d_twins]" value="Yes"><span>AI for Masterplanning &amp; Digital Twins</span></label></div>
+            <legend>Which courses interest you? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="wl__checks">
+              <label class="wl-check"><input type="checkbox" name="fields[track_real_estate]" value="Yes"><span>01 · Interactive house experience</span></label>
+              <label class="wl-check"><input type="checkbox" name="fields[track_apartment]" value="Yes"><span>02 · Interactive apartment experience</span></label>
+              <label class="wl-check"><input type="checkbox" name="fields[track_3d_twins]" value="Yes"><span>03 · Interactive masterplan experience</span></label>
+            </div>
           </fieldset>
           <div class="field wl__span"><label for="wl-note">Anything we should build in? <span class="opt">Optional</span></label><textarea id="wl-note" name="fields[note]" rows="3" placeholder="The software you use, the thing you keep getting stuck on, or a team enquiry…"></textarea></div>
           <div class="field wl__span">
@@ -221,7 +290,14 @@
       <span class="eyebrow eyebrow--plain">FAQ</span>
       <h2 class="section-title">Before you sign up.</h2>
     </div>
-    <div class="faq"><details><summary>When do the courses start?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">No dates yet. We are building the material now and the waiting list is how we decide the order to finish them in — the track with the most interest gets made first.</div></details><details><summary>What will they cost?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Not set. The waiting list is not a commitment to buy, and nobody on it is charged anything. You will see the price before you are asked to decide.</div></details><details><summary>Are these live or self-paced?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Self-paced video and written lessons, with a monthly live Q&amp;A so you can bring your own project and get it unstuck.</div></details><details><summary>Do I need to take them in order?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">No. They are two separate tracks, not two levels, and neither assumes the other. Each one starts from installation and ends with a finished, shippable project.</div></details><details><summary>What is the difference between the two?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Scale and output. The 3D &amp; Real Estate track takes a single home to an interactive web app you can send as a link. The Masterplanning track takes a real site to a walkable Unreal build with options and numbers on screen. If you sell or present buildings, take the first. If you argue about districts, take the second.</div></details><details><summary>Do I need to be able to code?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">No. You will read code and understand what it is doing — that part is not optional — but Claude writes it. People who have never written a line finish the project; people who refuse to look at it do not.</div></details><details><summary>What computer do I need?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">For 3D &amp; Real Estate, any recent laptop. The Masterplanning track runs Unreal Engine 5 and needs a discrete graphics card — we publish the minimum spec alongside the dates, because we would rather you knew before you paid than after.</div></details><details><summary>Do I keep the templates?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Yes. The web viewer and the Unreal project are yours, including for client work, and they stay yours after your access ends.</div></details><details><summary>Will the material go out of date?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Parts of it, quickly — that is the nature of these tools. Enrolment includes twelve months of updates, and we re-record the lessons that break rather than leaving them up.</div></details><details><summary>Can you run this for our team instead?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Yes — we deliver these as private workshops, tailored to the software and projects your team actually works on. Mention it in the waiting-list note and we will come back to you.</div></details><details><summary>What is the catch with the waiting list?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">There isn't one. We email you when a course has a date and a price. No drip campaign, and you can leave with one click.</div></details></div>
+    <div class="faq">
+      <details><summary>When can I enrol?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">The three courses are in development. The waiting list helps us decide which one to release first. We’ll send the launch date and price before you decide whether to enrol.</div></details>
+      <details><summary>Which course should I choose?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Choose House to take a buyer through a single home. Choose Building to help them compare apartments across floors. Choose Masterplan to compare layouts, building heights and shadows across a development site.</div></details>
+      <details><summary>Do I need to take them in order?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Each course stands alone. The number on the cover refers to the scale of the project. Check the prerequisites on the course page before choosing.</div></details>
+      <details><summary>What software will I use?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Each course uses Blender for camera views and clips, and Claude to help build the HTML and JavaScript tour. You can finish the images in Blender or try Runway. The masterplan course also covers optional QGIS layers.</div></details>
+      <details><summary>How are the lessons delivered?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">The planned format combines self-paced video, written guides and project files with a monthly live Q&amp;A.</div></details>
+      <details><summary>Can you run a workshop for our team?<span class="plus" aria-hidden="true"></span></summary><div class="faq__body">Yes. Tell us about your team, software and project on the <a href="contact.html">contact page</a>.</div></details>
+    </div>
   </div>
 </section>
 
@@ -233,27 +309,32 @@
         <a class="brand" href="index.html" aria-label="Urban Decoders home">
           <img class="brand__wordmark" src="assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120">
         </a>
-        <p>Urban digital twin studio for planning, development and design. Stockport, Greater Manchester, working across the UK and internationally.</p>
+        <p>AI and interactive 3D for architecture, real estate and planning. Based in Stockport, Greater Manchester, working across the UK and internationally.</p>
         <div class="footer__badges"><img class="nv" src="assets/logos/nvidia-inception.svg" alt="NVIDIA Inception Program member" width="93" height="40" loading="lazy"><img class="epic" src="assets/logos/epic-megagrants.svg" alt="Epic MegaGrants Recipient" width="46" height="48" loading="lazy"></div>
       </div>
       <div>
         <h4>Studio</h4>
         <ul>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="digital-twins.html">Urban digital twins</a></li>
           <li><a href="platform.html">Platform</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="digital-twins.html#arki-engine">Arki Engine</a></li>
           <li><a href="case-studies.html">Work</a></li>
           <li><a href="courses.html">Courses</a></li>
-          <li><a href="about.html">About</a></li>
+          <!-- <li><a href="about.html">About</a></li> -->
         </ul>
       </div>
       <div>
-        <h4>Learn</h4>
+        <h4>Blog &amp; Resources</h4>
         <ul>
-          <li><a href="courses.html">All courses</a></li>
-          <li><a href="courses/ai-3d-real-estate.html">AI for 3D Architecture &amp; Real Estate</a></li>
-          <li><a href="courses/ai-masterplanning.html">AI for Masterplanning &amp; Digital Twins</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="resources/">Free resources</a></li>
+          <li><a href="resources/index.html">All resources</a></li>
+          <li><a href="resources/index.html#blog">Blog articles</a></li>
+          <li><a href="resources/skills/index.html">Skills library</a></li>
+          <li><a href="resources/guides/index.html">MCP installations &amp; guides</a></li>
+          <li><a href="lab.html">Lab</a></li>
+          <li><a href="masterplans/index.html">Masterplans map</a></li>
+          <!-- <li><a href="index.html#youtube">YouTube tutorials</a></li> -->
+          <li><a href="contact.html">Book a scoping call</a></li>
         </ul>
       </div>
       <div>
@@ -266,18 +347,18 @@
     </div>
     <div class="footbar" aria-hidden="true"></div>
     <div class="footer__bottom">
-      <p>&copy; 2026 Urban Decoders. All rights reserved.</p>
+      <p>&copy; 2027 Urban Decoders. All rights reserved.</p>
       <div class="social">
         <a href="https://www.instagram.com/urbandecoders/" target="_blank" rel="noopener" aria-label="Urban Decoders on Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://www.youtube.com/@Urban_Decoders" target="_blank" rel="noopener" aria-label="Urban Decoders on YouTube">
+        <!-- <a href="https://www.youtube.com/@Urban_Decoders" target="_blank" rel="noopener" aria-label="Urban Decoders on YouTube">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.77-1.77C19.3 5.1 12 5.1 12 5.1s-7.3 0-8.83.43A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.77 1.77C4.7 18.9 12 18.9 12 18.9s7.3 0 8.83-.43a2.5 2.5 0 0 0 1.77-1.77C23 15.2 23 12 23 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
-        </a>
+        </a> -->
       </div>
     </div>
   </div>
 </footer>
-<script src="js/waitlist.js?v=20261202" defer></script>
+<script src="js/waitlist.js?v=2027-waitlist" defer></script>
 </body>
 </html>

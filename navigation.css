@@ -1,0 +1,50 @@
+/* The 2026 wordmark, mono links, language switch and studio CTA. */
+html {scroll-padding-top:76px}
+.studio-nav {z-index:100;background:rgba(0,0,0,.91)}
+.studio-nav .nav__inner {flex-wrap:nowrap;gap:12px;padding-block:0}
+.studio-nav .nav__cta {order:2;flex:none;gap:12px}
+.studio-nav .brand {flex:none}
+.studio-nav .nav__links {order:1;overflow:visible;flex:0 1 auto;gap:1px;margin:0;padding:0}
+.studio-nav .nav__link {padding:10px 4px}
+.studio-nav .nav__cta .btn {padding:10px 14px}
+.menu-trigger,.products-trigger {display:none;cursor:pointer;border:0;background:transparent;color:var(--ink)}
+.products-menu {position:relative;display:flex;align-items:center}
+.studio-nav.ready .products-trigger {display:grid;place-items:center;width:22px;height:40px;padding:0;margin-left:-5px}
+.products-trigger svg {width:13px}
+.products-trigger[aria-expanded=true] svg {transform:rotate(180deg)}
+.product-links {position:absolute;z-index:10;top:calc(100% + 8px);left:0;width:346px;background:var(--surface-elevated);border:1px solid var(--hairline-strong);border-radius:var(--radius-card);box-shadow:0 18px 40px #0009;padding:7px}
+.product-links a {display:flex;align-items:center;gap:13px;color:var(--ink);padding:10px;font:500 15px var(--font-sans);border-radius:6px}
+.product-links a:hover,.product-links a:focus-visible {background:var(--brand-teal-darkest)}
+.product-links a:last-child {margin-top:6px;border-top:1px solid var(--hairline-strong);border-radius:0;justify-content:space-between;font:500 11px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--brand-cyan)}
+.product-links img {width:55px;height:37px;object-fit:cover;border-radius:4px}
+.product-links small {display:block;font:10px/1.6 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--brand-cyan)}
+.small-cta {display:none}
+.scene-links {display:flex;flex-wrap:wrap;gap:12px 24px}
+.scene-links a {color:var(--brand-cyan);font-size:15px;font-weight:500}
+.scene-links a:hover {color:var(--ink)}
+.scene-links span {color:var(--emphasis-red-bright)}
+@media(max-width:1210px) {
+  .studio-nav:not(.ready) .nav__inner {flex-wrap:wrap}
+  .studio-nav:not(.ready) .nav__links {order:3;overflow:auto}
+  .studio-nav.ready .nav__links {display:none}
+  .studio-nav.ready .menu-trigger {display:grid;gap:6px;align-content:center;justify-content:center;width:38px;min-height:44px}
+  .menu-trigger span {width:23px;height:1px;background:currentColor}
+  .is-open .menu-trigger span:first-child {transform:translateY(3.5px) rotate(45deg)}
+  .is-open .menu-trigger span:last-child {transform:translateY(-3.5px) rotate(-45deg)}
+  .studio-nav.is-open .nav__links {display:grid;position:absolute;top:100%;left:0;right:0;background:#050506;max-height:calc(100dvh - 64px);overflow:auto;padding:10px var(--space-5) 22px;border-bottom:1px solid var(--hairline-strong);box-shadow:0 15px 30px #0005}
+  .studio-nav .nav__link {padding:15px 0;font-size:13px;border-bottom:1px solid var(--hairline-strong)}
+  .products-menu {display:grid;grid-template-columns:1fr auto}
+  .studio-nav.ready .products-trigger {width:46px}
+  .product-links {position:static;width:100%;grid-column:1/-1;margin:6px 0;box-shadow:none}
+  .product-links img {height:30px}
+  .studio-nav .nav__cta {gap:10px}
+}
+@media(max-width:560px) {
+  .studio-nav .nav__inner {padding-inline:16px;gap:4px}
+  .studio-nav .brand__wordmark {height:auto;width:clamp(130px,40vw,164px)}
+  .studio-nav .nav__cta .btn {display:none}
+  .studio-nav .nav__cta {gap:6px}
+  .studio-nav .lang-switch {align-self:center}
+  .small-cta {display:block;color:var(--brand-cyan);border:0}
+}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}

@@ -1,0 +1,3278 @@
+{
+  "units": "metres",
+  "coordinates": "Rhino world XYZ, Z up. Screen origin top left.",
+  "rooms": [
+    {
+      "id": "G1",
+      "name": "G1",
+      "floor": "GROUND",
+      "level_m": 0,
+      "area_m2": 61.244385,
+      "centroid_m": [
+        4.5703125,
+        4.3828125,
+        0
+      ],
+      "map_area_m2": 61.244385,
+      "excluded_from_navigation": true,
+      "key_space": false,
+      "outline": [
+        [
+          0.5625,
+          0.5625
+        ],
+        [
+          8.578125,
+          0.5625
+        ],
+        [
+          8.578125,
+          8.203125
+        ],
+        [
+          0.5625,
+          8.203125
+        ],
+        [
+          0.5625,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "id": "G2+G5",
+      "name": "Entrance hall",
+      "floor": "GROUND",
+      "level_m": 0,
+      "area_m2": 24.620361,
+      "centroid_m": [
+        11.783314508032129,
+        4.375847138554217,
+        0
+      ],
+      "map_area_m2": 24.620361,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          8.71875,
+          0.5625
+        ],
+        [
+          13.03125,
+          0.5625
+        ],
+        [
+          13.03125,
+          2.671875
+        ],
+        [
+          12.328125,
+          2.671875
+        ],
+        [
+          12.328125,
+          2.8125
+        ],
+        [
+          13.03125,
+          2.8125
+        ],
+        [
+          13.03125,
+          4.78125
+        ],
+        [
+          12.328125,
+          4.78125
+        ],
+        [
+          12.328125,
+          4.921875
+        ],
+        [
+          13.921875,
+          4.921875
+        ],
+        [
+          13.921875,
+          8.53125
+        ],
+        [
+          10.78125,
+          8.53125
+        ],
+        [
+          10.78125,
+          2.34375
+        ],
+        [
+          8.71875,
+          2.34375
+        ],
+        [
+          8.71875,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "id": "G3",
+      "name": "G3",
+      "floor": "GROUND",
+      "level_m": 0,
+      "area_m2": 4.959229,
+      "centroid_m": [
+        9.5859375,
+        3.9140625,
+        0
+      ],
+      "map_area_m2": 4.959229,
+      "excluded_from_navigation": true,
+      "key_space": false,
+      "outline": [
+        [
+          8.71875,
+          2.484375
+        ],
+        [
+          10.453125,
+          2.484375
+        ],
+        [
+          10.453125,
+          5.34375
+        ],
+        [
+          8.71875,
+          5.34375
+        ],
+        [
+          8.71875,
+          2.484375
+        ]
+      ]
+    },
+    {
+      "id": "G4",
+      "name": "G4",
+      "floor": "GROUND",
+      "level_m": 0,
+      "area_m2": 2.357666,
+      "centroid_m": [
+        9.5859375,
+        6.1640625,
+        0
+      ],
+      "map_area_m2": 2.357666,
+      "excluded_from_navigation": true,
+      "key_space": false,
+      "outline": [
+        [
+          8.71875,
+          5.484375
+        ],
+        [
+          10.453125,
+          5.484375
+        ],
+        [
+          10.453125,
+          6.84375
+        ],
+        [
+          8.71875,
+          6.84375
+        ],
+        [
+          8.71875,
+          5.484375
+        ]
+      ]
+    },
+    {
+      "id": "G6",
+      "name": "Kitchen",
+      "floor": "GROUND",
+      "level_m": 0.009,
+      "area_m2": 19.182129,
+      "centroid_m": [
+        15.4921875,
+        2.6718750000000004,
+        0.009
+      ],
+      "map_area_m2": 19.182129,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          13.21875,
+          0.5625
+        ],
+        [
+          17.765625,
+          0.5625
+        ],
+        [
+          17.765625,
+          4.78125
+        ],
+        [
+          13.21875,
+          4.78125
+        ],
+        [
+          13.21875,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "id": "G7",
+      "name": "Dining",
+      "floor": "GROUND",
+      "level_m": 0.009,
+      "area_m2": 24.861964,
+      "centroid_m": [
+        20.82231493686321,
+        2.3605827772883075,
+        0.009
+      ],
+      "map_area_m2": 24.861964,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          17.765625,
+          0.2925
+        ],
+        [
+          23.25,
+          0.2925
+        ],
+        [
+          23.25,
+          0.5625
+        ],
+        [
+          23.8125,
+          0.5625
+        ],
+        [
+          23.8125,
+          2.90625
+        ],
+        [
+          24.0825,
+          2.90625
+        ],
+        [
+          24.0825,
+          4.3640625
+        ],
+        [
+          17.765625,
+          4.3640625
+        ],
+        [
+          17.765625,
+          0.2925
+        ]
+      ]
+    },
+    {
+      "id": "G8",
+      "name": "Living",
+      "floor": "GROUND",
+      "level_m": 0.009,
+      "area_m2": 41.575917,
+      "centroid_m": [
+        19.12400701755759,
+        6.562815152905229,
+        0.009
+      ],
+      "map_area_m2": 41.575917,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          13.921875,
+          4.78125
+        ],
+        [
+          17.765625,
+          4.78125
+        ],
+        [
+          17.765625,
+          4.3640625
+        ],
+        [
+          24.0825,
+          4.3640625
+        ],
+        [
+          24.0825,
+          8.61375
+        ],
+        [
+          13.921875,
+          8.61375
+        ],
+        [
+          13.921875,
+          4.78125
+        ]
+      ]
+    },
+    {
+      "id": "U1",
+      "name": "Dressing room",
+      "floor": "UPPER",
+      "level_m": 3.15,
+      "area_m2": 11.522461,
+      "centroid_m": [
+        4.5234375,
+        15.28125,
+        3.1500000000000004
+      ],
+      "map_area_m2": 11.522461,
+      "excluded_from_navigation": true,
+      "key_space": false,
+      "outline": [
+        [
+          3.1875,
+          13.125
+        ],
+        [
+          5.859375,
+          13.125
+        ],
+        [
+          5.859375,
+          17.4375
+        ],
+        [
+          3.1875,
+          17.4375
+        ],
+        [
+          3.1875,
+          13.125
+        ]
+      ]
+    },
+    {
+      "id": "U2",
+      "name": "Main bedroom",
+      "floor": "UPPER",
+      "level_m": 3.15,
+      "area_m2": 33.244102,
+      "centroid_m": [
+        7.955050237082412,
+        14.458320364962828,
+        3.15
+      ],
+      "map_area_m2": 33.244102,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          3.1875,
+          11.625
+        ],
+        [
+          10.40625,
+          11.625
+        ],
+        [
+          10.40625,
+          12.234375
+        ],
+        [
+          10.8,
+          12.234375
+        ],
+        [
+          10.8,
+          17.83125
+        ],
+        [
+          6.328125,
+          17.83125
+        ],
+        [
+          6.328125,
+          17.4375
+        ],
+        [
+          6,
+          17.4375
+        ],
+        [
+          6,
+          12.984375
+        ],
+        [
+          3.1875,
+          12.984375
+        ],
+        [
+          3.1875,
+          11.625
+        ]
+      ]
+    },
+    {
+      "id": "U3",
+      "name": "Bathroom",
+      "floor": "UPPER",
+      "level_m": 3.15,
+      "area_m2": 14.712891,
+      "centroid_m": [
+        7.875,
+        10.03125,
+        3.15
+      ],
+      "map_area_m2": 14.712891,
+      "excluded_from_navigation": false,
+      "key_space": false,
+      "outline": [
+        [
+          5.34375,
+          8.578125
+        ],
+        [
+          10.40625,
+          8.578125
+        ],
+        [
+          10.40625,
+          11.484375
+        ],
+        [
+          5.34375,
+          11.484375
+        ],
+        [
+          5.34375,
+          8.578125
+        ]
+      ]
+    },
+    {
+      "id": "U4",
+      "name": "Passage",
+      "floor": "UPPER",
+      "level_m": 3.15,
+      "area_m2": 6.141357,
+      "centroid_m": [
+        4.1953125,
+        10.1015625,
+        3.15
+      ],
+      "map_area_m2": 6.141357,
+      "excluded_from_navigation": false,
+      "key_space": false,
+      "outline": [
+        [
+          3.1875,
+          8.578125
+        ],
+        [
+          5.203125,
+          8.578125
+        ],
+        [
+          5.203125,
+          11.625
+        ],
+        [
+          3.1875,
+          11.625
+        ],
+        [
+          3.1875,
+          8.578125
+        ]
+      ]
+    },
+    {
+      "id": "U5",
+      "name": "Bedroom 2",
+      "floor": "UPPER",
+      "level_m": 3.15,
+      "area_m2": 25.802139,
+      "centroid_m": [
+        7.817278014730679,
+        4.673378389512247,
+        3.15
+      ],
+      "map_area_m2": 25.802139,
+      "excluded_from_navigation": false,
+      "key_space": false,
+      "outline": [
+        [
+          4.828125,
+          2.484375
+        ],
+        [
+          10.40625,
+          2.484375
+        ],
+        [
+          10.40625,
+          2.765625
+        ],
+        [
+          10.816875,
+          2.765625
+        ],
+        [
+          10.816875,
+          6.703125
+        ],
+        [
+          10.40625,
+          6.703125
+        ],
+        [
+          10.40625,
+          6.84375
+        ],
+        [
+          4.828125,
+          6.84375
+        ],
+        [
+          4.828125,
+          3.796875
+        ],
+        [
+          5.53125,
+          3.796875
+        ],
+        [
+          5.53125,
+          3.609375
+        ],
+        [
+          4.828125,
+          3.609375
+        ],
+        [
+          4.828125,
+          2.484375
+        ]
+      ]
+    },
+    {
+      "id": "U6",
+      "name": "WC",
+      "floor": "UPPER",
+      "level_m": 3.15,
+      "area_m2": 6.424805,
+      "centroid_m": [
+        4.1484375,
+        -0.6093749999999999,
+        3.15
+      ],
+      "map_area_m2": 6.424805,
+      "excluded_from_navigation": true,
+      "key_space": false,
+      "outline": [
+        [
+          3.140625,
+          -2.203125
+        ],
+        [
+          5.15625,
+          -2.203125
+        ],
+        [
+          5.15625,
+          0.984375
+        ],
+        [
+          3.140625,
+          0.984375
+        ],
+        [
+          3.140625,
+          -2.203125
+        ]
+      ]
+    },
+    {
+      "id": "U7",
+      "name": "Bedroom 3",
+      "floor": "UPPER",
+      "level_m": 3.15,
+      "area_m2": 48.509033,
+      "centroid_m": [
+        7.526671210422612,
+        -1.8051355058431853,
+        3.15
+      ],
+      "map_area_m2": 48.509033,
+      "excluded_from_navigation": false,
+      "key_space": false,
+      "outline": [
+        [
+          3.140625,
+          -5.203125
+        ],
+        [
+          5.4375,
+          -5.203125
+        ],
+        [
+          5.4375,
+          -5.390625
+        ],
+        [
+          10.78125,
+          -5.390625
+        ],
+        [
+          10.78125,
+          1.921875
+        ],
+        [
+          10.40625,
+          1.921875
+        ],
+        [
+          10.40625,
+          2.296875
+        ],
+        [
+          4.828125,
+          2.296875
+        ],
+        [
+          4.828125,
+          1.125
+        ],
+        [
+          6,
+          1.125
+        ],
+        [
+          6,
+          0.984375
+        ],
+        [
+          5.296875,
+          0.984375
+        ],
+        [
+          5.296875,
+          -2.390625
+        ],
+        [
+          3.140625,
+          -2.390625
+        ],
+        [
+          3.140625,
+          -5.203125
+        ]
+      ]
+    },
+    {
+      "id": "U8",
+      "name": "Landing",
+      "floor": "UPPER",
+      "level_m": 3.15,
+      "area_m2": 12.51167,
+      "centroid_m": [
+        3.8055025618172875,
+        4.697132334217274,
+        3.15
+      ],
+      "map_area_m2": 12.51167,
+      "excluded_from_navigation": false,
+      "key_space": false,
+      "outline": [
+        [
+          3.140625,
+          1.125
+        ],
+        [
+          4.6875,
+          1.125
+        ],
+        [
+          4.6875,
+          8.25
+        ],
+        [
+          3.1875,
+          8.25
+        ],
+        [
+          3.1875,
+          7.640625
+        ],
+        [
+          2.870625,
+          7.640625
+        ],
+        [
+          2.870625,
+          2.015625
+        ],
+        [
+          3.140625,
+          2.015625
+        ],
+        [
+          3.140625,
+          1.125
+        ]
+      ]
+    },
+    {
+      "id": "O1",
+      "name": "Entrance",
+      "floor": "OUTDOOR",
+      "level_m": 0,
+      "area_m2": 10.546875,
+      "centroid_m": [
+        10.875,
+        -1.40625,
+        0
+      ],
+      "map_area_m2": 10.546875,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          9,
+          -2.8125
+        ],
+        [
+          12.75,
+          -2.8125
+        ],
+        [
+          12.75,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          -2.8125
+        ]
+      ]
+    },
+    {
+      "id": "O2",
+      "name": "Garden",
+      "floor": "OUTDOOR",
+      "level_m": -0.085,
+      "area_m2": 728.701172,
+      "centroid_m": [
+        13.562445347364612,
+        24.280548938608128,
+        -0.085
+      ],
+      "map_area_m2": 728.701172,
+      "excluded_from_navigation": false,
+      "key_space": false,
+      "outline": [
+        [
+          -9.75,
+          10.5
+        ],
+        [
+          1.40625,
+          10.5
+        ],
+        [
+          1.40625,
+          22.6875
+        ],
+        [
+          30.75,
+          22.6875
+        ],
+        [
+          30.75,
+          10.5
+        ],
+        [
+          38.53125,
+          10.5
+        ],
+        [
+          38.53125,
+          33
+        ],
+        [
+          -9.75,
+          33
+        ],
+        [
+          -9.75,
+          10.5
+        ]
+      ]
+    },
+    {
+      "id": "O3",
+      "name": "Terrace",
+      "floor": "OUTDOOR",
+      "level_m": 0,
+      "area_m2": 267.194092,
+      "centroid_m": [
+        20.038610722494507,
+        16.547940647537477,
+        0
+      ],
+      "map_area_m2": 213.194092,
+      "excluded_from_navigation": false,
+      "key_space": false,
+      "outline": [
+        [
+          1.40625,
+          10.5
+        ],
+        [
+          2.578125,
+          10.5
+        ],
+        [
+          2.578125,
+          20.859375
+        ],
+        [
+          12.75,
+          20.859375
+        ],
+        [
+          12.75,
+          10.5
+        ],
+        [
+          24.375,
+          10.5
+        ],
+        [
+          24.375,
+          8.15625
+        ],
+        [
+          30.75,
+          8.15625
+        ],
+        [
+          30.75,
+          22.6875
+        ],
+        [
+          1.40625,
+          22.6875
+        ],
+        [
+          1.40625,
+          10.5
+        ]
+      ]
+    },
+    {
+      "id": "O4",
+      "name": "Swimming pool",
+      "floor": "OUTDOOR",
+      "level_m": -0.057,
+      "area_m2": 54,
+      "centroid_m": [
+        21.65625,
+        18.796875,
+        -0.057
+      ],
+      "map_area_m2": 54,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          15.65625,
+          16.546875
+        ],
+        [
+          27.65625,
+          16.546875
+        ],
+        [
+          27.65625,
+          21.046875
+        ],
+        [
+          15.65625,
+          21.046875
+        ],
+        [
+          15.65625,
+          16.546875
+        ]
+      ]
+    },
+    {
+      "id": "O5",
+      "name": "Covered lounge",
+      "floor": "OUTDOOR",
+      "level_m": 0.012,
+      "area_m2": 54.380303,
+      "centroid_m": [
+        7.684921875,
+        15.09375,
+        0.012
+      ],
+      "map_area_m2": 54.380303,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          4.3125,
+          11.0625
+        ],
+        [
+          11.05734375,
+          11.0625
+        ],
+        [
+          11.05734375,
+          19.125
+        ],
+        [
+          4.3125,
+          19.125
+        ],
+        [
+          4.3125,
+          11.0625
+        ]
+      ]
+    },
+    {
+      "id": "O6",
+      "name": "Roof lounge",
+      "floor": "OUTDOOR",
+      "level_m": 3.164,
+      "area_m2": 134.595703,
+      "centroid_m": [
+        18.5625,
+        4.7109375,
+        3.164
+      ],
+      "map_area_m2": 134.595703,
+      "excluded_from_navigation": false,
+      "key_space": true,
+      "outline": [
+        [
+          12.75,
+          -1.078125
+        ],
+        [
+          24.375,
+          -1.078125
+        ],
+        [
+          24.375,
+          10.5
+        ],
+        [
+          12.75,
+          10.5
+        ],
+        [
+          12.75,
+          -1.078125
+        ]
+      ]
+    }
+  ],
+  "aerial": {
+    "named_view": "Tour - Aerial - Garden",
+    "projection": "parallel",
+    "display_mode": "Tour grey",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "position_m": [
+      58.738237227165534,
+      55.738237227165534,
+      48.08611490808369
+    ],
+    "target_m": [
+      12.4,
+      9.4,
+      2.2
+    ],
+    "right": [
+      -0.7071067811865475,
+      0.7071067811865475,
+      0.0
+    ],
+    "up": [
+      -0.40557978767263875,
+      -0.40557978767263875,
+      0.8191520442889918
+    ],
+    "direction": [
+      -0.5792279653395692,
+      -0.5792279653395692,
+      -0.573576436351046
+    ],
+    "down_deg": 35.0,
+    "bearing_from_target_deg": 45.0,
+    "width_m": 56.0,
+    "height_m": 31.5,
+    "captures": [
+      {
+        "file": "garden-whole-house.webp",
+        "layers": [
+          "SITE",
+          "GROUND",
+          "UPPER",
+          "ROOF"
+        ],
+        "transparent": false
+      },
+      {
+        "file": "garden-roof-off.webp",
+        "layers": [
+          "SITE",
+          "GROUND",
+          "UPPER"
+        ],
+        "transparent": false
+      },
+      {
+        "file": "garden-ground-floor.webp",
+        "layers": [
+          "SITE",
+          "GROUND"
+        ],
+        "transparent": false
+      },
+      {
+        "file": "garden-roof-only.png",
+        "layers": [
+          "ROOF"
+        ],
+        "transparent": true
+      },
+      {
+        "file": "garden-upper-only.png",
+        "layers": [
+          "UPPER"
+        ],
+        "transparent": true
+      }
+    ]
+  },
+  "spaces": [
+    {
+      "number": 1,
+      "room": "O1",
+      "name": "Entrance",
+      "feature": "Cantilever and recessed entrance",
+      "move": "glide",
+      "seconds": 5,
+      "reference": "Nordic entrance",
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Entrance - start",
+          "position_m": [
+            16.5,
+            -19,
+            1.6
+          ],
+          "target_m": [
+            11.8,
+            0,
+            2.5500000000000003
+          ],
+          "up": [
+            0.011641519889479979,
+            -0.04706146338300417,
+            0.9988241555343528
+          ],
+          "direction": [
+            -0.23984821292666084,
+            0.9695991586396927,
+            0.04847995793198464
+          ],
+          "lens_mm": 27,
+          "projection": "perspective",
+          "vertical_fov_deg": 47.924977949156364,
+          "frustum": [
+            -39.50617283950617,
+            39.50617283950617,
+            -22.22222222222222,
+            22.22222222222222,
+            50,
+            250000
+          ],
+          "image": "01-entrance-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Entrance - end",
+          "position_m": [
+            13.1,
+            -10.75,
+            1.6
+          ],
+          "target_m": [
+            11.65,
+            0,
+            2.5500000000000003
+          ],
+          "up": [
+            0.011662324639256608,
+            -0.08646206198069555,
+            0.9961868810730521
+          ],
+          "direction": [
+            -0.13316349061938287,
+            0.98724656838508,
+            0.08724504557821636
+          ],
+          "lens_mm": 27,
+          "projection": "perspective",
+          "vertical_fov_deg": 47.924977949156364,
+          "frustum": [
+            -39.50617283950617,
+            39.50617283950617,
+            -22.22222222222222,
+            22.22222222222222,
+            50,
+            250000
+          ],
+          "image": "01-entrance-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": false,
+        "indoor": false,
+        "clearance_lower_bound_m": 1.675,
+        "nearest_box": "SITE::Landscape Grass",
+        "sample_count": 448,
+        "max_spacing_m": 0.019962290972559582,
+        "issues": [],
+        "orbit_angle_deg": 0
+      },
+      "description": [
+        "The upper floor reaches out over a broad stone step.",
+        "Beneath it, the oak front door sits back in the shade."
+      ],
+      "finishes": [
+        "Stone paving",
+        "Oak front door",
+        "Ash soffit"
+      ],
+      "slug": "entrance"
+    },
+    {
+      "number": 2,
+      "room": "G2+G5",
+      "name": "Entrance hall",
+      "feature": "Stair and sightline into the open plan",
+      "move": "glide",
+      "seconds": 5,
+      "reference": null,
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Entrance hall - start",
+          "position_m": [
+            11.4,
+            3.86,
+            1.5
+          ],
+          "target_m": [
+            12.23,
+            8.24,
+            1.37
+          ],
+          "up": [
+            0.005427088145928356,
+            0.028639332625501442,
+            0.9995750773908992
+          ],
+          "direction": [
+            0.18610520400244798,
+            0.9820973416032798,
+            -0.02914900785580511
+          ],
+          "lens_mm": 18,
+          "projection": "perspective",
+          "vertical_fov_deg": 67.38013505195958,
+          "frustum": [
+            -59.25925925925927,
+            59.25925925925927,
+            -33.333333333333336,
+            33.333333333333336,
+            50,
+            250000
+          ],
+          "image": "02-entrance-hall-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Entrance hall - end",
+          "position_m": [
+            12.74,
+            7.390000000000001,
+            1.5
+          ],
+          "target_m": [
+            9.23,
+            8.11,
+            1.29
+          ],
+          "up": [
+            -0.05731489581834189,
+            0.011756901706326529,
+            0.9982869216711198
+          ],
+          "direction": [
+            -0.9779245644841087,
+            0.20059991066340666,
+            -0.058508307276827015
+          ],
+          "lens_mm": 18,
+          "projection": "perspective",
+          "vertical_fov_deg": 67.38013505195958,
+          "frustum": [
+            -59.25925925925927,
+            59.25925925925927,
+            -33.333333333333336,
+            33.333333333333336,
+            50,
+            250000
+          ],
+          "image": "02-entrance-hall-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": true,
+        "indoor": true,
+        "clearance_lower_bound_m": 0.48,
+        "nearest_box": "GROUND::Ground Plaster",
+        "sample_count": 190,
+        "max_spacing_m": 0.01997766172228464,
+        "issues": [],
+        "orbit_angle_deg": 0
+      },
+      "description": [
+        "From the front door, the view runs straight through to the terrace.",
+        "At the foot of the stair, the hall opens to the living spaces on the right."
+      ],
+      "finishes": [
+        "Oak stair treads",
+        "Architectural concrete walls",
+        "Solar glass"
+      ],
+      "slug": "entrance-hall"
+    },
+    {
+      "number": 3,
+      "room": "G6",
+      "name": "Kitchen",
+      "feature": "Island and connection to dining",
+      "move": "look",
+      "seconds": 5,
+      "reference": null,
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Kitchen - start",
+          "position_m": [
+            14.530000000000001,
+            4.2700000000000005,
+            1.51
+          ],
+          "target_m": [
+            16.92,
+            2.12,
+            1.05
+          ],
+          "up": [
+            0.10530788611534303,
+            -0.09473303562677303,
+            0.9899171182896346
+          ],
+          "direction": [
+            0.7359526939900705,
+            -0.6620494945935781,
+            -0.14164779884327716
+          ],
+          "lens_mm": 21,
+          "projection": "perspective",
+          "vertical_fov_deg": 59.48976259388446,
+          "frustum": [
+            -50.7936507936508,
+            50.7936507936508,
+            -28.571428571428573,
+            28.571428571428573,
+            50,
+            250000
+          ],
+          "image": "03-kitchen-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Kitchen - end",
+          "position_m": [
+            14.530000000000001,
+            4.2700000000000005,
+            1.51
+          ],
+          "target_m": [
+            20.42,
+            3.12,
+            1.09
+          ],
+          "up": [
+            0.068521205621285,
+            -0.013378503644223728,
+            0.997559953095776
+          ],
+          "direction": [
+            0.979072839866019,
+            -0.19116023189234668,
+            -0.06981504121285705
+          ],
+          "lens_mm": 21,
+          "projection": "perspective",
+          "vertical_fov_deg": 59.48976259388446,
+          "frustum": [
+            -50.7936507936508,
+            50.7936507936508,
+            -28.571428571428573,
+            28.571428571428573,
+            50,
+            250000
+          ],
+          "image": "03-kitchen-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": true,
+        "indoor": true,
+        "clearance_lower_bound_m": 0.794,
+        "nearest_box": "GROUND::Ground Plaster",
+        "sample_count": 2,
+        "max_spacing_m": 0,
+        "issues": [],
+        "orbit_angle_deg": 0
+      },
+      "description": [
+        "Four stools line the dining side of the kitchen counter.",
+        "From the worktop, you can see past the sofas to the garden."
+      ],
+      "finishes": [
+        "Stone worktops",
+        "Oak cabinetry",
+        "Blackened steel wall finish"
+      ],
+      "slug": "kitchen"
+    },
+    {
+      "number": 4,
+      "room": "G7",
+      "name": "Dining",
+      "feature": "Dining table beside full-height glazing",
+      "move": "glide",
+      "seconds": 4,
+      "reference": null,
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Dining - start",
+          "position_m": [
+            18.29,
+            3.81,
+            1.51
+          ],
+          "target_m": [
+            21.2,
+            1.94,
+            1.05
+          ],
+          "up": [
+            0.11089997527418814,
+            -0.07126561984973602,
+            0.9912731242758563
+          ],
+          "direction": [
+            0.8339307135083679,
+            -0.5358936200208412,
+            -0.13182409904255987
+          ],
+          "lens_mm": 20,
+          "projection": "perspective",
+          "vertical_fov_deg": 61.92751306414704,
+          "frustum": [
+            -53.333333333333336,
+            53.333333333333336,
+            -30,
+            30,
+            50,
+            250000
+          ],
+          "image": "04-dining-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Dining - end",
+          "position_m": [
+            19.97,
+            4.12,
+            1.51
+          ],
+          "target_m": [
+            20.92,
+            1.3800000000000001,
+            1.16
+          ],
+          "up": [
+            0.039250968419147145,
+            -0.11320805628259281,
+            0.9927956977499833
+          ],
+          "direction": [
+            0.3252242432981424,
+            -0.9380151859335898,
+            -0.11981945805721037
+          ],
+          "lens_mm": 20,
+          "projection": "perspective",
+          "vertical_fov_deg": 61.92751306414704,
+          "frustum": [
+            -53.333333333333336,
+            53.333333333333336,
+            -30,
+            30,
+            50,
+            250000
+          ],
+          "image": "04-dining-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": true,
+        "indoor": true,
+        "clearance_lower_bound_m": 0.74,
+        "nearest_box": "GROUND::Ground furniture Linen",
+        "sample_count": 87,
+        "max_spacing_m": 0.019864671957917482,
+        "issues": [],
+        "orbit_angle_deg": 0
+      },
+      "description": [
+        "Eight chairs draw up to a long oak table beside full-height glazing.",
+        "Daylight reaches the table from two sides, with the kitchen just a few steps away."
+      ],
+      "finishes": [
+        "Oak tabletop",
+        "Steel table legs",
+        "Fabric upholstery"
+      ],
+      "slug": "dining"
+    },
+    {
+      "number": 5,
+      "room": "G8",
+      "name": "Living",
+      "feature": "Corner glazing, seating and pool",
+      "move": "look",
+      "seconds": 6,
+      "reference": null,
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Living - start",
+          "position_m": [
+            15.38,
+            5.12,
+            1.51
+          ],
+          "target_m": [
+            21.1,
+            6.43,
+            1.1300000000000001
+          ],
+          "up": [
+            0.0629908034652976,
+            0.014426215478940536,
+            0.9979098371024063
+          ],
+          "direction": [
+            0.9727258155781505,
+            0.22277461860268832,
+            -0.06462164509085616
+          ],
+          "lens_mm": 23,
+          "projection": "perspective",
+          "vertical_fov_deg": 55.105623153435594,
+          "frustum": [
+            -46.3768115942029,
+            46.3768115942029,
+            -26.08695652173913,
+            26.08695652173913,
+            50,
+            250000
+          ],
+          "image": "05-living-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Living - end",
+          "position_m": [
+            15.38,
+            5.12,
+            1.51
+          ],
+          "target_m": [
+            18.18,
+            8.6,
+            1.18
+          ],
+          "up": [
+            0.04618897030998486,
+            0.057406291670981185,
+            0.9972818541908248
+          ],
+          "direction": [
+            0.6251729008622665,
+            0.7770006053573885,
+            -0.07368109188733855
+          ],
+          "lens_mm": 23,
+          "projection": "perspective",
+          "vertical_fov_deg": 55.105623153435594,
+          "frustum": [
+            -46.3768115942029,
+            46.3768115942029,
+            -26.08695652173913,
+            26.08695652173913,
+            50,
+            250000
+          ],
+          "image": "05-living-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": true,
+        "indoor": true,
+        "clearance_lower_bound_m": 0.814,
+        "nearest_box": "GROUND::Ground furniture Linen",
+        "sample_count": 2,
+        "max_spacing_m": 0,
+        "issues": [],
+        "orbit_angle_deg": 0
+      },
+      "description": [
+        "Low sofas frame a view across the terrace to the pool.",
+        "The glazing turns the corner, bringing daylight deep into the open plan."
+      ],
+      "finishes": [
+        "Stone coffee tabletop",
+        "Linen back cushions",
+        "Solar glass"
+      ],
+      "slug": "living"
+    },
+    {
+      "number": 6,
+      "room": "U2",
+      "name": "Main bedroom",
+      "feature": "Corner glazing and elevated outlook",
+      "move": "glide",
+      "seconds": 5,
+      "reference": null,
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Main bedroom - start",
+          "position_m": [
+            6.36,
+            12.31,
+            4.65
+          ],
+          "target_m": [
+            8.66,
+            16.39,
+            4.25
+          ],
+          "up": [
+            0.04178730735480066,
+            0.07412704956851594,
+            0.9963729228889665
+          ],
+          "direction": [
+            0.48929082764791676,
+            0.8679593812189133,
+            -0.0850940569822464
+          ],
+          "lens_mm": 21,
+          "projection": "perspective",
+          "vertical_fov_deg": 59.48976259388446,
+          "frustum": [
+            -50.7936507936508,
+            50.7936507936508,
+            -28.571428571428573,
+            28.571428571428573,
+            50,
+            250000
+          ],
+          "image": "06-main-bedroom-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Main bedroom - end",
+          "position_m": [
+            9.18,
+            13.44,
+            4.65
+          ],
+          "target_m": [
+            9.13,
+            17.150000000000002,
+            4.19
+          ],
+          "up": [
+            -0.0016580165606913844,
+            0.12302482880330073,
+            0.9924022080180007
+          ],
+          "direction": [
+            -0.013373478360255896,
+            0.9923120943309875,
+            -0.12303600091435425
+          ],
+          "lens_mm": 21,
+          "projection": "perspective",
+          "vertical_fov_deg": 59.48976259388446,
+          "frustum": [
+            -50.7936507936508,
+            50.7936507936508,
+            -28.571428571428573,
+            28.571428571428573,
+            50,
+            250000
+          ],
+          "image": "06-main-bedroom-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": true,
+        "indoor": true,
+        "clearance_lower_bound_m": 0.675,
+        "nearest_box": "UPPER::Upper Plaster",
+        "sample_count": 153,
+        "max_spacing_m": 0.01998668618490167,
+        "issues": [],
+        "orbit_angle_deg": 0
+      },
+      "description": [
+        "The bed faces a glazed corner above the garden.",
+        "Slender steel frames divide the view as it wraps around two sides of the room."
+      ],
+      "finishes": [
+        "Linen bedding",
+        "Fabric bed base",
+        "Steel window frames"
+      ],
+      "slug": "main-bedroom"
+    },
+    {
+      "number": 7,
+      "room": "O6",
+      "name": "Roof lounge",
+      "feature": "Terrace seating and upper facade",
+      "move": "orbit",
+      "seconds": 5,
+      "reference": "Roof lounge",
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Roof lounge - start",
+          "position_m": [
+            22.240445890092897,
+            8.866300658099352,
+            4.78
+          ],
+          "target_m": [
+            16.875,
+            5.109375,
+            3.86
+          ],
+          "up": [
+            -0.1139380488032018,
+            -0.07978028066090771,
+            0.9902793685887766
+          ],
+          "direction": [
+            -0.8111893691967083,
+            -0.5680009112271146,
+            -0.1390926746720114
+          ],
+          "lens_mm": 31,
+          "projection": "perspective",
+          "vertical_fov_deg": 42.322519633656555,
+          "frustum": [
+            -34.40860215053763,
+            34.40860215053763,
+            -19.35483870967742,
+            19.35483870967742,
+            50,
+            250000
+          ],
+          "image": "07-roof-lounge-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Roof lounge - end",
+          "position_m": [
+            23.325490782229966,
+            3.9719794362816065,
+            4.78
+          ],
+          "target_m": [
+            16.875,
+            5.109375,
+            3.86
+          ],
+          "up": [
+            -0.13697954440420157,
+            0.024153189483613956,
+            0.9902793685887766
+          ],
+          "direction": [
+            -0.9752347998342613,
+            0.1719602077365994,
+            -0.13909267467201133
+          ],
+          "lens_mm": 31,
+          "projection": "perspective",
+          "vertical_fov_deg": 42.322519633656555,
+          "frustum": [
+            -34.40860215053763,
+            34.40860215053763,
+            -19.35483870967742,
+            19.35483870967742,
+            50,
+            250000
+          ],
+          "image": "07-roof-lounge-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": true,
+        "indoor": false,
+        "clearance_lower_bound_m": 0.991,
+        "nearest_box": "UPPER::Upper Glass",
+        "sample_count": 259,
+        "max_spacing_m": 0.01993937197772594,
+        "issues": [],
+        "orbit_angle_deg": -45
+      },
+      "pivot_m": [
+        16.875,
+        5.109375,
+        3.86
+      ],
+      "sweep_degrees": -45,
+      "description": [
+        "Six chairs form a circle around a low table on the roof terrace.",
+        "Beyond the seating, a glass balustrade keeps the view open."
+      ],
+      "finishes": [
+        "Stone paving",
+        "Teak seat bases",
+        "Quartz tabletop"
+      ],
+      "slug": "roof-lounge"
+    },
+    {
+      "number": 8,
+      "room": "O5",
+      "name": "Covered lounge",
+      "feature": "Sheltered seating opening to the pool",
+      "move": "glide",
+      "seconds": 5,
+      "reference": "Covered lounge",
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Covered lounge - start",
+          "position_m": [
+            4.79,
+            11.63,
+            1.55
+          ],
+          "target_m": [
+            8.5,
+            15.55,
+            1.01
+          ],
+          "up": [
+            0.06843162709751026,
+            0.07230511542378443,
+            0.9950322018388854
+          ],
+          "direction": [
+            0.6839700357512413,
+            0.7226853207937644,
+            -0.09955359010934509
+          ],
+          "lens_mm": 25,
+          "projection": "perspective",
+          "vertical_fov_deg": 51.28201164861056,
+          "frustum": [
+            -42.666666666666664,
+            42.666666666666664,
+            -24,
+            24,
+            50,
+            250000
+          ],
+          "image": "08-covered-lounge-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Covered lounge - end",
+          "position_m": [
+            5.12,
+            13.98,
+            1.55
+          ],
+          "target_m": [
+            10.15,
+            16.4,
+            1.17
+          ],
+          "up": [
+            0.061205114017107654,
+            0.029446595610616407,
+            0.9976907496940611
+          ],
+          "direction": [
+            0.899050367020169,
+            0.43254510699578713,
+            -0.06792030605718971
+          ],
+          "lens_mm": 25,
+          "projection": "perspective",
+          "vertical_fov_deg": 51.28201164861056,
+          "frustum": [
+            -42.666666666666664,
+            42.666666666666664,
+            -24,
+            24,
+            50,
+            250000
+          ],
+          "image": "08-covered-lounge-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": true,
+        "indoor": false,
+        "clearance_lower_bound_m": 0.867,
+        "nearest_box": "SITE::Garden - Sand",
+        "sample_count": 120,
+        "max_spacing_m": 0.01994165630276816,
+        "issues": [],
+        "orbit_angle_deg": 0
+      },
+      "description": [
+        "The upper floor shelters two facing sofas on the oak deck.",
+        "The open sides give a clear view across the pool and garden."
+      ],
+      "finishes": [
+        "Oak decking",
+        "Ash soffit",
+        "Quartz tabletop"
+      ],
+      "slug": "covered-lounge"
+    },
+    {
+      "number": 9,
+      "room": "O4",
+      "name": "Swimming pool",
+      "feature": "Pool edge and full garden elevation",
+      "move": "rise",
+      "seconds": 6,
+      "reference": "Pool perspective",
+      "cameras": {
+        "start": {
+          "named_view": "Tour - Swimming pool - start",
+          "position_m": [
+            34.72,
+            30.330000000000002,
+            1.55
+          ],
+          "target_m": [
+            14.15,
+            12,
+            1.72
+          ],
+          "up": [
+            0.004606468012003924,
+            0.004104839993195525,
+            0.9999809651893803
+          ],
+          "direction": [
+            -0.746573519339978,
+            -0.6652743125669323,
+            0.006170029085454364
+          ],
+          "lens_mm": 29,
+          "projection": "perspective",
+          "vertical_fov_deg": 44.958868794206225,
+          "frustum": [
+            -36.7816091954023,
+            36.7816091954023,
+            -20.689655172413794,
+            20.689655172413794,
+            50,
+            250000
+          ],
+          "image": "09-swimming-pool-start.webp"
+        },
+        "end": {
+          "named_view": "Tour - Swimming pool - end",
+          "position_m": [
+            34.72,
+            30.330000000000002,
+            7.140000000000001
+          ],
+          "target_m": [
+            14.15,
+            12,
+            0.68
+          ],
+          "up": [
+            -0.17042724505775084,
+            -0.15186832289297875,
+            0.9735967166356402
+          ],
+          "direction": [
+            -0.7268753630913978,
+            -0.6477212156278717,
+            -0.2282749074171332
+          ],
+          "lens_mm": 29,
+          "projection": "perspective",
+          "vertical_fov_deg": 44.958868794206225,
+          "frustum": [
+            -36.7816091954023,
+            36.7816091954023,
+            -20.689655172413794,
+            20.689655172413794,
+            50,
+            250000
+          ],
+          "image": "09-swimming-pool-end.webp"
+        }
+      },
+      "validation": {
+        "inside_guide": false,
+        "indoor": false,
+        "clearance_lower_bound_m": 1.625,
+        "nearest_box": "SITE::Landscape Grass",
+        "sample_count": 281,
+        "max_spacing_m": 0.019964285714285716,
+        "issues": [],
+        "orbit_angle_deg": 0
+      },
+      "description": [
+        "At the end nearest the covered lounge, broad steps lead into the water.",
+        "From the opposite end, the full garden façade comes into view."
+      ],
+      "finishes": [
+        "Mosaic pool lining",
+        "Limestone coping",
+        "Limestone terrace paving"
+      ],
+      "slug": "swimming-pool"
+    }
+  ],
+  "stills": [
+    {
+      "name": "Front entrance",
+      "slug": "front-entrance",
+      "image": "11-entrance-detail-still.webp"
+    },
+    {
+      "name": "Dusk garden",
+      "slug": "dusk-garden",
+      "image": "10-dusk-garden-colour.webp"
+    }
+  ],
+  "navigation": {
+    "excluded_room_ids": [
+      "G1",
+      "G3",
+      "G4",
+      "U1",
+      "U6"
+    ],
+    "show_all_geometry": true,
+    "key_spaces": [
+      "O1",
+      "G2+G5",
+      "G6",
+      "G7",
+      "G8",
+      "U2",
+      "O6",
+      "O5",
+      "O4"
+    ]
+  },
+  "frame_settings": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "display_mode": "Tour grey",
+    "vertical_sensor_mm": 24,
+    "clearance_minimum_m": 0.4,
+    "position_interpolation": "Straight segments except orbital arcs about pivot_m. Fixed position for look. Vertical travel for rise.",
+    "source": "Current Rhino Named Views",
+    "model": "Nordic House - Cameras.3dm"
+  },
+  "labels": {
+    "whole-house": [
+      {
+        "number": 1,
+        "room": "O1",
+        "name": "Entrance",
+        "anchor_px": [
+          979.985,
+          573.752
+        ],
+        "uv": [
+          0.38280652119843495,
+          0.3984390076411922
+        ],
+        "label_px": [
+          691.2,
+          273.6
+        ],
+        "visible": true,
+        "below": true,
+        "mobile": [
+          0.29,
+          0.04
+        ]
+      },
+      {
+        "number": 2,
+        "room": "G2+G5",
+        "name": "Entrance hall",
+        "anchor_px": [
+          1137.529,
+          697.798
+        ],
+        "uv": [
+          0.4443473202711381,
+          0.48458172938928873
+        ],
+        "label_px": [
+          1408.0,
+          360.0
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.68,
+          0.05
+        ]
+      },
+      {
+        "number": 3,
+        "room": "G6",
+        "name": "Kitchen",
+        "anchor_px": [
+          962.56,
+          734.633
+        ],
+        "uv": [
+          0.375999829247839,
+          0.5101618847554348
+        ],
+        "label_px": [
+          384.0,
+          547.2
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.23,
+          0.29
+        ]
+      },
+      {
+        "number": 4,
+        "room": "G7",
+        "name": "Dining",
+        "anchor_px": [
+          780.201,
+          827.686
+        ],
+        "uv": [
+          0.30476614894775833,
+          0.5747821425497057
+        ],
+        "label_px": [
+          307.2,
+          806.4
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.2,
+          0.47
+        ]
+      },
+      {
+        "number": 5,
+        "room": "G8",
+        "name": "Living",
+        "anchor_px": [
+          970.936,
+          874.111
+        ],
+        "uv": [
+          0.379271721362119,
+          0.6070215441160253
+        ],
+        "label_px": [
+          460.8,
+          1051.2
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.25,
+          0.8
+        ]
+      },
+      {
+        "number": 6,
+        "room": "U2",
+        "name": "Main bedroom",
+        "anchor_px": [
+          1587.192,
+          695.798
+        ],
+        "uv": [
+          0.6199969062655677,
+          0.4831928976656383
+        ],
+        "label_px": [
+          2124.8,
+          475.2
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "number": 7,
+        "room": "O6",
+        "name": "Roof lounge",
+        "anchor_px": [
+          929.225,
+          711.22
+        ],
+        "uv": [
+          0.3629783316032207,
+          0.4939026634191846
+        ],
+        "label_px": [
+          384.0,
+          676.8
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.2,
+          0.36
+        ]
+      },
+      {
+        "number": 8,
+        "room": "O5",
+        "name": "Covered lounge",
+        "anchor_px": [
+          1616.464,
+          820.079
+        ],
+        "uv": [
+          0.631431302703442,
+          0.5694994985450158
+        ],
+        "label_px": [
+          2176.0,
+          849.6
+        ],
+        "visible": true,
+        "below": true,
+        "mobile": [
+          0.78,
+          0.76
+        ]
+      },
+      {
+        "number": 9,
+        "room": "O4",
+        "name": "Swimming pool",
+        "anchor_px": [
+          1284.546,
+          1150.361
+        ],
+        "uv": [
+          0.5017756587697206,
+          0.7988621155838553
+        ],
+        "label_px": [
+          1971.2,
+          1166.4
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.7,
+          1.01
+        ]
+      }
+    ],
+    "roof-off": [
+      {
+        "number": 1,
+        "room": "O1",
+        "name": "Entrance",
+        "anchor_px": [
+          979.985,
+          573.752
+        ],
+        "uv": [
+          0.38280652119843495,
+          0.3984390076411922
+        ],
+        "label_px": [
+          691.2,
+          273.6
+        ],
+        "visible": true,
+        "below": true,
+        "mobile": [
+          0.29,
+          0.04
+        ]
+      },
+      {
+        "number": 2,
+        "room": "G2+G5",
+        "name": "Entrance hall",
+        "anchor_px": [
+          1137.529,
+          697.798
+        ],
+        "uv": [
+          0.4443473202711381,
+          0.48458172938928873
+        ],
+        "label_px": [
+          1408.0,
+          360.0
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.68,
+          0.05
+        ]
+      },
+      {
+        "number": 3,
+        "room": "G6",
+        "name": "Kitchen",
+        "anchor_px": [
+          962.56,
+          734.633
+        ],
+        "uv": [
+          0.375999829247839,
+          0.5101618847554348
+        ],
+        "label_px": [
+          384.0,
+          547.2
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.23,
+          0.29
+        ]
+      },
+      {
+        "number": 4,
+        "room": "G7",
+        "name": "Dining",
+        "anchor_px": [
+          780.201,
+          827.686
+        ],
+        "uv": [
+          0.30476614894775833,
+          0.5747821425497057
+        ],
+        "label_px": [
+          307.2,
+          806.4
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.2,
+          0.47
+        ]
+      },
+      {
+        "number": 5,
+        "room": "G8",
+        "name": "Living",
+        "anchor_px": [
+          970.936,
+          874.111
+        ],
+        "uv": [
+          0.379271721362119,
+          0.6070215441160253
+        ],
+        "label_px": [
+          460.8,
+          1051.2
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.25,
+          0.8
+        ]
+      },
+      {
+        "number": 6,
+        "room": "U2",
+        "name": "Main bedroom",
+        "anchor_px": [
+          1587.192,
+          695.798
+        ],
+        "uv": [
+          0.6199969062655677,
+          0.4831928976656383
+        ],
+        "label_px": [
+          2124.8,
+          475.2
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "number": 7,
+        "room": "O6",
+        "name": "Roof lounge",
+        "anchor_px": [
+          929.225,
+          711.22
+        ],
+        "uv": [
+          0.3629783316032207,
+          0.4939026634191846
+        ],
+        "label_px": [
+          384.0,
+          676.8
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.2,
+          0.36
+        ]
+      },
+      {
+        "number": 8,
+        "room": "O5",
+        "name": "Covered lounge",
+        "anchor_px": [
+          1616.464,
+          820.079
+        ],
+        "uv": [
+          0.631431302703442,
+          0.5694994985450158
+        ],
+        "label_px": [
+          2176.0,
+          849.6
+        ],
+        "visible": true,
+        "below": true,
+        "mobile": [
+          0.78,
+          0.76
+        ]
+      },
+      {
+        "number": 9,
+        "room": "O4",
+        "name": "Swimming pool",
+        "anchor_px": [
+          1284.546,
+          1150.361
+        ],
+        "uv": [
+          0.5017756587697206,
+          0.7988621155838553
+        ],
+        "label_px": [
+          1971.2,
+          1166.4
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.7,
+          1.01
+        ]
+      }
+    ],
+    "ground-floor": [
+      {
+        "number": 1,
+        "room": "O1",
+        "name": "Entrance",
+        "anchor_px": [
+          979.985,
+          573.752
+        ],
+        "uv": [
+          0.38280652119843495,
+          0.3984390076411922
+        ],
+        "label_px": [
+          691.2,
+          273.6
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.29,
+          0.04
+        ]
+      },
+      {
+        "number": 2,
+        "room": "G2+G5",
+        "name": "Entrance hall",
+        "anchor_px": [
+          1137.529,
+          697.798
+        ],
+        "uv": [
+          0.4443473202711381,
+          0.48458172938928873
+        ],
+        "label_px": [
+          1408.0,
+          360.0
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.68,
+          0.05
+        ]
+      },
+      {
+        "number": 3,
+        "room": "G6",
+        "name": "Kitchen",
+        "anchor_px": [
+          962.56,
+          734.633
+        ],
+        "uv": [
+          0.375999829247839,
+          0.5101618847554348
+        ],
+        "label_px": [
+          384.0,
+          547.2
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.23,
+          0.29
+        ]
+      },
+      {
+        "number": 4,
+        "room": "G7",
+        "name": "Dining",
+        "anchor_px": [
+          780.201,
+          827.686
+        ],
+        "uv": [
+          0.30476614894775833,
+          0.5747821425497057
+        ],
+        "label_px": [
+          307.2,
+          806.4
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.2,
+          0.47
+        ]
+      },
+      {
+        "number": 5,
+        "room": "G8",
+        "name": "Living",
+        "anchor_px": [
+          970.936,
+          874.111
+        ],
+        "uv": [
+          0.379271721362119,
+          0.6070215441160253
+        ],
+        "label_px": [
+          460.8,
+          1051.2
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.25,
+          0.8
+        ]
+      },
+      {
+        "number": 6,
+        "room": "U2",
+        "name": "Main bedroom",
+        "anchor_px": [
+          1587.192,
+          695.798
+        ],
+        "uv": [
+          0.6199969062655677,
+          0.4831928976656383
+        ],
+        "label_px": [
+          2124.8,
+          475.2
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "number": 7,
+        "room": "O6",
+        "name": "Roof lounge",
+        "anchor_px": [
+          929.225,
+          711.22
+        ],
+        "uv": [
+          0.3629783316032207,
+          0.4939026634191846
+        ],
+        "label_px": [
+          384.0,
+          676.8
+        ],
+        "visible": false,
+        "below": false,
+        "mobile": [
+          0.2,
+          0.36
+        ]
+      },
+      {
+        "number": 8,
+        "room": "O5",
+        "name": "Covered lounge",
+        "anchor_px": [
+          1616.464,
+          820.079
+        ],
+        "uv": [
+          0.631431302703442,
+          0.5694994985450158
+        ],
+        "label_px": [
+          2176.0,
+          849.6
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.78,
+          0.76
+        ]
+      },
+      {
+        "number": 9,
+        "room": "O4",
+        "name": "Swimming pool",
+        "anchor_px": [
+          1284.546,
+          1150.361
+        ],
+        "uv": [
+          0.5017756587697206,
+          0.7988621155838553
+        ],
+        "label_px": [
+          1971.2,
+          1166.4
+        ],
+        "visible": true,
+        "below": false,
+        "mobile": [
+          0.7,
+          1.01
+        ]
+      }
+    ]
+  },
+  "title": "Nordic House",
+  "tagline": "An exploration of space, light and garden.",
+  "intro": "intro.mp4",
+  "entrance": {
+    "aerial": {
+      "named_view": "Tour - Aerial",
+      "projection": "parallel",
+      "display_mode": "Tour grey",
+      "resolution": [
+        2560,
+        1440
+      ],
+      "position_m": [
+        -35.338237227165536,
+        -38.338237227165536,
+        48.386114908083684
+      ],
+      "target_m": [
+        11,
+        8,
+        2.5
+      ],
+      "right": [
+        0.7071067811865475,
+        -0.7071067811865475,
+        0
+      ],
+      "up": [
+        0.40557978767263875,
+        0.40557978767263875,
+        0.8191520442889918
+      ],
+      "direction": [
+        0.5792279653395692,
+        0.5792279653395692,
+        -0.573576436351046
+      ],
+      "down_deg": 35,
+      "bearing_from_target_deg": 225,
+      "width_m": 46.5,
+      "height_m": 26.15625,
+      "captures": [
+        {
+          "file": "whole-house.webp",
+          "layers": [
+            "SITE",
+            "GROUND",
+            "UPPER",
+            "ROOF"
+          ],
+          "transparent": false
+        },
+        {
+          "file": "roof-off.webp",
+          "layers": [
+            "SITE",
+            "GROUND",
+            "UPPER"
+          ],
+          "transparent": false
+        },
+        {
+          "file": "ground-floor.webp",
+          "layers": [
+            "SITE",
+            "GROUND"
+          ],
+          "transparent": false
+        },
+        {
+          "file": "roof-only.png",
+          "layers": [
+            "ROOF"
+          ],
+          "transparent": true
+        },
+        {
+          "file": "upper-only.png",
+          "layers": [
+            "UPPER"
+          ],
+          "transparent": true
+        }
+      ]
+    },
+    "labels": {
+      "whole-house": [
+        {
+          "number": 1,
+          "room": "O1",
+          "name": "Entrance",
+          "anchor_px": [
+            1641.309,
+            1045.564
+          ],
+          "uv": [
+            0.6411363,
+            0.7260861
+          ],
+          "label_px": [
+            2080,
+            1210
+          ],
+          "visible": true,
+          "below": true
+        },
+        {
+          "number": 2,
+          "room": "G2+G5",
+          "name": "Entrance hall",
+          "anchor_px": [
+            1451.578,
+            896.176
+          ],
+          "uv": [
+            0.5670227,
+            0.6223444
+          ],
+          "label_px": [
+            1005,
+            1282
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 3,
+          "room": "G6",
+          "name": "Kitchen",
+          "anchor_px": [
+            1662.294,
+            851.003
+          ],
+          "uv": [
+            0.6493336,
+            0.5909743
+          ],
+          "label_px": [
+            2230,
+            1025
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 4,
+          "room": "G7",
+          "name": "Dining",
+          "anchor_px": [
+            1881.908,
+            738.939
+          ],
+          "uv": [
+            0.7351203,
+            0.5131521
+          ],
+          "label_px": [
+            2325,
+            745
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 5,
+          "room": "G8",
+          "name": "Living",
+          "anchor_px": [
+            1652.207,
+            683.03
+          ],
+          "uv": [
+            0.6453934,
+            0.4743264
+          ],
+          "label_px": [
+            2290,
+            465
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 6,
+          "room": "U2",
+          "name": "Main bedroom",
+          "anchor_px": [
+            910.048,
+            614.471
+          ],
+          "uv": [
+            0.3554875,
+            0.426716
+          ],
+          "label_px": [
+            335,
+            430
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 7,
+          "room": "O6",
+          "name": "Roof lounge",
+          "anchor_px": [
+            1702.439,
+            594.635
+          ],
+          "uv": [
+            0.6650152,
+            0.412941
+          ],
+          "label_px": [
+            2275,
+            450
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 8,
+          "room": "O5",
+          "name": "Covered lounge",
+          "anchor_px": [
+            874.796,
+            747.83
+          ],
+          "uv": [
+            0.3417172,
+            0.5193264
+          ],
+          "label_px": [
+            365,
+            900
+          ],
+          "visible": true,
+          "below": true
+        },
+        {
+          "number": 9,
+          "room": "O4",
+          "name": "Swimming pool",
+          "anchor_px": [
+            1274.526,
+            356.294
+          ],
+          "uv": [
+            0.4978617,
+            0.2474264
+          ],
+          "label_px": [
+            680,
+            154
+          ],
+          "visible": true,
+          "below": false
+        }
+      ],
+      "roof-off": [
+        {
+          "number": 1,
+          "room": "O1",
+          "name": "Entrance",
+          "anchor_px": [
+            1641.309,
+            1045.564
+          ],
+          "uv": [
+            0.6411363,
+            0.7260861
+          ],
+          "label_px": [
+            2080,
+            1210
+          ],
+          "visible": true,
+          "below": true
+        },
+        {
+          "number": 2,
+          "room": "G2+G5",
+          "name": "Entrance hall",
+          "anchor_px": [
+            1451.578,
+            896.176
+          ],
+          "uv": [
+            0.5670227,
+            0.6223444
+          ],
+          "label_px": [
+            1005,
+            1282
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 3,
+          "room": "G6",
+          "name": "Kitchen",
+          "anchor_px": [
+            1662.294,
+            851.003
+          ],
+          "uv": [
+            0.6493336,
+            0.5909743
+          ],
+          "label_px": [
+            2230,
+            1025
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 4,
+          "room": "G7",
+          "name": "Dining",
+          "anchor_px": [
+            1881.908,
+            738.939
+          ],
+          "uv": [
+            0.7351203,
+            0.5131521
+          ],
+          "label_px": [
+            2325,
+            745
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 5,
+          "room": "G8",
+          "name": "Living",
+          "anchor_px": [
+            1652.207,
+            683.03
+          ],
+          "uv": [
+            0.6453934,
+            0.4743264
+          ],
+          "label_px": [
+            2290,
+            465
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 6,
+          "room": "U2",
+          "name": "Main bedroom",
+          "anchor_px": [
+            910.048,
+            614.471
+          ],
+          "uv": [
+            0.3554875,
+            0.426716
+          ],
+          "label_px": [
+            335,
+            430
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 7,
+          "room": "O6",
+          "name": "Roof lounge",
+          "anchor_px": [
+            1702.439,
+            594.635
+          ],
+          "uv": [
+            0.6650152,
+            0.412941
+          ],
+          "label_px": [
+            2275,
+            450
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 8,
+          "room": "O5",
+          "name": "Covered lounge",
+          "anchor_px": [
+            874.796,
+            747.83
+          ],
+          "uv": [
+            0.3417172,
+            0.5193264
+          ],
+          "label_px": [
+            365,
+            900
+          ],
+          "visible": true,
+          "below": true
+        },
+        {
+          "number": 9,
+          "room": "O4",
+          "name": "Swimming pool",
+          "anchor_px": [
+            1274.526,
+            356.294
+          ],
+          "uv": [
+            0.4978617,
+            0.2474264
+          ],
+          "label_px": [
+            680,
+            154
+          ],
+          "visible": true,
+          "below": false
+        }
+      ],
+      "ground-floor": [
+        {
+          "number": 1,
+          "room": "O1",
+          "name": "Entrance",
+          "anchor_px": [
+            1641.309,
+            1045.564
+          ],
+          "uv": [
+            0.6411363,
+            0.7260861
+          ],
+          "label_px": [
+            2080,
+            1210
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 2,
+          "room": "G2+G5",
+          "name": "Entrance hall",
+          "anchor_px": [
+            1451.578,
+            896.176
+          ],
+          "uv": [
+            0.5670227,
+            0.6223444
+          ],
+          "label_px": [
+            1005,
+            1282
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 3,
+          "room": "G6",
+          "name": "Kitchen",
+          "anchor_px": [
+            1662.294,
+            851.003
+          ],
+          "uv": [
+            0.6493336,
+            0.5909743
+          ],
+          "label_px": [
+            2230,
+            1025
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 4,
+          "room": "G7",
+          "name": "Dining",
+          "anchor_px": [
+            1881.908,
+            738.939
+          ],
+          "uv": [
+            0.7351203,
+            0.5131521
+          ],
+          "label_px": [
+            2325,
+            745
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 5,
+          "room": "G8",
+          "name": "Living",
+          "anchor_px": [
+            1652.207,
+            683.03
+          ],
+          "uv": [
+            0.6453934,
+            0.4743264
+          ],
+          "label_px": [
+            2290,
+            465
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 6,
+          "room": "U2",
+          "name": "Main bedroom",
+          "anchor_px": [
+            910.048,
+            614.471
+          ],
+          "uv": [
+            0.3554875,
+            0.426716
+          ],
+          "label_px": [
+            335,
+            430
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 7,
+          "room": "O6",
+          "name": "Roof lounge",
+          "anchor_px": [
+            1702.439,
+            594.635
+          ],
+          "uv": [
+            0.6650152,
+            0.412941
+          ],
+          "label_px": [
+            2275,
+            450
+          ],
+          "visible": false,
+          "below": false
+        },
+        {
+          "number": 8,
+          "room": "O5",
+          "name": "Covered lounge",
+          "anchor_px": [
+            874.796,
+            747.83
+          ],
+          "uv": [
+            0.3417172,
+            0.5193264
+          ],
+          "label_px": [
+            365,
+            900
+          ],
+          "visible": true,
+          "below": false
+        },
+        {
+          "number": 9,
+          "room": "O4",
+          "name": "Swimming pool",
+          "anchor_px": [
+            1274.526,
+            356.294
+          ],
+          "uv": [
+            0.4978617,
+            0.2474264
+          ],
+          "label_px": [
+            680,
+            154
+          ],
+          "visible": true,
+          "below": false
+        }
+      ]
+    }
+  }
+}
