@@ -15,12 +15,36 @@ const products = {
 };
 
 // The hero stays on the selected scene until the visitor moves it.
-const featured = Object.keys(products);
+const featured = $$('.scene > *');
+const cityFilm = $('#city-film');
+const cityToggle = $('#city-toggle');
+let cityVisible = false;
+let cityEnabled = !reduced.matches && !navigator.connection?.saveData;
+function syncCity() {
+  const selected = cityFilm.classList.contains('active');
+  cityToggle.hidden = !selected;
+  if (selected && cityEnabled && cityVisible && !document.hidden && !modal.open) {
+    cityFilm.play().catch(updateCityToggle);
+  } else cityFilm.pause();
+}
+function updateCityToggle() {
+  cityToggle.setAttribute('aria-label', (cityFilm.paused ? 'Play' : 'Pause') + ' Stockport background');
+  $('.round',cityToggle).innerHTML = icon(cityFilm.paused ? 'play' : 'pause');
+}
+cityFilm.addEventListener('play',updateCityToggle);
+cityFilm.addEventListener('pause',updateCityToggle);
+cityToggle.addEventListener('click',()=>{cityEnabled = cityFilm.paused; syncCity();});
+reduced.addEventListener('change',()=>{cityEnabled = !reduced.matches && !navigator.connection?.saveData; syncCity();});
+new IntersectionObserver(([entry])=>{
+  cityVisible = entry.isIntersecting;
+  syncCity();
+}).observe(cityFilm);
 const scaleSwitch = $$('.scale-switch button');
-let current = 0;
+let current = featured.indexOf(cityFilm);
 function slide(step) {
   current = (current + step + featured.length) % featured.length;
-  $$('.scene img').forEach((image,i) => image.classList.toggle('active', i===current));
+  featured.forEach((image,i) => image.classList.toggle('active', i===current));
+  syncCity();
   scaleSwitch.forEach((button,i) => button.setAttribute('aria-pressed',String(i===current)));
 }
 scaleSwitch.forEach((button,i) => button.addEventListener('click',()=>slide(i-current)));
@@ -39,6 +63,7 @@ $('.hero').addEventListener('touchend', e => {
 let inView = false;
 let autoPlay = !reduced.matches && !navigator.connection?.saveData;
 function syncFilm() {
+  syncCity();
   if (autoPlay && inView && !modal.open && !document.hidden) film.play().catch(() => {});
   else film.pause();
 }

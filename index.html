@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0f12">
-  <title>Urban Decoders — AI &amp; Interactive 3D for Architecture</title>
+  <title>Urban Decoders — Interactive 3D Experiences for Architecture and Cities</title>
   <meta name="description" content="Explore interactive experiences for houses, apartments and masterplans. Commission Urban Decoders or learn the AI and 3D workflows behind the studio's work.">
   <link rel="icon" href="assets/favicon-192.png">
-  <link rel="preload" as="image" href="assets/images/villa-cityscape.webp">
+  <link rel="preload" as="image" href="assets/images/stockport-hero.webp">
   <link rel="canonical" href="https://www.urbandecoders.com/">
   <link rel="alternate" hreflang="ja" href="https://www.urbandecoders.com/ja/">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="stylesheet" href="studio.css">
-  <link rel="stylesheet" href="styles.css?v=2027-tour">
+  <link rel="stylesheet" href="styles.css?v=2027-stockport-4">
   <link rel="stylesheet" href="scales.css?v=2027-drawings">
   <script src="js/globe.js?v=2027-studios" defer></script>
-  <script src="app.js?v=2027-tour" defer></script>
+  <script src="app.js?v=2027-stockport-4" defer></script>
   <script src="js/scales.js?v=2027-masterplan" defer></script>
 <link rel="stylesheet" href="navigation.css?v=2027-experiences">
 <script defer src="js/navigation.js"></script>
-<link rel="stylesheet" href="courses/books.css?v=2027-waitlist">
+<link rel="stylesheet" href="courses/books.css?v=2027-book-ai">
 <script defer src="courses/books.js?v=2027-1"></script>
 </head>
 <body>
@@ -71,15 +71,17 @@
   <main id="main">
     <section class="hero" id="home" aria-label="Urban Decoders">
       <div class="scene" aria-hidden="true">
-        <img class="active" src="assets/images/villa-cityscape.webp" alt="" fetchpriority="high">
+        <img src="assets/images/villa-cityscape.webp" alt="" fetchpriority="low">
         <img src="assets/images/apartment-cityscape.webp" alt="" fetchpriority="low">
         <img src="assets/images/masterplan-cityscape.webp" alt="" fetchpriority="low">
+        <video id="city-film" class="active" muted playsinline loop preload="none" poster="assets/images/stockport-hero.webp" src="assets/films/stockport-hero.mp4"></video>
       </div>
       <div class="wrap hero-inner">
+        <button id="city-toggle" type="button" aria-label="Play Stockport background"><span class="round"><svg class="ic"><use href="#play"/></svg></span><span>Stockport East</span></button>
         <div class="intro">
           <span class="eyebrow">Architecture · Real estate · Planning</span>
-          <h1 class="display">AI &amp; interactive <span class="accent">3D</span><br>for architecture.</h1>
-          <p>Explore a house, choose an apartment or compare masterplan options. We build these 3D experiences and teach you how.</p>
+          <h1 class="display"><span class="accent">Interactive 3D</span><br>Experiences<br>for <span class="cyan-word">Architecture</span><br>and <span class="cyan-word">Cities</span><span class="accent">.</span></h1>
+          <p>Walk through a house, choose an apartment or explore a city’s digital twin. We build these experiences and teach you how.</p>
           <div class="hero-actions">
             <a class="btn btn--primary btn--mono bright" href="#services">Explore services <svg class="ic down"><use href="#arrow"/></svg></a>
             <button class="watch" id="watch"><span class="round"><svg class="ic"><use href="#play"/></svg></span>Watch showreel</button>
@@ -87,9 +89,10 @@
         </div>
         <div class="slider" role="group" aria-label="Featured services by scale">
           <div class="scale-switch">
-            <button type="button" aria-pressed="true">House</button>
+            <button type="button" aria-pressed="false">House</button>
             <button type="button" aria-pressed="false">Building</button>
             <button type="button" aria-pressed="false">Masterplan</button>
+            <button type="button" aria-pressed="true">City</button>
           </div>
           <button class="round" id="previous" aria-label="Previous featured service"><svg class="ic left"><use href="#arrow"/></svg></button>
           <button class="round" id="next" aria-label="Next featured service"><svg class="ic"><use href="#arrow"/></svg></button>
@@ -232,6 +235,7 @@
         <button type="button" data-face="back" aria-pressed="false">Contents</button>
       </div>
     </div>
+    <p class="course-ai-note">In every course, you’ll use the latest AI models available in Claude and ChatGPT to help build and test your scene.</p>
     <div class="book-grid">
     <article class="scene-course" id="course-real-estate">
       <a class="book-link" href="courses/ai-3d-real-estate.html" aria-labelledby="title-house">
@@ -241,7 +245,7 @@
               <img class="jacket-image" src="assets/images/villa.jpg" alt="" loading="lazy" width="1600" height="900">
               <span class="jacket-brand"><img src="assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 01</b></span>
               <span class="jacket-title"><small>Interactive</small>House<span>Experience</span></span>
-              <span class="jacket-credit" aria-hidden="true"></span>
+              <span class="jacket-credit" aria-hidden="true"><img src="assets/logos/brands/threedotjs.svg" width="32" height="32" alt="">Three.js</span>
             </span>
             <span class="book-spine"><b>01</b><span>Interactive house experience</span><b>UD</b></span>
             <span class="book-pages"></span>
@@ -254,10 +258,10 @@
           </span>
           <span class="book-summary" hidden>Plan the tour. Reveal the floors. Link the rooms. Animate each space. Publish the tour.</span>
         </span>
-        <span class="course-code">01 / House <span>10 modules · ~12 hours</span></span>
+        <span class="course-code">01 / House <span>Three.js web app</span><span class="course-level"><i aria-hidden="true" class="level-1"></i>Beginners</span></span>
         <h3 id="title-house">Interactive house experience <span aria-hidden="true">↗</span></h3>
       </a>
-      <p>Build the Larkwood House tour with a lifting roof, clickable rooms and a continuous walkthrough.</p>
+      <p>Build a Larkwood House tour with a lifting roof and clickable rooms. Use Claude or ChatGPT to turn floor plans into a room list and draft the navigation code.</p>
       <div class="scene-actions">
         <a class="book-waitlist" href="courses/ai-3d-real-estate.html#waitlist-form" aria-label="Join waitlist for House">Join waitlist <span aria-hidden="true">↗</span></a>
         <a href="courses/ai-3d-real-estate.html#preview">Free preview <span aria-hidden="true">→</span></a>
@@ -272,7 +276,7 @@
               <img class="jacket-image" src="assets/images/apartment.jpg" alt="" loading="lazy" width="1600" height="900">
               <span class="jacket-brand"><img src="assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 02</b></span>
               <span class="jacket-title"><small>Interactive</small>Apartment<span>Experience</span></span>
-              <span class="jacket-credit" aria-hidden="true"></span>
+              <span class="jacket-credit" aria-hidden="true"><img src="assets/logos/brands/threedotjs.svg" width="32" height="32" alt="">Three.js</span>
             </span>
             <span class="book-spine"><b>02</b><span>Interactive apartment experience</span><b>UD</b></span>
             <span class="book-pages"></span>
@@ -285,10 +289,10 @@
           </span>
           <span class="book-summary" hidden>Map the six units. Render each floor. Connect the schedule. Show finish options. Share a selection.</span>
         </span>
-        <span class="course-code">02 / Building <span>10 modules</span></span>
+        <span class="course-code">02 / Building <span>Three.js web app</span><span class="course-level"><i aria-hidden="true" class="level-1"></i>Beginners</span></span>
         <h3 id="title-apartment">Interactive apartment experience <span aria-hidden="true">↗</span></h3>
       </a>
-      <p>Turn a three-storey building into a tour where buyers compare six flats, choose finishes and share a selection.</p>
+      <p>Let buyers compare six flats, choose finishes and share a shortlist. Use Claude or ChatGPT to organise the unit data and spot missing details.</p>
       <div class="scene-actions">
         <a class="book-waitlist" href="courses/interactive-apartment-experience.html#waitlist-form" aria-label="Join waitlist for Apartment">Join waitlist <span aria-hidden="true">↗</span></a>
         <a href="courses/interactive-apartment-experience.html#preview">Free preview <span aria-hidden="true">→</span></a>
@@ -303,7 +307,7 @@
               <img class="jacket-image" src="assets/images/masterplan.jpg" alt="" loading="lazy" width="1600" height="900">
               <span class="jacket-brand"><img src="assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 03</b></span>
               <span class="jacket-title"><small>Interactive</small>Masterplan<span>Experience</span></span>
-              <span class="jacket-credit" aria-hidden="true"></span>
+              <span class="jacket-credit" aria-hidden="true"><img src="assets/logos/brands/threedotjs.svg" width="32" height="32" alt="">Three.js</span>
             </span>
             <span class="book-spine"><b>03</b><span>Interactive masterplan experience</span><b>UD</b></span>
             <span class="book-pages"></span>
@@ -316,19 +320,81 @@
           </span>
           <span class="book-summary" hidden>Frame the site. Test three layouts. Connect the plots. Study sun and sections. Publish the masterplan.</span>
         </span>
-        <span class="course-code">03 / Masterplan <span>10 modules · ~14 hours</span></span>
+        <span class="course-code">03 / Masterplan <span>Three.js web app</span><span class="course-level"><i aria-hidden="true" class="level-1"></i>Beginners</span></span>
         <h3 id="title-masterplan">Interactive masterplan experience <span aria-hidden="true">↗</span></h3>
       </a>
-      <p>Build a clickable site plan with three layouts, selectable plots, sun studies and section films.</p>
+      <p>Compare three layouts on a clickable masterplan with sun studies and section views. Use Claude or ChatGPT to match each plot to its data and images.</p>
       <div class="scene-actions">
         <a class="book-waitlist" href="courses/ai-masterplanning.html#waitlist-form" aria-label="Join waitlist for Masterplan">Join waitlist <span aria-hidden="true">↗</span></a>
         <a href="courses/ai-masterplanning.html#preview">Free preview <span aria-hidden="true">→</span></a>
         <a href="index.html#product-masterplan">Watch site films</a>
       </div>
     </article>
+    <article class="scene-course" id="course-tokyo-digital-twin">
+      <a class="book-link" href="courses/tokyo-digital-twin.html" aria-labelledby="title-tokyo-digital-twin">
+        <span class="book-stage" data-scene="tokyo-digital-twin">
+          <span class="book" aria-hidden="true">
+            <span class="jacket">
+              <img class="jacket-image" src="assets/images/tokyo-book.webp" alt="" loading="lazy" width="1600" height="900">
+              <span class="jacket-brand"><img src="assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 04</b></span>
+              <span class="jacket-title"><small>Unreal Engine</small>Digital<span>Twins</span></span>
+              <span class="jacket-credit" aria-hidden="true"><img src="assets/logos/brands/unrealengine.svg" width="32" height="32" alt="">Unreal Engine</span>
+            </span>
+            <span class="book-spine"><b>04</b><span>Digital twins in Unreal Engine</span><b>UD</b></span>
+            <span class="book-pages"></span>
+            <span class="jacket-back">
+              <span class="jacket-index">Vol. 04 / Tokyo</span>
+              <b>What you’ll build</b>
+              <span class="jacket-step">Frame Tokyo</span><span class="jacket-step">Align GIS layers</span><span class="jacket-step">Map landmarks</span><span class="jacket-step">Control daylight</span><span class="jacket-step">Change the weather</span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="book-summary" hidden>Frame Tokyo. Align GIS layers. Map landmarks. Control daylight. Change the weather.</span>
+        </span>
+        <span class="course-code">04 / Tokyo <span>Unreal Engine</span><span class="course-level"><i aria-hidden="true" class="level-2"></i>Beginner to intermediate</span></span>
+        <h3 id="title-tokyo-digital-twin">Digital twins in Unreal Engine <span aria-hidden="true">↗</span></h3>
+      </a>
+      <p>Build a Tokyo digital twin with searchable landmarks and changing daylight. Use Claude or ChatGPT to organise GIS data and plan the map filters.</p>
+      <div class="scene-actions">
+        <a class="book-waitlist" href="courses/tokyo-digital-twin.html#waitlist-form" aria-label="Join waitlist for Digital twins in Unreal Engine">Join waitlist <span aria-hidden="true">↗</span></a>
+        <a href="courses/tokyo-digital-twin.html#preview">Free preview <span aria-hidden="true">→</span></a>
+        <a href="assets/tokyo/tokyo-time-of-day.mp4">Watch project film</a>
+      </div>
+    </article>
+    <article class="scene-course" id="course-building-configurator">
+      <a class="book-link" href="courses/building-configurator.html" aria-labelledby="title-building-configurator">
+        <span class="book-stage" data-scene="building-configurator">
+          <span class="book" aria-hidden="true">
+            <span class="jacket">
+              <img class="jacket-image" src="assets/images/capsule-book.webp" alt="" loading="lazy" width="1600" height="900">
+              <span class="jacket-brand"><img src="assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 05</b></span>
+              <span class="jacket-title"><small>Unreal Engine</small>Building<span>Configurator</span></span>
+              <span class="jacket-credit" aria-hidden="true"><img src="assets/logos/brands/unrealengine.svg" width="32" height="32" alt="">Unreal Engine</span>
+            </span>
+            <span class="book-spine"><b>05</b><span>Building configurator in Unreal Engine</span><b>UD</b></span>
+            <span class="book-pages"></span>
+            <span class="jacket-back">
+              <span class="jacket-index">Vol. 05 / Building</span>
+              <b>What you’ll build</b>
+              <span class="jacket-step">Build the tower</span><span class="jacket-step">Connect the sliders</span><span class="jacket-step">Test capsule layouts</span><span class="jacket-step">Compare a second tower</span><span class="jacket-step">Try a design request</span>
+              <span class="jacket-credit" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="book-summary" hidden>Build the tower. Connect the sliders. Test capsule layouts. Compare a second tower. Try a design request.</span>
+        </span>
+        <span class="course-code">05 / Building <span>Grasshopper + Unreal Engine</span><span class="course-level"><i aria-hidden="true" class="level-2"></i>Beginner to intermediate</span></span>
+        <h3 id="title-building-configurator">Building configurator in Unreal Engine <span aria-hidden="true">↗</span></h3>
+      </a>
+      <p>Connect Grasshopper sliders to Unreal Engine to reshape the Nakagin Capsule Tower. Use Claude or ChatGPT to test floor counts, capsule spacing and rotation.</p>
+      <div class="scene-actions">
+        <a class="book-waitlist" href="courses/building-configurator.html#waitlist-form" aria-label="Join waitlist for Building configurator in Unreal Engine">Join waitlist <span aria-hidden="true">↗</span></a>
+        <a href="courses/building-configurator.html#preview">Free preview <span aria-hidden="true">→</span></a>
+        <a href="assets/tokyo/tokyo-capsule-config.mp4">Watch slider demo</a>
+      </div>
+    </article>
     </div>
     <div class="shelf-footer">
-      <span>In development · <a href="courses.html#waitlist-all">Join waitlist for all three courses</a></span>
+      <span>In development · <a href="courses.html#waitlist-all">Join waitlist for all five courses</a></span>
       <a href="courses.html">All courses <span aria-hidden="true">↗</span></a>
     </div>
   </div>

@@ -1,9 +1,4 @@
-/* Course waiting list -> Kit (ConvertKit).
-
-   The form posts to Kit's form endpoint, so no API key is ever in the browser.
-   We try fetch first for an in-place result; if Kit's CORS or the network says
-   no, we fall back to a normal form POST, which lands on Kit's own thank-you
-   page. Without JS at all, the plain POST is what happens anyway. */
+// Post to the public Kit form. A verification challenge is not a completed signup.
 (function () {
   'use strict';
 
@@ -28,7 +23,8 @@
   var label = btn.innerHTML;
   var honey = form.elements['website'];
   var MAILTO = 'info@urbandecoders.com';
-  var configured = (form.dataset.kitForm || '').indexOf('YOUR_KIT') !== 0;
+  var configured = /^\d+$/.test(form.dataset.kitForm) &&
+    form.action === 'https://app.kit.com/forms/' + form.dataset.kitForm + '/subscriptions';
 
   function say(msg, ok) {
     status.hidden = false;
@@ -40,22 +36,45 @@
     return form.querySelectorAll('.wl__checks input:checked').length > 0;
   }
 
-  // Kit already has fields for House, Masterplan and the free-text note. Use the
-  // note for Building until it has a dedicated field in the live Kit form.
-  // This also runs for a native POST if the in-page request can't complete.
+  // Keep the existing Kit fields. Additional course interests share the note field.
   form.addEventListener('formdata', function (event) {
     var data = event.formData;
-    if (!data.has('fields[track_apartment]')) return;
-    var existing = data.get('fields[note]');
-    data.set('fields[note]', 'Course 02 — Interactive apartment experience' + (existing ? '\n' + existing : ''));
-    data.delete('fields[track_apartment]');
+    var interests = [];
+    form.querySelectorAll('.wl__checks input:checked').forEach(function (input) {
+      if (input.name === 'fields[track_apartment]' || input.name.startsWith('course_')) {
+        interests.push('Course ' + input.nextElementSibling.textContent.trim());
+        data.delete(input.name);
+      }
+    });
+    if (interests.length) {
+      var note = data.get('fields[note]');
+      if (note) interests.push(note);
+      data.set('fields[note]', interests.join('\n'));
+    }
   });
 
   function honeyFilled() {
     return !!(honey && honey.value && honey.value.trim());
   }
 
-  form.addEventListener('submit', function (e) {
+  let guard;
+  function accepted() {
+    guard = null;
+    form.reset();
+    selectAllCourses();
+    say('Kit received your request. Check your inbox and spam folder for a confirmation link.', true);
+  }
+
+  // Kit may require a visitor to complete a challenge before accepting the signup.
+  window.addEventListener('message', function (event) {
+    if (!guard || event.source !== guard.contentWindow || event.origin !== new URL(guard.src).origin) return;
+    if (event.data?.name === 'ckjs:guard:confirmed') accepted();
+    if (event.data?.name === 'ckjs:guard:size' && Number(event.data.height) > 0) {
+      guard.height = Math.min(800, Math.max(100, Number(event.data.height)));
+    }
+  });
+
+  form.addEventListener('submit', async function (e) {
     /* The hidden 'website' field is a bot trap: people never see it, so
        anything in it means we do not post to Kit. We say so rather than
        faking success, because a password manager can fill a field with
@@ -77,33 +96,56 @@
     }
     if (!form.reportValidity()) { e.preventDefault(); return; }
 
-    // From here we try to handle it in place; the native POST is the fallback.
     e.preventDefault();
+    if (btn.disabled) return;
     btn.disabled = true;
-    btn.textContent = 'Adding you…';
+    btn.textContent = 'Joining…';
+    guard = null;
+    status.replaceChildren();
     status.hidden = true;
-
-    var data = new FormData(form);
-
-    fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    })
-      .then(function (r) {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json().catch(function () { return {}; });
-      })
-      .then(function () {
-        form.reset();
-        say('You’re on the list. Check your inbox — if we’ve asked you to confirm, the link is in there.', true);
-        btn.disabled = false;
-        btn.innerHTML = label;
-      })
-      .catch(function () {
-        // CORS, offline or a Kit error: hand it back to the browser, which
-        // posts the form properly and lands on Kit's confirmation page.
-        form.submit();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+        signal: controller.signal
       });
+      const result = await response.json();
+      if (response.ok && result.status === 'success') {
+        accepted();
+      } else if (result.status === 'quarantined' && result.url) {
+        const verification = new URL(result.url, form.action);
+        if (verification.protocol !== 'https:' ||
+            !/(^|\.)(kit\.com|convertkit\.com)$/.test(verification.hostname)) {
+          throw new Error('Unrecognised verification link');
+        }
+        say('Complete the verification below to finish your signup.', false);
+        guard = document.createElement('iframe');
+        guard.title = 'Kit signup verification';
+        guard.width = '100%';
+        guard.height = 320;
+        guard.style.cssText = 'display:block;border:0;margin:12px auto;background:white';
+        guard.src = verification.href;
+        status.append(guard);
+        const link = document.createElement('a');
+        link.href = verification.href;
+        link.textContent = 'Open verification directly on Kit';
+        link.style.textDecoration = 'underline';
+        status.append(link);
+        status.scrollIntoView({block:'center'});
+      } else {
+        const messages = result.errors?.messages || result.errors;
+        const reason = Array.isArray(messages) && typeof messages[0] === 'string' ? messages[0] : '';
+        say(reason || 'Kit did not accept the signup. Please check your details or email ' + MAILTO + '.', false);
+      }
+    } catch {
+      say('We couldn’t confirm your signup. Check your inbox before trying again, or email ' + MAILTO + '.', false);
+    } finally {
+      clearTimeout(timeout);
+      btn.disabled = false;
+      btn.innerHTML = label;
+    }
   });
 })();

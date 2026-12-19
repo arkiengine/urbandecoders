@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive House · Urban Decoders</title>
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../studio.css">
+  <link rel="stylesheet" href="../player/course.css">
+  <script type="module" src="../player/player.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a href="../../index.html"><img src="../../assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="172"></a>
+    <a id="overview" href="../ai-3d-real-estate.html">← Course overview</a>
+    <a class="push" id="edit" href="studio" hidden>Edit course</a>
+    <button class="push" id="account" hidden></button>
+  </header>
+  <p id="message" role="status">Loading course…</p>
+  <main hidden>
+    <div class="heading">
+      <h1 id="title"></h1>
+      <a id="project" target="_blank" rel="noopener"></a>
+    </div>
+    <div class="classroom">
+      <article>
+        <div id="media"></div>
+        <div class="transport">
+          <button id="previous" aria-label="Previous chapter">←</button>
+          <span id="counter"></span>
+          <button id="browse" aria-controls="outline">Chapters ↓</button>
+          <button id="next">Next chapter &nbsp; →</button>
+        </div>
+        <div class="chapter-heading">
+          <h2 tabindex="-1" id="chapter" aria-live="polite"></h2>
+          <button id="complete" class="action"></button>
+        </div>
+        <p id="summary"></p>
+        <ul id="tasks"></ul>
+      </article>
+      <aside>
+        <div class="progress">
+          <h2>Course content</h2>
+          <span id="count"></span>
+          <progress aria-label="Course progress"></progress>
+          <small id="save" role="status"></small>
+        </div>
+        <nav id="outline" aria-label="Course chapters"></nav>
+      </aside>
+    </div>
+  </main>
+  <dialog id="signin">
+    <form>
+      <h2>Student sign in</h2>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <p role="alert"></p>
+      <button type="button" id="cancel">Cancel</button>
+      <button class="action">Sign in</button>
+    </form>
+  </dialog>
+  <noscript>Enable JavaScript to watch the course and save your progress.</noscript>
+</body>
+</html>

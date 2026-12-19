@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Build an interactive masterplan — AI &amp; 3D course | Urban Decoders</title>
-<meta name="description" content="Build a clickable site plan with three layouts, selectable plots, sun studies and section films.">
+<meta name="description" content="Compare three layouts on a clickable masterplan with sun studies and section views. Use Claude or ChatGPT to match each plot to its data and images.">
 <link rel="canonical" href="https://www.urbandecoders.com/courses/ai-masterplanning.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Build an interactive masterplan — AI &amp; 3D course | Urban Decoders">
-<meta property="og:description" content="Build a clickable site plan with three layouts, selectable plots, sun studies and section films.">
+<meta property="og:description" content="Compare three layouts on a clickable masterplan with sun studies and section views. Use Claude or ChatGPT to match each plot to its data and images.">
 <meta property="og:image" content="https://www.urbandecoders.com/assets/images/masterplan.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -22,10 +22,10 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "Build an interactive masterplan",
-  "description": "Build a clickable site plan with three layouts, selectable plots, sun studies and section films.",
+  "description": "Compare three layouts on a clickable masterplan with sun studies and section views. Use Claude or ChatGPT to match each plot to its data and images.",
   "url": "https://www.urbandecoders.com/courses/ai-masterplanning.html",
   "image": "https://www.urbandecoders.com/assets/images/masterplan.jpg",
-  "educationalLevel": "Intermediate to advanced",
+  "educationalLevel": "Beginners",
   "provider": {
     "@type": "Organization",
     "name": "Urban Decoders",
@@ -35,7 +35,7 @@
 </script>
 <link rel="stylesheet" href="../navigation.css?v=2027-experiences">
 <script defer src="../js/navigation.js"></script>
-<link rel="stylesheet" href="../courses/books.css?v=2027-waitlist">
+<link rel="stylesheet" href="../courses/books.css?v=2027-book-logos">
 <script defer src="../courses/books.js?v=2027-1"></script>
 <link rel="stylesheet" href="preview.css">
 <script src="preview.js" defer></script>
@@ -80,9 +80,10 @@
     </nav>
     <div class="volume-layout">
       <div class="volume-text">
-        <span class="eyebrow">Waiting list open</span>
+        <span class="eyebrow">Three.js web app · Waiting list open</span>
         <h1 class="display">Build an interactive masterplan<span>.</span></h1>
         <p class="lead">Turn a site model into a browser presentation. Use matched aerial renders to compare three proposals, then link each plot to its figures, street views and shadow studies. Explore the Stockport East films for reference.</p>
+        <p class="lead">You’ll use the latest AI models available in Claude and ChatGPT to match plot IDs to the correct images, check for missing links and draft the JavaScript that switches between proposals.</p>
         <div class="wrap-btns">
           <a class="btn btn--primary" href="#waitlist">Join waiting list</a>
           <a class="btn btn--outline" href="#preview">Free preview</a>
@@ -101,7 +102,7 @@
               <img class="jacket-image" src="../assets/images/masterplan.jpg" alt="" width="1600" height="900">
               <span class="jacket-brand"><img src="../assets/images/wordmark.png" alt="" width="786" height="120"><b>VOL. 03</b></span>
               <span class="jacket-title"><small>Interactive</small>Masterplan<span>Experience</span></span>
-              <span class="jacket-credit" aria-hidden="true"></span>
+              <span class="jacket-credit" aria-hidden="true"><img src="../assets/logos/brands/threedotjs.svg" width="32" height="32" alt="">Three.js</span>
             </span>
             <span class="book-spine"><b>03</b><span>Interactive masterplan experience</span><b>UD</b></span>
             <span class="book-pages"></span>
@@ -121,9 +122,9 @@
       </button>
     </div>
     <dl class="volume-spec">
-      <div><dt>Level</dt><dd>Intermediate to advanced</dd></div>
+      <div><dt>Level</dt><dd>Beginners</dd></div>
       <div><dt>Course outline</dt><dd>10 modules · ~14 hours</dd></div>
-      <div><dt>Tools</dt><dd>Blender, Claude, HTML and JavaScript. QGIS and Runway are optional.</dd></div>
+      <div><dt>Tools</dt><dd>Three.js, Blender, Claude, ChatGPT, HTML and JavaScript. QGIS and Runway are optional.</dd></div>
     </dl>
   </div>
 </section>
@@ -312,6 +313,8 @@
               <label class="wl-check"><input type="checkbox" name="fields[track_real_estate]" value="Yes"><span>01 · Interactive house experience</span></label>
               <label class="wl-check"><input type="checkbox" name="fields[track_apartment]" value="Yes"><span>02 · Interactive apartment experience</span></label>
               <label class="wl-check"><input type="checkbox" name="fields[track_3d_twins]" value="Yes" checked><span>03 · Interactive masterplan experience</span></label>
+              <label class="wl-check"><input type="checkbox" name="course_4" value="Yes"><span>04 · Digital twins in Unreal Engine</span></label>
+              <label class="wl-check"><input type="checkbox" name="course_5" value="Yes"><span>05 · Building configurator in Unreal Engine</span></label>
             </div>
           </fieldset>
           <div class="field wl__span"><label for="wl-note">Anything we should build in? <span class="opt">Optional</span></label><textarea id="wl-note" name="fields[note]" rows="3" placeholder="The software you use, the thing you keep getting stuck on, or a team enquiry…"></textarea></div>
@@ -332,7 +335,7 @@
     <nav class="tpl-prevnext" aria-label="Other courses">
       <a class="tpl-prevnext__item" href="interactive-apartment-experience.html"><span>02 / Building</span><strong>Interactive apartment experience</strong></a>
       <a class="tpl-prevnext__all" href="../courses.html">All courses</a>
-      <span></span>
+      <a class="tpl-prevnext__item" href="tokyo-digital-twin.html"><span>04 / Tokyo</span><strong>Digital twins in Unreal Engine</strong></a>
     </nav>
   </div>
 </section>
@@ -395,6 +398,6 @@
     </div>
   </div>
 </footer>
-<script src="../js/waitlist.js?v=2027-waitlist" defer></script>
+<script src="../js/waitlist.js?v=2027-kit-confirm" defer></script>
 </body>
 </html>

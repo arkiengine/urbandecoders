@@ -1,0 +1,166 @@
+{
+  "id": "interactive-house",
+  "title": "Interactive House",
+  "overview": "../ai-3d-real-estate.html",
+  "project": {
+    "label": "Explore Larkwood House",
+    "url": "../larkwood/index.html"
+  },
+  "sections": [
+    {
+      "title": "Plan the tour",
+      "chapters": [
+        {
+          "id": "brief",
+          "title": "Brief the Larkwood tour",
+          "summary": "Follow the camera from the garden to the last view at dusk. Pause at each change of room and write down what the visitor should see next.",
+          "tasks": [
+            "Pick nine stops, including the terrace, landing and dusk exterior.",
+            "Write a brief.json file with a description and finish list for each stop."
+          ],
+          "poster": "../larkwood/media/space_garden-front_1280.webp",
+          "preview": "../larkwood/media/walkthrough.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        },
+        {
+          "id": "model",
+          "title": "Prepare the Blender model",
+          "summary": "Use the opening sequence to decide how to split your model. The ground and pool should stay visible as the floors above them lift away.",
+          "tasks": [
+            "Open a Blender file, import a GLB from Rhino or use Bonsai to bring in a Revit IFC. Trace the plans first if you have only drawings.",
+            "Check dimensions and separate the roof, upper floor and ground floor into collections."
+          ],
+          "poster": "../larkwood/media/aerial_whole_1280.webp",
+          "preview": "../larkwood/media/intro.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        }
+      ]
+    },
+    {
+      "title": "Reveal the floors",
+      "chapters": [
+        {
+          "id": "aerial",
+          "title": "Lock the aerial camera",
+          "summary": "Use the pool corners as fixed points. Compare their positions on the aerial renders to catch any drift in the framing.",
+          "tasks": [
+            "Frame the pool and the full building at a phone-friendly scale.",
+            "Save the camera transform and render a test of each level."
+          ],
+          "poster": "../larkwood/media/space_pool-terrace_1280.webp",
+          "preview": "../larkwood/media/pool-terrace.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        },
+        {
+          "id": "cutaways",
+          "title": "Export the cutaways",
+          "summary": "Inspect the edge of the roof and the top of the stair. A clean reveal needs the same frame and lighting for every layer.",
+          "tasks": [
+            "Render separate transparent passes for the roof and upper storey.",
+            "Overlay the images to check the alignment of stair openings and outside walls."
+          ],
+          "poster": "../larkwood/media/aerial_roof_off_1280.webp",
+          "preview": "../larkwood/media/intro.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        }
+      ]
+    },
+    {
+      "title": "Link the rooms",
+      "chapters": [
+        {
+          "id": "hotspots",
+          "title": "Place room hotspots",
+          "summary": "Find the living room in the plan and match it to the interior shot. Put its label inside the room boundary, away from the adjacent kitchen.",
+          "tasks": [
+            "Project room outlines onto each aerial render and assign the room IDs.",
+            "Add visible focus states and check the room labels on a narrow screen."
+          ],
+          "poster": "../larkwood/media/aerial_ground_1280.webp",
+          "preview": "../larkwood/media/living-room.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        },
+        {
+          "id": "viewer",
+          "title": "Build the draft website",
+          "summary": "Use the kitchen as the first test of your navigation. A visitor following a shared link should have a clear route back to the ground floor.",
+          "tasks": [
+            "Use Claude to connect the level controls, room information and browser links.",
+            "Open the kitchen directly from its link and return to the correct floor."
+          ],
+          "poster": "../larkwood/media/space_kitchen-and-dining_1280.webp",
+          "preview": "../larkwood/media/kitchen-and-dining.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        }
+      ]
+    },
+    {
+      "title": "Animate each space",
+      "chapters": [
+        {
+          "id": "motion",
+          "title": "Direct each camera move",
+          "summary": "Watch how much the furniture in the foreground moves relative to the windows. Adjust the camera path to keep both in view.",
+          "tasks": [
+            "Set a slow push into the living room and a gentle orbit around the terrace.",
+            "Review contact sheets for clipped walls and jumps between views."
+          ],
+          "poster": "../larkwood/media/space_living-room_1280.webp",
+          "preview": "../larkwood/media/living-room.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        },
+        {
+          "id": "finishes",
+          "title": "Finish the stills and clips",
+          "summary": "Check the timber grain and the window reflections across the shot. Use one approved frame as a reference for the next room.",
+          "tasks": [
+            "Choose a material palette and render the final Blender stills or test one Runway pass.",
+            "Compare first, middle and last frames against the model before processing the remaining rooms."
+          ],
+          "poster": "../larkwood/media/space_main-bedroom_1280.webp",
+          "preview": "../larkwood/media/main-bedroom.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        }
+      ]
+    },
+    {
+      "title": "Publish the tour",
+      "chapters": [
+        {
+          "id": "walkthrough",
+          "title": "Assemble the walkthrough",
+          "summary": "Watch the cuts between rooms. Note the moment the camera reaches the landing and use that time to switch the map to the upper floor.",
+          "tasks": [
+            "Join the short room clips with fades and close on the dusk view.",
+            "Sync the floor map to the camera path and provide a still for each stop."
+          ],
+          "poster": "../larkwood/media/space_landing_1280.webp",
+          "preview": "../larkwood/media/walkthrough.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        },
+        {
+          "id": "handover",
+          "title": "Deliver Larkwood House",
+          "summary": "Test the final view from a fresh browser session. Work backwards through the tour and check each room on a second device.",
+          "tasks": [
+            "Package the HTML, house.json and responsive images with relative paths.",
+            "Test a direct room link, the roof lift and the film on a phone before sharing."
+          ],
+          "poster": "../larkwood/media/space_dusk_1280.webp",
+          "preview": "../larkwood/media/dusk.mp4",
+          "status": "Planned",
+          "bunnyId": ""
+        }
+      ]
+    }
+  ]
+}
