@@ -408,6 +408,7 @@ def footer(up: str) -> str:
           <li><a href="{up}resources/">All resources</a></li>
           <li><a href="{up}resources/skills/">Skills library</a></li>
           <li><a href="{up}resources/guides/">Guides &amp; how-tos</a></li>
+          <li><a href="https://patreon.urbandecoders.com/" target="_blank" rel="noopener">Patreon</a></li>
         </ul>
       </div>
       <div>

@@ -123,6 +123,7 @@ def footer(up: str) -> str:
           <li><a href="{up}courses.html">All courses</a></li>
 {"".join(f'          <li><a href="{up}courses/{c["slug"]}.html">{c["title"]}</a></li>' + chr(10) for c in COURSES)}          <li><a href="{up}blog.html">Blog</a></li>
           <li><a href="{up}resources/">Free resources</a></li>
+          <li><a href="https://patreon.urbandecoders.com/" target="_blank" rel="noopener">Patreon</a></li>
         </ul>
       </div>
       <div>
