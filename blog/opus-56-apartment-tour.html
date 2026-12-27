@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://www.urbandecoders.com/blog/opus-56-apartment-tour.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Five Claude Opus 5.6 prompts for an interactive apartment tour">
+<meta property="og:url" content="https://www.urbandecoders.com/blog/opus-56-apartment-tour.html">
+<meta property="og:description" content="I started with a floor plan and an aerial photo of Tower One. Click Level 12 and the upper floors peel away. The last frame becomes a floor plan you can click to look around each room in 360°.">
+<meta property="og:image" content="https://www.urbandecoders.com/assets/img/blog/opus-56-apartment-tour/tower-one.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Five Claude Opus 5.6 prompts for an interactive apartment tour", "datePublished": "2026-12-27", "url": "https://www.urbandecoders.com/blog/opus-56-apartment-tour.html", "description": "I started with a floor plan and an aerial photo of Tower One. Click Level 12 and the upper floors peel away. The last frame becomes a floor plan you can click to look around each room in 360°.", "image": "https://www.urbandecoders.com/assets/img/blog/opus-56-apartment-tour/tower-one.jpg", "author": {"@type": "Organization", "name": "Urban Decoders"}}</script>
+<title>Five Claude Opus 5.6 prompts for an interactive apartment tour — Urban Decoders</title>
+<meta name="description" content="I started with a floor plan and an aerial photo of Tower One. Click Level 12 and the upper floors peel away. The last frame becomes a floor plan you can click to look around each room in 360°.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="../resources/resources.css">
+<link rel="stylesheet" href="../navigation.css">
+<script defer src="../js/navigation.js"></script>
+<style>
+.apartment {padding-block: clamp(30px,4vw,60px) 72px}
+.hero-tour {display:grid; grid-template-columns:1fr 1.18fr; gap:clamp(32px,4vw,68px); align-items:center}
+.hero-tour h1 {font-size:clamp(36px,3.65vw,56px); line-height:1.06}
+.hero-tour .lead {margin:20px 0 24px; font-size:clamp(17px,1.3vw,20px)}
+.hero-tour img {width:100%; border-radius:var(--radius-card)}
+.downloads {display:flex; flex-wrap:wrap; gap:12px}
+.download-info {font-size:14px; margin-top:10px; color:var(--mute)}
+.downloads .btn--outline span {color:var(--brand-cyan)}
+@media(max-width:495px){.downloads a {width:100%}}
+.hero-tour figcaption,.byline {color:var(--mute); font-size:14px; margin-top:10px}
+.prompts {max-width:780px; margin:clamp(36px,5vw,72px) auto 0; font-size:18px; line-height:1.65; overflow-wrap:anywhere}
+.prompts>p {margin-bottom:30px}
+.prompts .affiliate {font-size:16px; color:var(--body)}
+.affiliate a {color:var(--brand-cyan); text-decoration:underline; text-underline-offset:3px}
+.prompts .byline {margin:0 0 10px; color:var(--ink); font-weight:600}
+.phase {border-top:1px solid var(--hairline-strong); padding:28px 0 32px; scroll-margin-top:90px}
+.phase-meta {display:flex; justify-content:space-between; color:var(--brand-cyan); font:500 13px var(--font-mono); text-transform:uppercase; letter-spacing:.06em}
+.phase-meta span+span {color:var(--mute)}
+.phase h2 {font:600 clamp(25px,3vw,32px)/1.15 var(--font-display); letter-spacing:-.025em; margin:12px 0}
+.phase-tools {position:relative; margin-top:18px}
+.phase-tools [hidden] {display:none}
+.copy {position:absolute; right:0; top:0; min-height:44px; min-width:132px}
+.phase summary {width:max-content; cursor:pointer; font-size:15px; font-weight:600; line-height:44px; color:var(--brand-cyan)}
+.phase pre {font:14px/1.6 var(--font-mono); color:var(--ink); background:var(--surface-elevated); border:1px solid var(--hairline); padding:clamp(14px,2vw,24px); border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; margin-top:12px; max-height:62vh; overflow:auto}
+.phase [role=status] {display:block; color:var(--brand-cyan); font-size:14px}
+.return {display:block; padding-top:28px; border-top:1px solid var(--hairline-strong); color:var(--brand-cyan); font-size:16px}
+@media(max-width:880px) {
+  .hero-tour {grid-template-columns:1fr; gap:26px}
+  .prompts {font-size:16px}
+}
+@media(max-width:370px) {
+  .phase .copy {min-width:0; padding-inline:9px; font-size:11px}
+  .phase summary {font-size:14px}
+}
+.phase .visually-hidden {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav studio-nav">
+  <div class="nav__inner">
+    <a class="brand" href="../index.html" aria-label="Urban Decoders home"><img class="brand__wordmark" src="../assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120"></a>
+    <div class="nav__cta">
+      <a class="btn btn--primary btn--sm btn--mono" href="../contact.html">Get in touch <span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
+
+      <button class="menu-trigger" type="button" aria-controls="primary" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <nav class="nav__links" id="primary" aria-label="Main navigation">
+        <div class="products-menu">
+          <a class="nav__link" href="../index.html#services">Services</a>
+          <button class="products-trigger" type="button" aria-controls="product-links" aria-label="Services menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></button>
+          <div class="product-links" id="product-links" hidden>
+            <a href="../index.html#product-house"><img width="55" height="37" src="../assets/house/space_garden-front.webp" alt=""><span><small>01 / House</small>Interactive House Experiences</span></a>
+            <a href="../index.html#product-apartment"><img width="55" height="37" src="../assets/images/apartment.jpg" alt=""><span><small>02 / Building</small>Interactive Apartment Experiences</span></a>
+            <a href="../index.html#product-masterplan"><img width="55" height="37" src="../assets/images/masterplan.jpg" alt=""><span><small>03 / Masterplan</small>Interactive Masterplan Experiences</span></a>
+            <a href="../platform.html">Explore the platform <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="nav__link" href="../courses.html">Courses</a>
+        <a class="nav__link" href="../case-studies.html">Work</a>
+        <a class="nav__link" href="../resources/index.html" aria-current="page">Blog &amp; Resources</a>
+        <!-- <a class="nav__link" href="../about.html">About</a> -->
+        <!-- <a class="nav__link" href="../index.html#youtube">YouTube</a> -->
+        <a class="nav__link small-cta" href="../contact.html">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="glow-top">
+<article class="wrap apartment">
+  <nav class="tpl-crumb" aria-label="Breadcrumb">
+    <a href="../resources/index.html#blog">Blog</a><span aria-hidden="true">/</span>Visualisation
+  </nav>
+  <header class="hero-tour">
+    <div>
+      <h1 class="display">Five Claude Opus&nbsp;5.6 prompts for an interactive apartment tour</h1>
+      <p class="lead">I started with a floor plan and an aerial photo of Tower One. Click Level 12 and the upper floors peel away. The last frame becomes a floor plan you can click to look around each room in 360°.</p>
+      <div class="downloads">
+        <a class="btn btn--primary" href="https://urbandecoders.gumroad.com/l/apartmenttourblueprint" target="_blank" rel="noopener">Get free PDF on Gumroad <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--outline" href="../resources/downloads/tower-one-five-prompts.txt" download="tower-one-five-prompts.txt">Five prompts (.txt) <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="download-info">The AI Apartment Tour Blueprint · 9 pages · 6.8 MB</p>
+    </div>
+    <figure>
+      <img src="../assets/img/blog/opus-56-apartment-tour/tower-one.jpg" width="1440" height="810" fetchpriority="high" alt="Night aerial of Tower One with the furnished apartments on Level 12 exposed above the street">
+      <figcaption>Tower One · Level 12 cutaway</figcaption>
+    </figure>
+  </header>
+  <div class="prompts">
+    <p class="byline">By Michal Gryko</p>
+    <p>Put your floor plan and aerial image in one project folder. Open it in Claude Code with Opus 5.6 and paste one prompt at a time in the same conversation. Review each result before moving on. I used Blender for the model and Higgsfield for the images and animation.</p>
+    <p class="affiliate"><strong>Ad</strong> · I may earn a commission if you buy through this link. <a href="https://higgsfield.ai?fpr=urbandecoders" rel="sponsored noopener" target="_blank">Explore Higgsfield</a></p>
+
+    <section class="phase" id="prompt-1" aria-labelledby="heading-1">
+      <div class="phase-meta"><span>Prompt 01</span><span aria-label="Video timestamp 01:09">01:09</span></div>
+      <h2 id="heading-1">Plan the tour</h2>
+      <p>Decide which rooms visitors can enter. I chose Apartment 1203 on Level 12, plus the lift lobby, ground entrance and rooftop terrace. Each stop needs its own panorama.</p>
+      <div class="phase-tools">
+        <button type="button" class="btn btn--outline btn--mono copy" aria-label="Copy prompt 1" hidden>Copy prompt</button>
+        <details>
+          <summary>Read prompt 1</summary>
+          <pre tabindex="0" aria-label="Prompt 1 text">Help me create an interactive architectural property selector in five production phases.
+
+The intended experience is:
+
+- Start on a photorealistic aerial image.
+- Click a residential floor.
+- Play a smooth cinematic animation revealing a furnished axonometric cutaway.
+- Retain the lower building and surrounding city context.
+- Display clickable labelled room markers.
+- Open interactive 360° panoramas of individual rooms.
+- Include Apartments, Ground and Rooftop navigation.
+
+STEP 1 — REQUEST REFERENCES
+
+Before starting any production work, ask me to provide the following reference files:
+
+- Aerial image of the building.
+- Architectural floor plan.
+- Reference video of the intended interactive experience, if available.
+- Additional architectural drawings, if available.
+- Interior design and material references, if available.
+- Ground-floor and rooftop references, if available.
+
+If files already exist in the project folder, list their filenames and ask me which ones to use.
+
+STEP 2 — PROJECT QUESTIONNAIRE
+
+Ask me the following questions in one concise message together with the reference request.
+
+1. What is the project name and building type?
+2. Where is the building located?
+3. Which residential level should be interactive?
+4. How many floors does the building have?
+5. How many apartments are on the selected floor?
+6. What is the overall building width or known drawing dimension?
+7. What are the floor-to-floor and ceiling heights?
+8. What interior materials and design style should be used?
+9. What lighting conditions and time of day should be used?
+10. Which rooms and apartments require 360° panoramas?
+11. What should the ground-floor entrance look like?
+12. What should the rooftop look like?
+13. What animation duration should be used?
+14. What rendering software and output resolution should be used?
+15. Are there any additional requirements?
+
+Allow me to respond with short bullet-point answers.
+
+WAIT FOR MY REFERENCES AND ANSWERS BEFORE CONTINUING.
+
+Do not assume project-specific dimensions, materials, apartment layouts or room selections.
+
+STEP 3 — ARCHITECTURAL ANALYSIS
+
+After receiving my references and answers, analyse the aerial image and architectural drawing.
+
+Identify:
+
+- Building geometry and proportions.
+- Facade materials and architectural features.
+- Residential floor positions.
+- Ground floor and rooftop.
+- Surrounding buildings, roads and landscaping.
+- Camera position and perspective.
+- Apartment boundaries.
+- Internal walls, doors and windows.
+- Room layouts and circulation.
+
+Trace and scale the architectural plan using the supplied dimensions.
+
+STEP 4 — 360° ROOM SCHEDULE
+
+Prepare a numbered checklist of potential 360° viewpoints grouped by apartment.
+
+Include my selected rooms and identify any uncertain room assignments.
+
+Calculate the total number of panoramas and animations.
+
+Determine suitable eye-height camera positions for each selected space.
+
+STEP 5 — PRODUCTION DATA
+
+Create:
+
+- Build/project.md
+- Build/plan.json
+- Build/tour.json
+- Build/checks/annotated-floor-plan.png
+- Build/checks/selected-level.png
+- Build/checks/room-schedule.csv
+
+Show me the annotated plan, aerial floor selection, room schedule, camera positions and any assumptions requiring clarification.
+
+Preserve all original reference files.
+
+Complete Phase 01 and wait for my Phase 02 prompt.</pre>
+        </details>
+        <span role="status"></span>
+      </div>
+    </section>
+    <section class="phase" id="prompt-2" aria-labelledby="heading-2">
+      <div class="phase-meta"><span>Prompt 02</span><span aria-label="Video timestamp 02:08">02:08</span></div>
+      <h2 id="heading-2">Build the model in Blender</h2>
+      <p>Check the rough renders before spending credits. In my first pass, the dining chairs went through the table and the roof terrace was missing its balustrades.</p>
+      <div class="phase-tools">
+        <button type="button" class="btn btn--outline btn--mono copy" aria-label="Copy prompt 2" hidden>Copy prompt</button>
+        <details>
+          <summary>Read prompt 2</summary>
+          <pre tabindex="0" aria-label="Prompt 2 text">PHASE 02 — BUILD THE BLENDER MODEL AND RENDER HIGGSFIELD REFERENCES
+
+Read Build/project.md, Build/plan.json and Build/tour.json.
+
+Use the confirmed aerial, plan and room selections.
+
+Run Blender locally with a reusable Python script.
+
+Save the editable scene as Build/model/master.blend and the rebuild script alongside it.
+
+If Blender cannot run, supply the script and exact command, flag pending outputs and wait for the rendered files before moving on.
+
+STEP 1 — BUILD THE TOWER AND SIMPLIFIED SURROUNDINGS
+
+Model the silhouette, slabs, glazing, balconies, facade elements, podium and roof.
+
+Use linked geometry for repeated storeys.
+
+Separate the upper structure, featured floor, lower tower and surroundings into collections.
+
+Match nearby street edges, pavement, trees, neighbouring building masses and skyline to the aerial.
+
+Keep detail where the camera sees parallax or the cut reveals previously hidden surfaces.
+
+STEP 2 — FURNISH THE SELECTED FLOOR
+
+Follow the traced walls, doors, glazing, circulation core, kitchens, bathrooms and balcony boundaries.
+
+Furnish the complete plan.
+
+Give objects simple, readable materials, realistic lighting and the approved colour palette.
+
+Model the selected entrance and roof viewpoints.
+
+Keep one consistent scene for the cutaway and room views.
+
+STEP 3 — MATCH THE CAMERA AND RENDER THE ROUGH STILLS
+
+Match the aerial using the building silhouette, roof corners, facade bands and street intersections.
+
+Save a comparison overlay.
+
+Set the end camera to a high diagonal, axonometric-style view of the furnished floor.
+
+Show the complete footprint, several lower storeys and surrounding city.
+
+Keep the slab at its actual elevation.
+
+Save clean aerial, mid-reveal and cutaway stills under Build/drafts/frames/ using the same aspect ratio as the supplied aerial.
+
+Keep labels and check overlays separate.
+
+STEP 4 — RENDER ONE ROUGH ANIMATION FOR HIGGSFIELD
+
+Animate the matched camera through one continuous six-second move at 30 fps (180 frames unless the approved timing differs).
+
+Ease toward the selected level, tilt down as a capped section progressively removes the upper floors, then settle on the furnished cutaway.
+
+Keep the lower tower fixed, avoid slab flashes and preserve natural city parallax.
+
+Hold the final pose briefly.
+
+Render a quick motion proof, correct problems, then export the full textured draft at 720p or equivalent aspect-preserving resolution to:
+
+Build/drafts/reveal.mp4
+
+Export exact opening and closing frames from the same sequence.
+
+Check both endpoints against the stills.
+
+STEP 5 — RENDER THE SELECTED ROOM REFERENCES
+
+Restore full walls, ceilings and glazing.
+
+At each selected stop, place an eye-height camera clear of furniture.
+
+Render a clean perspective still and a full 360° × 180° equirectangular draft using Blender Cycles.
+
+Use 2048 × 1024 for draft spheres, then retain a 4096 × 2048 master for each approved stop.
+
+Include Ground and Rooftop when selected.
+
+Save files under:
+
+- Build/drafts/rooms/
+- Build/drafts/panos/
+
+Organize the files by stop ID.
+
+STEP 6 — PREPARE THE HANDOFF
+
+Project the camera locations onto the cutaway and check visible pin positions.
+
+Save normalized coordinates, camera headings, file paths and timing in Build/tour.json.
+
+Provide:
+
+- Contact sheet
+- Pin overlay
+- Animation preview
+- File list showing which still, sphere and clip to use in Higgsfield
+
+Verify that the files exist and open correctly.
+
+Stop for review before Phase 03.</pre>
+        </details>
+        <span role="status"></span>
+      </div>
+    </section>
+    <section class="phase" id="prompt-3" aria-labelledby="heading-3">
+      <div class="phase-meta"><span>Prompt 03</span><span aria-label="Video timestamp 04:01">04:01</span></div>
+      <h2 id="heading-3">Render the cutaway and 360° views</h2>
+      <p>I gave Nano Banana 3 two views of each room in Higgsfield. The Blender panorama fixes the layout and the perspective view guides the finishes. Test one room in the viewer before generating the rest.</p>
+      <div class="phase-tools">
+        <button type="button" class="btn btn--outline btn--mono copy" aria-label="Copy prompt 3" hidden>Copy prompt</button>
+        <details>
+          <summary>Read prompt 3</summary>
+          <pre tabindex="0" aria-label="Prompt 3 text">PHASE 03 — REFINE BLENDER STILLS AND 360° VIEWS IN HIGGSFIELD
+
+Use the Phase 02 renders, confirmed aerial, plan and Build/tour.json.
+
+Prepare individual copy-ready Higgsfield image prompts under Build/prompts/.
+
+For each prompt specify:
+
+- Exact references in upload order
+- Purpose of each reference
+- Aspect ratio
+- Desired result
+- Return filename
+- Visual checks
+
+I will generate the media in Higgsfield.
+
+STEP 1 — FURNISHED CUTAWAY
+
+Use the Blender closing frame first for geometry and composition, the aerial for materials, lighting and neighbourhood, and the plan for layout checks.
+
+Write a project-specific photorealism prompt preserving camera framing, walls, furniture, floor elevation, lower tower, streets and skyline.
+
+Keep the image clean of interface graphics.
+
+Retain the supplied aerial for the opening.
+
+Compare the returned cutaway with the draft and drawing.
+
+Correct layout drift before using it as the final frame.
+
+STEP 2 — ROOMS AND EXTERIOR STOPS
+
+Prepare one prompt per selected stop, starting with a representative room.
+
+Use the matching Blender sphere as the projection reference and the perspective still as the finish guide.
+
+Preserve:
+
+- Door and window positions
+- Furniture
+- Viewpoints
+- Reflections
+- Exterior outlook
+- Architectural proportions
+
+Request a seamless full 2:1 equirectangular sphere at 4096 × 2048 with correct poles.
+
+Use the confirmed finishes and lighting consistently.
+
+STEP 3 — VERIFY THE PANORAMAS
+
+Test the first returned sphere in a local web viewer before the remaining batch.
+
+Inspect the seam, ceiling, floor, horizon and geometry through a complete rotation.
+
+If the chosen workflow cannot preserve spherical projection, retain the matching verified Blender master and identify the substitution.
+
+Repeat checks on all returned media.
+
+STEP 4 — PREPARE THE FINISHED ASSETS
+
+Save accepted stills in Build/frames/ and spheres in Build/panos/.
+
+Recheck the pins against the finished cutaway.
+
+Update Build/tour.json with final paths, headings, normalized pin coordinates and source records.
+
+Show me the comparison sheet and stop for Phase 04.</pre>
+        </details>
+        <span role="status"></span>
+      </div>
+    </section>
+    <section class="phase" id="prompt-4" aria-labelledby="heading-4">
+      <div class="phase-meta"><span>Prompt 04</span><span aria-label="Video timestamp 04:59">04:59</span></div>
+      <h2 id="heading-4">Animate the reveal</h2>
+      <p>The Blender clip sets the camera move, the aerial sets the opening frame and the furnished cutaway sets the landing. If Claude hasn’t created Build/prompts/transition.txt yet, ask it to create that file as part of this step.</p>
+      <div class="phase-tools">
+        <button type="button" class="btn btn--outline btn--mono copy" aria-label="Copy prompt 4" hidden>Copy prompt</button>
+        <details>
+          <summary>Read prompt 4</summary>
+          <pre tabindex="0" aria-label="Prompt 4 text">PHASE 04 — FINISH THE CUTAWAY WITH SEEDANCE 2.6
+
+Use Build/drafts/reveal.mp4 as the motion reference for the single final transition.
+
+Finalize the Phase 03 prompt in Build/prompts/transition.txt using Higgsfield Seedance 2.6 in References mode.
+
+Use the approved Nano Banana 3 cutaway as the target.
+
+Match the source framing, select six seconds unless otherwise agreed and turn audio off.
+
+Produce one transition in total.
+
+REFERENCE FILES
+
+List the source clip first, then the approved aerial, finished cutaway and any supported reference stills.
+
+Specify:
+
+- Exact files
+- Upload order
+- Target duration
+- Aspect ratio
+- Return path
+
+Check which inputs the selected mode accepts.
+
+If it cannot accept the draft clip, explain the limitation and ask before switching to endpoint-only guidance.
+
+ANIMATION DIRECTION
+
+Preserve the Blender camera path, section timing, building geometry and street positions throughout.
+
+Improve materials, lighting, reflections, vegetation and atmosphere to match the approved stills.
+
+Follow the draft's timing, using these beats for a six-second shot.
+
+0–1.5 SECONDS — AERIAL APPROACH
+
+Ease toward the selected storey from the aerial.
+
+1.5–4.5 SECONDS — ARCHITECTURAL CUTAWAY
+
+Glide closer and tilt down as the upper structure is cut away.
+
+Keep the floor connected to the lower tower and preserve city parallax.
+
+4.5–6 SECONDS — FINAL COMPOSITION
+
+Settle on the exact furnished cutaway with several lower storeys visible.
+
+Hold the final composition.
+
+PRODUCTION REQUIREMENTS
+
+Keep all labels and controls in the web app.
+
+Save the prompt under Build/prompts/ and wait for my Higgsfield result in Build/clips/.
+
+Compare the returned clip with the draft at the start, middle, section reveal and final hold.
+
+Check for:
+
+- Geometry drift
+- Flicker
+- Camera jumps
+- Displaced landmarks
+- Architectural inconsistencies
+
+Give me a targeted correction prompt if needed.
+
+Prepare one accepted silent browser-ready MP4.
+
+Check both ends against the stationary app images.
+
+Verify the transition into the interactive pins.
+
+Record paths and timing in Build/tour.json.
+
+Stop for Phase 05.</pre>
+        </details>
+        <span role="status"></span>
+      </div>
+    </section>
+    <section class="phase" id="prompt-5" aria-labelledby="heading-5">
+      <div class="phase-meta"><span>Prompt 05</span><span aria-label="Video timestamp 06:09">06:09</span></div>
+      <h2 id="heading-5">Build the offline web app</h2>
+      <p>Try the balcony pin, turn back towards the living room and close the panorama. You should land on the same pin. Resize the browser and check that the pin still sits on the balcony.</p>
+      <div class="phase-tools">
+        <button type="button" class="btn btn--outline btn--mono copy" aria-label="Copy prompt 5" hidden>Copy prompt</button>
+        <details>
+          <summary>Read prompt 5</summary>
+          <pre tabindex="0" aria-label="Prompt 5 text">PHASE 05 — BUILD AND VERIFY THE OFFLINE SELECTOR
+
+Load the approved local assets from Build/tour.json, including any verified Blender panorama masters retained after Higgsfield review.
+
+Use the same image bounds and responsive transform for the aerial, six-second clip, final contextual cutaway still and registered overlays.
+
+Keep the lower facade and surrounding city visible on desktop and mobile.
+
+After playback, enable labels only for selected 360° stops.
+
+Leave unselected rooms visible in the furnished floor.
+
+Skip or playback failure opens the contextual final still immediately.
+
+STEP 1 — BUILD THE APPLICATION
+
+Build a responsive local web app in Build/app/ with HTML, CSS, JavaScript, a locally bundled spherical viewer and the final Build/tour.json assets.
+
+Use a visual style drawn from this project's aerial.
+
+Keep the architecture prominent and controls legible.
+
+STEP 2 — AERIAL SCREEN AND NAVIGATION
+
+Open on the supplied aerial.
+
+Keep Apartments and the selected Ground and Rooftop destinations available in a compact view selector.
+
+In Apartments, highlight the chosen storey on hover or keyboard focus.
+
+Support click, tap and a labelled alternative button.
+
+Play the registered reveal with Skip, reduced motion and failure handling.
+
+Cancel stale transitions when visitors switch destinations.
+
+STEP 3 — INTERACTIVE CUTAWAY
+
+Show the complete axonometric floor with labelled room pins and a compact room chooser grouped by apartment.
+
+Apply the same scale, offset and zoom to images and their hotspots.
+
+Prevent collisions between labels on smaller screens.
+
+STEP 4 — INTERACTIVE 360° ROOM VIEWER
+
+Selecting a pin opens a large interactive panorama panel over the dimmed floor.
+
+Display the room and apartment names.
+
+Support:
+
+- Mouse dragging
+- Touch navigation
+- Keyboard controls
+- Zoom
+- Fullscreen
+- Direct room switching
+
+Close or Escape restores the same cutaway framing, active pin and keyboard focus.
+
+STEP 5 — GROUND AND ROOFTOP
+
+Ground opens the entrance panorama.
+
+Rooftop opens the roof panorama.
+
+Returning to Apartments restores the selected floor or initial aerial.
+
+Provide a route back to the aerial.
+
+STEP 6 — PERFORMANCE AND NAVIGATION
+
+Preserve navigation history, use visible focus indicators and accessible touch targets.
+
+Load spheres on demand.
+
+Keep the previous scene visible during loading.
+
+Handle errors with retry and ignore stale requests.
+
+STEP 7 — TESTING AND DELIVERY
+
+Test the extracted app offline on desktop and phone layouts.
+
+Exercise all destinations, every pin, full spherical viewing, rapid switching, failed assets, resizing, back navigation and reduced motion.
+
+Confirm that all media and dependencies are local.
+
+Fix and retest failures.
+
+Package the app with:
+
+- Local launcher
+- Editable sources
+- Asset credits
+- Concept assumptions
+- Test report
+
+Provide paths, launch instructions and outstanding issues.
+
+This is the final production phase.</pre>
+        </details>
+        <span role="status"></span>
+      </div>
+    </section>
+    <a class="return" href="../resources/index.html#blog">← All articles</a>
+  </div>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="../index.html" aria-label="Urban Decoders home">
+          <img class="brand__wordmark" src="../assets/ud-wordmark%20NEW.png" alt="Urban Decoders" width="786" height="120">
+        </a>
+        <p>AI and interactive 3D for architecture, real estate and planning. Based in Stockport, Greater Manchester, working across the UK and internationally.</p>
+        <div class="footer__badges"><img class="nv" src="../assets/logos/nvidia-inception.svg" alt="NVIDIA Inception Program member" width="93" height="40" loading="lazy"><img class="epic" src="../assets/logos/epic-megagrants.svg" alt="Epic MegaGrants Recipient" width="46" height="48" loading="lazy"></div>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="../index.html#services">Services</a></li>
+          <li><a href="../digital-twins.html">Urban digital twins</a></li>
+          <li><a href="../platform.html">Platform</a></li>
+          <li><a href="../digital-twins.html#arki-engine">Arki Engine</a></li>
+          <li><a href="../case-studies.html">Work</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <!-- <li><a href="../about.html">About</a></li> -->
+        </ul>
+      </div>
+      <div>
+        <h4>Blog &amp; Resources</h4>
+        <ul>
+          <li><a href="../resources/index.html">All resources</a></li>
+          <li><a href="../resources/index.html#blog">Blog articles</a></li>
+          <li><a href="../resources/skills/index.html">Skills library</a></li>
+          <li><a href="../resources/guides/index.html">MCP installations &amp; guides</a></li>
+          <li><a href="../lab.html">Lab</a></li>
+          <li><a href="../masterplans/index.html">Masterplans map</a></li>
+          <!-- <li><a href="../index.html#youtube">YouTube tutorials</a></li> -->
+          <li><a href="https://patreon.urbandecoders.com/" target="_blank" rel="noopener">Patreon</a></li>
+          <li><a href="../contact.html">Book a scoping call</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@urbandecoders.com">info@urbandecoders.com</a></li>
+          <li><span style="color:var(--ash)">45 Middle Hillgate<br>Stockport<br>Greater Manchester<br>SK1 3DG</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footbar" aria-hidden="true"></div>
+    <div class="footer__bottom">
+      <p>&copy; 2027 Urban Decoders. All rights reserved.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/urbandecoders/" target="_blank" rel="noopener" aria-label="Urban Decoders on Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <!-- <a href="https://www.youtube.com/@Urban_Decoders" target="_blank" rel="noopener" aria-label="Urban Decoders on YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.77-1.77C19.3 5.1 12 5.1 12 5.1s-7.3 0-8.83.43A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.77 1.77C4.7 18.9 12 18.9 12 18.9s7.3 0 8.83-.43a2.5 2.5 0 0 0 1.77-1.77C23 15.2 23 12 23 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
+        </a> -->
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+for (const button of document.querySelectorAll('.phase .copy')) {
+  const tools = button.parentElement
+  const details = tools.querySelector('details')
+  const prompt = details.querySelector('pre')
+  const status = tools.querySelector('[role=status]')
+  button.hidden = false
+  let timer
+  button.addEventListener('click', async () => {
+    clearTimeout(timer)
+    try {
+      await navigator.clipboard.writeText(prompt.textContent)
+      button.textContent = 'Copied ✓'
+      status.textContent = 'Prompt copied to clipboard.'
+      status.classList.add('visually-hidden')
+      timer = setTimeout(() => {
+        button.textContent = 'Copy prompt'
+        status.textContent = ''
+      }, 2000)
+    } catch {
+      details.open = true
+      prompt.focus()
+      const range = document.createRange()
+      range.selectNodeContents(prompt)
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      status.classList.remove('visually-hidden')
+      status.textContent = 'Text selected. Use your device’s Copy command.'
+    }
+  })
+}
+
+</script>
+</body>
+</html>
