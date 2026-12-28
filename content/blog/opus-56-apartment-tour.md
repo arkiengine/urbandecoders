@@ -4,6 +4,8 @@ slug: opus-56-apartment-tour
 cat: visualisation
 summary: I started with a floor plan and an aerial photo of Tower One. Click Level 12 and the upper floors peel away. The last frame becomes a floor plan you can click to look around each room in 360°.
 tools: Claude Opus 5.6, Blender, Higgsfield
+video: ub0Z5_EwnIU
+duration: 8:17
 hero: tower-one.jpg
 tags: Claude Code, apartment tour, 360°, Nano Banana 3, Seedance 2.6
 published: 2026-12-27
@@ -11,6 +13,8 @@ reading: 5 min
 ---
 
 I started with a floor plan and an aerial photo of Tower One. Click Level 12 and the upper floors peel away. The last frame becomes a floor plan you can click to look around each room in 360°.
+
+[Watch the full apartment tour on YouTube (8:17)](https://www.youtube.com/watch?v=ub0Z5_EwnIU)
 
 [Download The AI Apartment Tour Blueprint for free on Gumroad (PDF, 6.8 MB)](https://urbandecoders.gumroad.com/l/apartmenttourblueprint)
 
@@ -21,6 +25,8 @@ Put your floor plan and aerial image in one project folder. Open it in Claude Co
 **Ad** · I may earn a commission if you buy through this link. [Explore Higgsfield](https://higgsfield.ai?fpr=urbandecoders)
 
 ## 01 · Plan the tour (01:09)
+
+[Watch this step at 01:09](https://www.youtube.com/watch?v=ub0Z5_EwnIU&t=69s)
 
 Decide which rooms visitors can enter. I chose Apartment 1203 on Level 12, plus the lift lobby, ground entrance and rooftop terrace. Each stop needs its own panorama.
 
@@ -123,6 +129,8 @@ Complete Phase 01 and wait for my Phase 02 prompt.
 ~~~
 
 ## 02 · Build the model in Blender (02:08)
+
+[Watch this step at 02:08](https://www.youtube.com/watch?v=ub0Z5_EwnIU&t=128s)
 
 Check the rough renders before spending credits. In my first pass, the dining chairs went through the table and the roof terrace was missing its balustrades.
 
@@ -236,6 +244,8 @@ Stop for review before Phase 03.
 
 ## 03 · Render the cutaway and 360° views (04:01)
 
+[Watch this step at 04:01](https://www.youtube.com/watch?v=ub0Z5_EwnIU&t=241s)
+
 I gave Nano Banana 3 two views of each room in Higgsfield. The Blender panorama fixes the layout and the perspective view guides the finishes. Test one room in the viewer before generating the rest.
 
 ~~~text
@@ -311,6 +321,8 @@ Show me the comparison sheet and stop for Phase 04.
 ~~~
 
 ## 04 · Animate the reveal (04:59)
+
+[Watch this step at 04:59](https://www.youtube.com/watch?v=ub0Z5_EwnIU&t=299s)
 
 The Blender clip sets the camera move, the aerial sets the opening frame and the furnished cutaway sets the landing. If Claude hasn’t created Build/prompts/transition.txt yet, ask it to create that file as part of this step.
 
@@ -397,6 +409,8 @@ Stop for Phase 05.
 ~~~
 
 ## 05 · Build the offline web app (06:09)
+
+[Watch this step at 06:09](https://www.youtube.com/watch?v=ub0Z5_EwnIU&t=369s)
 
 Try the balcony pin, turn back towards the living room and close the panorama. You should land on the same pin. Resize the browser and check that the pin still sits on the balcony.
 

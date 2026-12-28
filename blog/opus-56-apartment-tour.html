@@ -36,7 +36,16 @@
 .prompts .byline {margin:0 0 10px; color:var(--ink); font-weight:600}
 .phase {border-top:1px solid var(--hairline-strong); padding:28px 0 32px; scroll-margin-top:90px}
 .phase-meta {display:flex; justify-content:space-between; color:var(--brand-cyan); font:500 13px var(--font-mono); text-transform:uppercase; letter-spacing:.06em}
-.phase-meta span+span {color:var(--mute)}
+.phase-meta a {display:inline-flex; gap:7px; align-items:center; color:var(--brand-cyan); padding:12px 4px; margin:-12px -4px; text-decoration:underline; text-underline-offset:4px}
+.phase-meta a::before {content:""; border:5px solid transparent; border-left:8px solid currentColor; border-right:0}
+.phase-meta a:hover {color:var(--ink)}
+.tour-watch {display:block; position:relative; border-radius:var(--radius-card); overflow:hidden; color:white}
+.tour-watch img {display:block; height:auto}
+.tour-watch__bar {position:absolute; inset:auto 0 0; display:flex; gap:10px; align-items:center; padding:48px clamp(12px,2vw,24px) clamp(12px,2vw,20px); background:linear-gradient(transparent,rgba(0,9,19,.92)); color:white; font:600 clamp(14px,1.3vw,18px)/1.2 var(--font-display)}
+.tour-watch__bar svg {width:clamp(32px,3vw,42px); flex:none; fill:var(--brand-cyan)}
+.tour-watch__bar small {margin-left:auto; font:500 13px var(--font-mono)}
+.tour-watch:hover svg,.tour-watch:focus-visible svg {fill:white}
+.tour-watch:focus-visible,.phase-meta a:focus-visible {outline:3px solid var(--brand-cyan); outline-offset:4px}
 .phase h2 {font:600 clamp(25px,3vw,32px)/1.15 var(--font-display); letter-spacing:-.025em; margin:12px 0}
 .phase-tools {position:relative; margin-top:18px}
 .phase-tools [hidden] {display:none}
@@ -104,7 +113,10 @@
       <p class="download-info">The AI Apartment Tour Blueprint · 9 pages · 6.8 MB</p>
     </div>
     <figure>
-      <img src="../assets/img/blog/opus-56-apartment-tour/tower-one.jpg" width="1440" height="810" fetchpriority="high" alt="Night aerial of Tower One with the furnished apartments on Level 12 exposed above the street">
+      <a class="tour-watch" href="https://www.youtube.com/watch?v=ub0Z5_EwnIU" target="_blank" rel="noopener" aria-label="Watch the apartment tour on YouTube, 8 minutes 17 seconds">
+        <img src="../assets/img/blog/opus-56-apartment-tour/tower-one.jpg" width="1440" height="810" fetchpriority="high" alt="Night aerial of Tower One with the furnished apartments on Level 12 exposed above the street">
+        <span class="tour-watch__bar"><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path fill="#041324" d="M16 11 30 20 16 29Z"/></svg>Watch on YouTube <small>8:17</small></span>
+      </a>
       <figcaption>Tower One · Level 12 cutaway</figcaption>
     </figure>
   </header>
@@ -114,7 +126,7 @@
     <p class="affiliate"><strong>Ad</strong> · I may earn a commission if you buy through this link. <a href="https://higgsfield.ai?fpr=urbandecoders" rel="sponsored noopener" target="_blank">Explore Higgsfield</a></p>
 
     <section class="phase" id="prompt-1" aria-labelledby="heading-1">
-      <div class="phase-meta"><span>Prompt 01</span><span aria-label="Video timestamp 01:09">01:09</span></div>
+      <div class="phase-meta"><span>Prompt 01</span><a href="https://www.youtube.com/watch?v=ub0Z5_EwnIU&amp;t=69s" target="_blank" rel="noopener" aria-label="Watch prompt 1 on YouTube at 01:09"><span>01:09</span></a></div>
       <h2 id="heading-1">Plan the tour</h2>
       <p>Decide which rooms visitors can enter. I chose Apartment 1203 on Level 12, plus the lift lobby, ground entrance and rooftop terrace. Each stop needs its own panorama.</p>
       <div class="phase-tools">
@@ -221,7 +233,7 @@ Complete Phase 01 and wait for my Phase 02 prompt.</pre>
       </div>
     </section>
     <section class="phase" id="prompt-2" aria-labelledby="heading-2">
-      <div class="phase-meta"><span>Prompt 02</span><span aria-label="Video timestamp 02:08">02:08</span></div>
+      <div class="phase-meta"><span>Prompt 02</span><a href="https://www.youtube.com/watch?v=ub0Z5_EwnIU&amp;t=128s" target="_blank" rel="noopener" aria-label="Watch prompt 2 on YouTube at 02:08"><span>02:08</span></a></div>
       <h2 id="heading-2">Build the model in Blender</h2>
       <p>Check the rough renders before spending credits. In my first pass, the dining chairs went through the table and the roof terrace was missing its balustrades.</p>
       <div class="phase-tools">
@@ -338,7 +350,7 @@ Stop for review before Phase 03.</pre>
       </div>
     </section>
     <section class="phase" id="prompt-3" aria-labelledby="heading-3">
-      <div class="phase-meta"><span>Prompt 03</span><span aria-label="Video timestamp 04:01">04:01</span></div>
+      <div class="phase-meta"><span>Prompt 03</span><a href="https://www.youtube.com/watch?v=ub0Z5_EwnIU&amp;t=241s" target="_blank" rel="noopener" aria-label="Watch prompt 3 on YouTube at 04:01"><span>04:01</span></a></div>
       <h2 id="heading-3">Render the cutaway and 360° views</h2>
       <p>I gave Nano Banana 3 two views of each room in Higgsfield. The Blender panorama fixes the layout and the perspective view guides the finishes. Test one room in the viewer before generating the rest.</p>
       <div class="phase-tools">
@@ -419,7 +431,7 @@ Show me the comparison sheet and stop for Phase 04.</pre>
       </div>
     </section>
     <section class="phase" id="prompt-4" aria-labelledby="heading-4">
-      <div class="phase-meta"><span>Prompt 04</span><span aria-label="Video timestamp 04:59">04:59</span></div>
+      <div class="phase-meta"><span>Prompt 04</span><a href="https://www.youtube.com/watch?v=ub0Z5_EwnIU&amp;t=299s" target="_blank" rel="noopener" aria-label="Watch prompt 4 on YouTube at 04:59"><span>04:59</span></a></div>
       <h2 id="heading-4">Animate the reveal</h2>
       <p>The Blender clip sets the camera move, the aerial sets the opening frame and the furnished cutaway sets the landing. If Claude hasn’t created Build/prompts/transition.txt yet, ask it to create that file as part of this step.</p>
       <div class="phase-tools">
@@ -510,7 +522,7 @@ Stop for Phase 05.</pre>
       </div>
     </section>
     <section class="phase" id="prompt-5" aria-labelledby="heading-5">
-      <div class="phase-meta"><span>Prompt 05</span><span aria-label="Video timestamp 06:09">06:09</span></div>
+      <div class="phase-meta"><span>Prompt 05</span><a href="https://www.youtube.com/watch?v=ub0Z5_EwnIU&amp;t=369s" target="_blank" rel="noopener" aria-label="Watch prompt 5 on YouTube at 06:09"><span>06:09</span></a></div>
       <h2 id="heading-5">Build the offline web app</h2>
       <p>Try the balcony pin, turn back towards the living room and close the panorama. You should land on the same pin. Resize the browser and check that the pin still sits on the balcony.</p>
       <div class="phase-tools">
