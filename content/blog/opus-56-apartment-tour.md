@@ -16,7 +16,7 @@ I started with a floor plan and an aerial photo of Tower One. Click Level 12 and
 
 [Watch the full apartment tour on YouTube (8:17)](https://www.youtube.com/watch?v=ub0Z5_EwnIU)
 
-[Download The AI Apartment Tour Blueprint for free on Gumroad (PDF, 6.8 MB)](https://urbandecoders.gumroad.com/l/apartmenttourblueprint)
+[Download The AI Apartment Tour Blueprint for free on Patreon (PDF, 6.8 MB)](https://patreon.urbandecoders.com/posts/ai-apartment-pdf-179725847) · No membership required
 
 [Download all five prompts (TXT)](../resources/downloads/tower-one-five-prompts.txt)
 
